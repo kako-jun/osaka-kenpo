@@ -19,13 +19,64 @@ export function sortArticleNumbers(articles: string[]): string[] {
   });
 }
 
+/** 前文のファイル名（条番号）。法律ごとの公式の呼び名（序言・Präambel 等）は YAML の title で持つ */
+export const PREAMBLE_ID = 'preamble';
+
+export function isPreamble(article: number | string): boolean {
+  return article === PREAMBLE_ID;
+}
+
+/** 元号略号 → 元号名・西暦の開始年（元年の西暦） */
+const ERAS: Record<string, { name: string; startYear: number }> = {
+  m: { name: '明治', startYear: 1868 },
+  t: { name: '大正', startYear: 1912 },
+  s: { name: '昭和', startYear: 1926 },
+  h: { name: '平成', startYear: 1989 },
+  r: { name: '令和', startYear: 2019 },
+};
+
+export interface AmendingSupplementary {
+  era: string; // m / t / s / h / r
+  eraYear: number; // 元号の年
+  lawNumber: number; // 改正法の法律番号
+  articleNo: number; // 附則の条番号
+  branch?: number; // 枝番（附則第1条の2 → 2）
+}
+
 /**
- * 条文番号を整形する（例: "1" -> "第1条", "suppl-1" -> "附則第1条", "kisoku-1" -> "規則第1条"）
- * 正規形式のみ受け付ける（suppl-N, amend-N, kisoku-N, keika-N）。旧形式（fusoku_, amendment_, アンダースコア）は不正データ
+ * 改正法を含む新形式の附則 `suppl-<元号略号><年>-<法律番号>-<条番号>[-<枝番>]` を解析する。
+ * 従来形式（suppl-N）や他の形式は null
+ */
+export function parseAmendingSupplementary(article: string): AmendingSupplementary | null {
+  const m = article.match(/^suppl-([mtshr])(\d+)-(\d+)-(\d+)(?:-(\d+))?$/);
+  if (!m) return null;
+  const eraYear = parseInt(m[2], 10);
+  const lawNumber = parseInt(m[3], 10);
+  const articleNo = parseInt(m[4], 10);
+  const branch = m[5] !== undefined ? parseInt(m[5], 10) : undefined;
+  // 並びキーを整数に詰めるための範囲（範囲外は新形式とみなさず、従来形式の扱いに落とす）
+  if (eraYear < 1 || eraYear > 99) return null;
+  if (lawNumber < 1 || lawNumber > 9999) return null;
+  if (articleNo < 1 || articleNo > 9999) return null;
+  if (branch !== undefined && (branch < 1 || branch > 999)) return null;
+  return { era: m[1], eraYear, lawNumber, articleNo, branch };
+}
+
+/**
+ * 条文番号を整形する（例: "1" -> "第1条", "suppl-1" -> "附則第1条", "kisoku-1" -> "規則第1条",
+ * "preamble" -> "前文", "suppl-r6-33-1" -> "附則（令和6年法律第33号）第1条"）
+ * 正規形式のみ受け付ける（preamble, suppl-N, suppl-<元号><年>-<法律番号>-<条>, amend-N, kisoku-N, keika-N）。旧形式（fusoku_, amendment_, アンダースコア）は不正データ
  */
 export function formatArticleNumber(article: number | string): string {
   if (typeof article === 'number') return `第${article}条`;
   const s = String(article);
+  if (s === PREAMBLE_ID) return '前文';
+  const amending = parseAmendingSupplementary(s);
+  if (amending) {
+    const era = ERAS[amending.era];
+    const branch = amending.branch !== undefined ? `の${amending.branch}` : '';
+    return `附則（${era.name}${amending.eraYear}年法律第${amending.lawNumber}号）第${amending.articleNo}条${branch}`;
+  }
   const supplMatch = s.match(/^suppl-(.+)$/);
   if (supplMatch) return `附則第${supplMatch[1]}条`;
   const amendMatch = s.match(/^amend-(.+)$/);
@@ -37,6 +88,18 @@ export function formatArticleNumber(article: number | string): string {
   const branchMatch = s.match(/^(\d+)-(\d+)$/);
   if (branchMatch) return `第${branchMatch[1]}条の${branchMatch[2]}`;
   return `第${article}条`;
+}
+
+/**
+ * 一覧・見出し用の表示名。前文は、その法律の公式の呼び名（YAML の title。序言・前文 等）を
+ * 番号の代わりに使う（title が空なら「前文」）。それ以外は formatArticleNumber と同じ
+ */
+export function getArticleLabel(article: number | string, title?: string | null): string {
+  if (isPreamble(article)) {
+    const name = title ? stripHtml(title).trim() : '';
+    return name || formatArticleNumber(article);
+  }
+  return formatArticleNumber(article);
 }
 
 /**
@@ -172,13 +235,26 @@ export function navExcerptFromHead(head: string | null | undefined, maxLength = 
 }
 
 /**
- * 条文番号のソートキーを返す（枝番・附則・改正対応）
+ * 条文番号のソートキーを返す（前文・枝番・附則・改正対応）
  */
 export function getArticleSortKey(article: string): number {
+  // 前文はその法律の先頭（条番号は 1 から始まるので 0）
+  if (article === PREAMBLE_ID) return 0;
   const kisokuMatch = article.match(/^kisoku-(.+)$/);
   if (kisokuMatch) return 50000 + (parseInt(kisokuMatch[1], 10) || 0);
   const keikaMatch = article.match(/^keika-(.+)$/);
   if (keikaMatch) return 75000 + (parseInt(keikaMatch[1], 10) || 0);
+  // 改正法を含む新形式の附則: 公布年→法律番号→条番号→枝番 を1つの整数に詰める（浮動小数の桁落ちを避ける）。
+  // 範囲: 法律番号・条番号 < 10000、枝番 < 1000。値は 1e11 超で、従来の suppl-N・amend-N より大きい
+  // （同じ法律で suppl-N と新形式は同じ区分、amend とは共存しない）
+  const amending = parseAmendingSupplementary(article);
+  if (amending) {
+    const year = ERAS[amending.era].startYear + amending.eraYear - 1;
+    return (
+      (((year - 1800) * 1e4 + amending.lawNumber) * 1e4 + amending.articleNo) * 1e3 +
+      (amending.branch ?? 0)
+    );
+  }
   const supplMatch = article.match(/^suppl-(.+)$/);
   if (supplMatch) return 100000 + (parseInt(supplMatch[1], 10) || 0);
   const amendMatch = article.match(/^amend-(.+)$/);

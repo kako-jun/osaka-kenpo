@@ -10,15 +10,17 @@
 
 ## 🎯 統一命名規則
 
-| 種類               | 形式               | 例              | URL例                                   | 根拠                                                                                     |
-| ------------------ | ------------------ | --------------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **通常条文**       | `数字.yaml`        | `123.yaml`      | `/law/jp/minpou/123`                    | 全法律共通                                                                               |
-| **日本枝番**       | `数字-数字.yaml`   | `121-2.yaml`    | `/law/jp/minpou/121-2`                  | [e-Gov法令検索](https://elaws.e-gov.go.jp/)                                              |
-| **附則**           | `suppl-数字.yaml`  | `suppl-1.yaml`  | `/law/jp/minpou/suppl-1`                | supplementary（略称）                                                                    |
-| **米修正条項**     | `amend-数字.yaml`  | `amend-1.yaml`  | `/law/world/us_constitution/amend-1`    | amendment（略称）                                                                        |
-| **独アルファ条文** | `数字英字.yaml`    | `12a.yaml`      | `/law/world/german_basic_law/12a`       | [gesetze-im-internet.de](https://www.gesetze-im-internet.de/gg/)                         |
-| **条約付属規則**   | `kisoku-数字.yaml` | `kisoku-1.yaml` | `/law/treaty/metre_convention/kisoku-1` | 規則（ローマ字表記。suppl/amendが英語略称のため対応する英訳語がなく例外的に採用）        |
-| **条約経過規定**   | `keika-数字.yaml`  | `keika-1.yaml`  | `/law/treaty/metre_convention/keika-1`  | 経過規定（ローマ字表記。suppl は他法律の実際の附則用のため、ラベル衝突を避けて独立採用） |
+| 種類                   | 形式                                            | 例                   | URL例                                   | 根拠                                                                                     |
+| ---------------------- | ----------------------------------------------- | -------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **通常条文**           | `数字.yaml`                                     | `123.yaml`           | `/law/jp/minpou/123`                    | 全法律共通                                                                               |
+| **日本枝番**           | `数字-数字.yaml`                                | `121-2.yaml`         | `/law/jp/minpou/121-2`                  | [e-Gov法令検索](https://elaws.e-gov.go.jp/)                                              |
+| **前文**               | `preamble.yaml`                                 | `preamble.yaml`      | `/law/jp/constitution/preamble`         | preamble。全法律共通のファイル名（中国憲法の序言・独基本法の Präambel も同じ）           |
+| **附則**               | `suppl-数字.yaml`                               | `suppl-1.yaml`       | `/law/jp/minpou/suppl-1`                | supplementary（略称）。制定時または改正法が不明な附則（既存212件）                       |
+| **附則（改正法つき）** | `suppl-<元号略号><年>-<法律番号>-<条番号>.yaml` | `suppl-r6-33-1.yaml` | `/law/jp/minpou/suppl-r6-33-1`          | 令和6年法律第33号の附則第1条。新規の附則はこの形                                         |
+| **米修正条項**         | `amend-数字.yaml`                               | `amend-1.yaml`       | `/law/world/us_constitution/amend-1`    | amendment（略称）                                                                        |
+| **独アルファ条文**     | `数字英字.yaml`                                 | `12a.yaml`           | `/law/world/german_basic_law/12a`       | [gesetze-im-internet.de](https://www.gesetze-im-internet.de/gg/)                         |
+| **条約付属規則**       | `kisoku-数字.yaml`                              | `kisoku-1.yaml`      | `/law/treaty/metre_convention/kisoku-1` | 規則（ローマ字表記。suppl/amendが英語略称のため対応する英訳語がなく例外的に採用）        |
+| **条約経過規定**       | `keika-数字.yaml`                               | `keika-1.yaml`       | `/law/treaty/metre_convention/keika-1`  | 経過規定（ローマ字表記。suppl は他法律の実際の附則用のため、ラベル衝突を避けて独立採用） |
 
 ---
 
@@ -55,6 +57,53 @@
 
 - 民法附則第1条 → `src/data/laws/jp/minpou/suppl-1.yaml`
 - 刑法附則第20条 → `src/data/laws/jp/keihou/suppl-20.yaml`
+
+---
+
+### 2-2. 日本の附則（改正法つき）の新形式
+
+改正法ごとに附則の条番号が重なる（民法の令和6年法律第33号第1条と平成29年法律第44号第1条はどちらも「第1条」）ため、新規の附則は改正法を名前に含める。
+
+**形式**: `suppl-<元号略号><年>-<法律番号>-<条番号>`（附則の条の枝番がある場合は末尾に `-<枝番>`）
+
+| 元号 | 略号 |
+| ---- | ---- |
+| 明治 | `m`  |
+| 大正 | `t`  |
+| 昭和 | `s`  |
+| 平成 | `h`  |
+| 令和 | `r`  |
+
+**例**:
+
+- 令和6年法律第33号の附則第1条 → `suppl-r6-33-1.yaml`（表示: 附則（令和6年法律第33号）第1条）
+- 平成29年法律第44号の附則第1条 → `suppl-h29-44-1.yaml`（表示: 附則（平成29年法律第44号）第1条）
+- 附則第1条の2 → `suppl-r6-33-1-2.yaml`（表示: 附則（令和6年法律第33号）第1条の2）
+
+**規則**:
+
+- 既存の `suppl-N`（日本法212件）は**改名しない**（URL・Nostalgic ID が変わるため）。新規の附則だけが新形式
+- 一覧では `suppl-N` と新形式を同じ「附則」区分に入れる。並びは `suppl-N`（番号順）→ 新形式（改正法の公布年の古い順 → 法律番号 → 条番号 → 枝番）
+- 表示名・並びは **ファイル名（article）だけから決まる**ので、YAML に改正法用の欄は不要
+- YAML の `isSuppl: true` を付ける（従来の附則と同じ）
+- 番号の範囲: 元号の年は1〜99、法律番号・条番号は1〜9999、枝番は1〜999（範囲外は新形式として扱われない）
+- `amend-N` との位置関係: 同じ法律に amend と新形式の附則は共存しない前提。並びのキーは新形式のほうが amend より後ろになる
+
+---
+
+### 2-3. 前文
+
+**ファイル名**: `preamble.yaml`（全法律共通。日本国憲法の前文も、中国憲法の序言も、ドイツ基本法の Präambel も同じ）
+
+- 並びは**その法律の先頭**（第1条より前）。章構成がある法律でも、章に入れず章の前に単独で出る
+- **表示名は YAML の `title`** に、その法律の公式の呼び名を書く（日本国憲法=前文、中国憲法=序言、ドイツ基本法=前文（原語 Präambel）、米国憲法=前文、国連憲章=前文）。`title` が空なら「前文」と表示する
+- 一覧・条文ページ・メタデータでは、条番号の位置に `title`（公式の呼び名）が出て、見出しの重複はしない。前後ナビ・構造化データなど `title` を持たない箇所は「前文」と表示する
+- URL は `/law/<カテゴリ>/<法律>/preamble`、Nostalgic ID は `osaka-kenpo-<カテゴリ>-<法律>-preamble`
+
+**例**:
+
+- 日本国憲法の前文 → `src/data/laws/jp/constitution/preamble.yaml`
+- 中華人民共和国憲法の序言 → `src/data/laws/world/china_constitution/preamble.yaml`（`title: 序言`）
 
 ---
 
@@ -190,12 +239,13 @@ Art 13   (第13条 - 住居の不可侵)
 
 ### 3. 略称の一貫性
 
-| 種類     | フルスペル                   | 略称     | 文字数 |
-| -------- | ---------------------------- | -------- | ------ |
-| 附則     | supplementary                | suppl    | 5文字  |
-| 修正     | amendment                    | amend    | 5文字  |
-| 副条項   | sub-article                  | （なし） | -      |
-| 付属規則 | 規則（対応する英語略称なし） | kisoku   | 6文字  |
+| 種類     | フルスペル                   | 略称         | 文字数 |
+| -------- | ---------------------------- | ------------ | ------ |
+| 附則     | supplementary                | suppl        | 5文字  |
+| 前文     | preamble                     | （略さない） | 8文字  |
+| 修正     | amendment                    | amend        | 5文字  |
+| 副条項   | sub-article                  | （なし）     | -      |
+| 付属規則 | 規則（対応する英語略称なし） | kisoku       | 6文字  |
 
 **統一理由**: 3-5文字の略称で短く、意味も推測可能（`kisoku` のみ対応する定訳の英語略称が無いためローマ字表記の例外）
 
@@ -213,14 +263,16 @@ osaka-kenpo-{category}-{law}-{article}
 
 ### 実例
 
-| 条文                   | Nostalgic ID                                   |
-| ---------------------- | ---------------------------------------------- |
-| 民法第123条            | `osaka-kenpo-jp-minpou-123`                    |
-| 民法第121条の2         | `osaka-kenpo-jp-minpou-121-2`                  |
-| 民法附則第1条          | `osaka-kenpo-jp-minpou-suppl-1`                |
-| 米修正第1条            | `osaka-kenpo-world-us_constitution-amend-1`    |
-| 独第12a条              | `osaka-kenpo-world-german_basic_law-12a`       |
-| メートル条約 規則第1条 | `osaka-kenpo-treaty-metre_convention-kisoku-1` |
+| 条文                             | Nostalgic ID                                   |
+| -------------------------------- | ---------------------------------------------- |
+| 民法第123条                      | `osaka-kenpo-jp-minpou-123`                    |
+| 民法第121条の2                   | `osaka-kenpo-jp-minpou-121-2`                  |
+| 民法附則第1条                    | `osaka-kenpo-jp-minpou-suppl-1`                |
+| 民法 令和6年法律第33号 附則第1条 | `osaka-kenpo-jp-minpou-suppl-r6-33-1`          |
+| 憲法の前文                       | `osaka-kenpo-jp-constitution-preamble`         |
+| 米修正第1条                      | `osaka-kenpo-world-us_constitution-amend-1`    |
+| 独第12a条                        | `osaka-kenpo-world-german_basic_law-12a`       |
+| メートル条約 規則第1条           | `osaka-kenpo-treaty-metre_convention-kisoku-1` |
 
 ### 生成スクリプト
 
@@ -278,7 +330,9 @@ src/data/laws/
 export function formatArticleNumber(article: number | string): string {
   if (typeof article === 'number') return `第${article}条`;
   const s = String(article);
-  // 附則（正規形式: suppl-N のみ）
+  // 前文（preamble）→「前文」。表示名の本体は YAML の title（getArticleLabel）
+  // 改正法つき附則（suppl-r6-33-1）→「附則（令和6年法律第33号）第1条」（parseAmendingSupplementary）
+  // 附則（従来形式: suppl-N）
   const supplMatch = s.match(/^suppl-(.+)$/);
   if (supplMatch) return `附則第${supplMatch[1]}条`;
   // 修正条項（正規形式: amend-N のみ）
@@ -316,7 +370,7 @@ python3 scripts/tools/fix-german-articles.py --execute
 新しい法律を追加する際の命名確認:
 
 - [ ] 公式サイトのURL形式を確認
-- [ ] 通常条文: `数字.yaml`
+- [ ] 通常条文: `数字.yaml`／前文: `preamble.yaml`（`title` に公式の呼び名）／新規の附則: `suppl-<元号><年>-<法律番号>-<条番号>.yaml`
 - [ ] 特殊条文: 該当する形式（枝番、附則、修正等）を確認
 - [ ] 区切り文字: ハイフン（`-`）を使用
 - [ ] ファイル名 = URL = Nostalgic ID の一貫性

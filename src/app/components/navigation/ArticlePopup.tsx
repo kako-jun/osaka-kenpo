@@ -1,4 +1,4 @@
-import { formatArticleNumber } from '@/lib/utils';
+import { getArticleLabel, isPreamble } from '@/lib/utils';
 import type { ArticleItem } from '@/hooks/useArticleList';
 
 interface ArticlePopupProps {
@@ -42,8 +42,8 @@ export function ArticlePopup({ articles, currentArticle, onSelect, onClose }: Ar
                   : 'text-gray-700'
               }`}
             >
-              <span className="font-medium">{formatArticleNumber(article.article)}</span>
-              {article.title ? (
+              <span className="font-medium">{getArticleLabel(article.article, article.title)}</span>
+              {article.title && !isPreamble(article.article) ? (
                 <span className="ml-2 text-sm text-gray-600">
                   {article.title.replace(/<rt[^>]*>.*?<\/rt>/g, '').replace(/<\/?ruby>/g, '')}
                 </span>
