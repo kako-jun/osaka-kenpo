@@ -145,6 +145,85 @@ describe('附則（改正法を含む新形式 suppl-<元号><年>-<法律番号
   });
 });
 
+describe('条番号なしの附則 suppl-<元号><年>-<法律番号>', () => {
+  it('解析（articleNo なし）', () => {
+    expect(parseAmendingSupplementary('suppl-s13-72')).toEqual({
+      era: 's',
+      eraYear: 13,
+      lawNumber: 72,
+      articleNo: undefined,
+      branch: undefined,
+    });
+    expect(parseAmendingSupplementary('suppl-r6-33')?.articleNo).toBeUndefined();
+  });
+
+  it('表示は「第N条」を付けない', () => {
+    expect(formatArticleNumber('suppl-s13-72')).toBe('附則（昭和13年法律第72号）');
+    expect(formatArticleNumber('suppl-r6-33')).toBe('附則（令和6年法律第33号）');
+    expect(formatArticleNumber('suppl-s13-72-1')).toBe('附則（昭和13年法律第72号）第1条');
+  });
+
+  it('同じ法律の …-1 より前、前の法律より後ろに並び、キーは衝突しない', () => {
+    const expected = [
+      'suppl-2',
+      'suppl-s13-71-9999-999',
+      'suppl-s13-72',
+      'suppl-s13-72-1',
+      'suppl-s13-72-1-2',
+      'suppl-s13-72-2',
+      'suppl-s13-73',
+      'suppl-s14-1',
+    ];
+    const keys = expected.map(getArticleSortKey);
+    expect(new Set(keys).size).toBe(expected.length);
+    expect(
+      [...expected].reverse().sort((a, b) => getArticleSortKey(a) - getArticleSortKey(b))
+    ).toEqual(expected);
+  });
+
+  it('classifyArticles: 附則区分に入る', () => {
+    const r = classifyArticles(rows('suppl-s13-72-1', 'suppl-s13-72', '1'));
+    expect(ids(r.normal)).toEqual(['1']);
+    expect(ids(r.supplementary)).toEqual(['suppl-s13-72', 'suppl-s13-72-1']);
+  });
+
+  it('Nostalgic ID はファイル名そのまま', () => {
+    expect(getNostalgicId('jp', 'minpou', 'suppl-s13-72')).toBe(
+      'osaka-kenpo-jp-minpou-suppl-s13-72'
+    );
+  });
+
+  it('範囲外・不正は null', () => {
+    for (const id of [
+      'suppl-s13-0',
+      'suppl-s13-10000',
+      'suppl-s0-72',
+      'suppl-s13-',
+      'suppl-s13-72-',
+    ]) {
+      expect(parseAmendingSupplementary(id)).toBeNull();
+    }
+    expect(parseAmendingSupplementary('suppl-s13-72-1-1000')).toBeNull();
+  });
+});
+
+describe('元年の表示', () => {
+  it.each([
+    ['suppl-h1-27', '附則（平成元年法律第27号）'],
+    ['suppl-r1-3', '附則（令和元年法律第3号）'],
+    ['suppl-s1-9', '附則（昭和元年法律第9号）'],
+    ['suppl-t1-5', '附則（大正元年法律第5号）'],
+    ['suppl-m1-5', '附則（明治元年法律第5号）'],
+    ['suppl-h1-27-1', '附則（平成元年法律第27号）第1条'],
+    ['suppl-r1-3-2-3', '附則（令和元年法律第3号）第2条の3'],
+    ['suppl-h11-27', '附則（平成11年法律第27号）'],
+    ['suppl-r10-3-1', '附則（令和10年法律第3号）第1条'],
+  ])('%s は %s', (id, label) => {
+    expect(formatArticleNumber(id)).toBe(label);
+    expect(getArticleLabel(id, '施行期日')).toBe(label);
+  });
+});
+
 describe('新形式の附則: 範囲外・不正な名前は新形式として扱わない', () => {
   it.each([
     'suppl-r6-10000-1',
