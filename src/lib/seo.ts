@@ -16,7 +16,7 @@ export function generateArticleMetadata(
 
   const title = `${lawName} ${articleNumber} - おおさかけんぽう`;
   const description = articleData.osakaText?.[0]
-    ? `${lawName}${articleNumber}を大阪弁で解説：${articleData.osakaText[0].substring(0, 100)}...`
+    ? `${lawName}${articleNumber}をおおさか弁で解説：${articleData.osakaText[0].substring(0, 100)}...`
     : `${lawName}${articleNumber}の条文と解説`;
 
   const url = `/law/${lawCategory}/${lawId}/${articleData.article}`;
@@ -62,7 +62,7 @@ export function generateLawMetadata(
   lawId: string
 ): Metadata {
   const title = `${lawName} - ${categoryName} - おおさかけんぽう`;
-  const description = `${lawName}を大阪弁で親しみやすく解説。${lawDescription}`;
+  const description = `${lawName}をおおさか弁で親しみやすく解説。${lawDescription}`;
 
   const url = `/law/${lawCategory}/${lawId}`;
 
@@ -105,7 +105,7 @@ export function generateCategoryMetadata(
   lawCategory: string
 ): Metadata {
   const title = `${categoryName} - おおさかけんぽう`;
-  const description = `${categoryName}の法律を大阪弁で親しみやすく解説。${categoryDescription}`;
+  const description = `${categoryName}の法律をおおさか弁で親しみやすく解説。${categoryDescription}`;
 
   const url = `/law/${lawCategory}`;
 
