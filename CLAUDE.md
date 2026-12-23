@@ -123,7 +123,7 @@ node scripts/tools/phase-status.js [category/law_slug]
 ### 枝番条文の欠落（解決済み・再発注意）
 
 - fetch-egov-law.js が枝番条文（第132条の2 など）を落とす問題があった（2025-11-20発見 → 2026年1-2月修正完了）。枝番は `132-2.yaml` として保存する
-- 条文追加後は `node scripts/tools/check-subdivided-articles-all-laws.js` で欠落チェックする
+- 条文追加後は `node scripts/tools/check-completeness.mjs`（日本法8法律。e-Gov 法令API v2 との突き合わせ・欠落/余分/本文差分/空き欄。使い方は scripts/tools/README.md）で確認する。非0終了なら抜けがある
 
 ### Cloudflare Error 1102（Worker リソース超過）
 

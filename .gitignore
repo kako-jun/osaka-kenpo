@@ -52,3 +52,6 @@ db/seed.sql
 *-report.txt
 *-batch-ids.txt
 /reports/
+
+# e-Gov API cache (check-completeness.mjs)
+/.cache/

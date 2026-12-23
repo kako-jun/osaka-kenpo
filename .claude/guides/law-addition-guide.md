@@ -348,7 +348,7 @@ osakaText:
 **対処:** 全テキストフィールドが配列形式になっているか確認
 
 **問題:** 枝番条文が欠落する
-**対処:** 過去に fetch-egov-law.js が枝番を落とす問題があった（修正済み）。追加後に `node scripts/tools/check-subdivided-articles-all-laws.js` で確認
+**対処:** 過去に fetch-egov-law.js が枝番を落とす問題があった（修正済み）。追加後に `node scripts/tools/check-completeness.mjs --law <slug>` で確認（詳細は scripts/tools/README.md）
 
 ### 8.3. リンク関連
 

@@ -64,6 +64,7 @@ node scripts/tools/fetch-all-roppou.js
 
 ファイルシステムを走査して、法律ごとのフェーズ別条文数と残条文リストを表示。
 メタデータファイルと `isDeleted` 条文は除外して正確にカウントする。
+Phase は**累積**（Phase 2=originalText+commentary、Phase 3=+osakaText、Phase 4=+commentaryOsaka が全て揃った条だけ）。途中の欄が抜けている条（例: commentaryOsaka はあるが commentary が無い）は到達した累積フェーズに数え、「欠落あり」として別枠で件数と条名を出し、全体を「完了」と判定しない。
 
 **使い方:**
 
@@ -76,7 +77,7 @@ node scripts/tools/phase-status.js jp/keihou    # category/law 形式
 **出力:**
 
 - 有効条文数・削除条文数
-- Phase 1-4 それぞれの条文数
+- Phase 1-4 それぞれの条文数と、欠落あり（途中の欄が抜けた条）の件数・条名
 - commentary / osakaText / commentaryOsaka の残条文リスト（法律指定時）
 
 **重要度**: ★★★★★（フェーズ診断の正本）
@@ -102,17 +103,34 @@ uv run --with pyyaml python3 scripts/tools/check-all-laws-real-status.py
 
 **重要度**: ★★★★★（進捗確認の唯一の真実の源）
 
-### check-subdivided-articles-all-laws.js
+### check-completeness.mjs
 
-枝番条文（132-2, 132-3等）の欠落をチェック。
+日本法8法律（憲法・民法・刑法・商法・会社法・民事訴訟法・刑事訴訟法・AI推進法）の「抜け」を、e-Gov 法令API v2 の現行条文を分母にして検出する。旧 `check-subdivided-articles-all-laws.js`（廃止済みの旧API・失敗しても0件表示）の後継。
+
+検査内容:
+
+- a. 公式の本則の全条（枝番・『第◯条から第◯条まで　削除』の範囲を1条ずつに展開）が `src/data/laws/jp/<law>/<条>.yaml` にあるか（削除条は `isDeleted: true` のファイルとして）。公式に無い余分なファイルも検出
+- b. 現行条の `originalText` が公式本文と一致するか（空白・全角半角・字体の揺れは正規化、項の分け方は無視して連結で比較。号を含めない・項番号を含める流儀は許容）
+- c. 現行条の4欄（originalText・commentary・osakaText・commentaryOsaka）が埋まっているか
+- d. 附則: 既存の `suppl-*` が公式の附則のどれかと本文一致するか。公式にあってリポに無い附則は「未収録」として別枠で件数を出す（失敗にはしない）
 
 **使い方:**
 
 ```bash
-node scripts/tools/check-subdivided-articles-all-laws.js
+node scripts/tools/check-completeness.mjs                # 8法律すべて
+node scripts/tools/check-completeness.mjs --law minpou   # 1法律だけ（slug）
+node scripts/tools/check-completeness.mjs --json         # 機械可読
+node scripts/tools/check-completeness.mjs --refresh      # キャッシュを捨てて再取得
+node scripts/tools/check-completeness.mjs --limit 0      # 一覧を省略せず全件表示
 ```
 
-**重要度**: ★★★★☆
+**終了コード:** 0=問題なし／1=欠落・余分・本文の差分・削除状態の不一致・空き欄のいずれかあり／2=e-Gov の取得に失敗（失敗した法律名と原因を出す。0件扱いにはしない）
+
+**環境変数:** 外部通信（`https://laws.e-gov.go.jp/api/2/`）が要る。証明書エラー（`SELF_SIGNED_CERT_IN_CHAIN` 等）になる環境では、追加のCA証明書バンドルのパスを `NODE_EXTRA_CA_CERTS` に指定する（PC固有のパスなのでスクリプトには書かない）。例: `NODE_EXTRA_CA_CERTS=/path/to/ca-bundle.pem node scripts/tools/check-completeness.mjs`
+
+取得結果は `.cache/egov/<法令ID>.json` にキャッシュされる（`.gitignore` 済み。法改正を反映したいときは `--refresh`）。純関数は `completeness-lib.mjs`、テストは `completeness-lib.test.js`。
+
+**重要度**: ★★★★★（条の抜けを検出する唯一の真実の源）
 
 ### check-commentary-quality.cjs
 
