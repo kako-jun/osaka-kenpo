@@ -61,7 +61,7 @@ const IMPORTANT_KEYWORDS = [
 const KEYWORD_PATTERN = new RegExp(`(${IMPORTANT_KEYWORDS.map((p) => p.source).join('|')})`, 'g');
 
 /**
- * 大阪弁テキストの重要キーワードをハイライトする
+ * おおさか弁テキストの重要キーワードをハイライトする
  * @param text - ハイライト対象のテキスト
  * @returns ハイライト済みのReact要素
  */

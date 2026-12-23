@@ -7,7 +7,7 @@
 
 ## 1. システム概要
 
-osaka-kenpo は、日本の法律条文を大阪弁に翻訳して表示する Web アプリケーションである。
+osaka-kenpo は、日本の法律条文をおおさか弁に翻訳して表示する Web アプリケーションである。
 
 | 項目           | 値                              |
 | -------------- | ------------------------------- |
@@ -79,7 +79,7 @@ osaka-kenpo/
 │   │   │       └── route.tsx         # OG 画像生成 API
 │   │   ├── components/               # 共有コンポーネント（LikeButton, ShareButton, TotalViewCounter, ArticleViewCounter 等）
 │   │   └── context/                  # React Context
-│   │       ├── ViewModeContext.tsx    # 大阪弁/原文切替
+│   │       ├── ViewModeContext.tsx    # おおさか弁/原文切替
 │   │       └── EeyanContext.tsx      # ええやん変更通知
 │   ├── components/                   # アプリ全体の共有コンポーネント
 │   │   ├── icons.tsx                 # アイコンコンポーネント（EyeIcon 等）
@@ -168,7 +168,7 @@ Next.js App Router のファイルシステムルーティングに基づく。
 ```
 RootLayout (src/app/layout.tsx)
 ├── <html lang="ja">
-├── ViewModeProvider        ← 大阪弁/原文切替の状態管理
+├── ViewModeProvider        ← おおさか弁/原文切替の状態管理
 ├── EeyanProvider           ← ええやん変更通知
 ├── ErrorBoundary
 ├── Header                  ← 固定ヘッダー

@@ -61,7 +61,7 @@
 ### 2. 条文タイトル
 
 - [ ] 原文: HTMLタグを含む可能性があるため `dangerouslySetInnerHTML` 使用
-- [ ] 大阪弁: プレーンテキストで表示
+- [ ] おおさか弁: プレーンテキストで表示
 
 ### 3. AnimatedContent統一
 
