@@ -3,31 +3,27 @@ isAmendment: true
 title: AMENDMENT XIV
 titleOsaka: '修正第14条'
 originalText:
-  - 'Note: Article I, section 2, of the Constitution was modified by section 2 of the 14th amendment.'
   - Section 1.
   - All persons born or naturalized in the United States, and subject to the jurisdiction thereof, are citizens of the United States and of the State wherein they reside. No State shall make or enforce any law which shall abridge the privileges or immunities of citizens of the United States; nor shall any State deprive any person of life, liberty, or property, without due process of law; nor deny to any person within its jurisdiction the equal protection of the laws.
   - Section 2.
-  - Representatives shall be apportioned among the several States according to their respective numbers, counting the whole number of persons in each State, excluding Indians not taxed. But when the right to vote at any election for the choice of electors for President and Vice-President of the United States, Representatives in Congress, the Executive and Judicial officers of a State, or the members of the Legislature thereof, is denied to any of the male inhabitants of such State, being twenty-one years of age,* and citizens of the United States, or in any way abridged, except for participation in rebellion, or other crime, the basis of representation therein shall be reduced in the proportion which the number of such male citizens shall bear to the whole number of male citizens twenty-one years of age in such State.
+  - Representatives shall be apportioned among the several States according to their respective numbers, counting the whole number of persons in each State, excluding Indians not taxed. But when the right to vote at any election for the choice of electors for President and Vice-President of the United States, Representatives in Congress, the Executive and Judicial officers of a State, or the members of the Legislature thereof, is denied to any of the male inhabitants of such State, being twenty-one years of age, and citizens of the United States, or in any way abridged, except for participation in rebellion, or other crime, the basis of representation therein shall be reduced in the proportion which the number of such male citizens shall bear to the whole number of male citizens twenty-one years of age in such State.
   - Section 3.
   - No person shall be a Senator or Representative in Congress, or elector of President and Vice-President, or hold any office, civil or military, under the United States, or under any State, who, having previously taken an oath, as a member of Congress, or as an officer of the United States, or as a member of any State legislature, or as an executive or judicial officer of any State, to support the Constitution of the United States, shall have engaged in insurrection or rebellion against the same, or given aid or comfort to the enemies thereof. But Congress may by a vote of two-thirds of each House, remove such disability.
   - Section 4.
   - The validity of the public debt of the United States, authorized by law, including debts incurred for payment of pensions and bounties for services in suppressing insurrection or rebellion, shall not be questioned. But neither the United States nor any State shall assume or pay any debt or obligation incurred in aid of insurrection or rebellion against the United States, or any claim for the loss or emancipation of any slave; but all such debts, obligations and claims shall be held illegal and void.
   - Section 5.
   - The Congress shall have power to enforce, by appropriate legislation, the provisions of this article.
-  - '*Changed by section 1 of the 26th amendment.'
 originalTextJapanese:
-  - 注：憲法第1条第2節は、修正第14条第2節により修正された。
   - 第1節
   - 合衆国において出生し又は帰化し、かつ、その管轄に服するすべての者は、合衆国及びその居住する州の市民である。いかなる州も、合衆国市民の特権又は免除を制限する法律を制定し又は実施してはならない。いかなる州も、法の適正な手続によらずに、何人からもその生命、自由又は財産を奪ってはならない。また、その管轄内にあるいかなる者に対しても、法の平等な保護を拒んではならない。
   - 第2節
-  - 下院議員は、課税されないインディアンを除き、各州における人の総数を算定して、それぞれの人口に応じて各州の間に配分される。ただし、合衆国の大統領及び副大統領の選挙人、連邦議会の下院議員、州の行政及び司法の官職又は州立法府の議員を選出するいかなる選挙においても、21歳以上*で合衆国市民である当該州の男子住民のいずれかに対し、投票する権利が拒否され、又は反乱への参加若しくはその他の犯罪を除き、いかなる方法によっても制限される場合、当該州における代表権の基礎は、当該男子市民の数が当該州における21歳以上の男子市民の総数に対して有する割合により減少される。
+  - 下院議員は、課税されないインディアンを除き、各州における人の総数を算定して、それぞれの人口に応じて各州の間に配分される。ただし、合衆国の大統領及び副大統領の選挙人、連邦議会の下院議員、州の行政及び司法の官職又は州立法府の議員を選出するいかなる選挙においても、21歳以上で合衆国市民である当該州の男子住民のいずれかに対し、投票する権利が拒否され、又は反乱への参加若しくはその他の犯罪を除き、いかなる方法によっても制限される場合、当該州における代表権の基礎は、当該男子市民の数が当該州における21歳以上の男子市民の総数に対して有する割合により減少される。
   - 第3節
   - 連邦議会の議員として、又は合衆国の官職として、又はいずれかの州の立法府の議員として、又はいずれかの州の行政又は司法の官職として、合衆国憲法を支持する宣誓を以前に行った者であって、合衆国に対する反乱又は暴動に従事し、又はその敵に援助若しくは便宜を与えた者は、何人も、上院議員若しくは下院議員、又は大統領及び副大統領の選挙人となることができず、又は合衆国若しくはいずれかの州の下で、文民若しくは軍人の官職に就くことができない。ただし、連邦議会は、各議院の3分の2の投票により、このような資格剥奪を解除することができる。
   - 第4節
   - 法律により承認された合衆国の公債の有効性は、反乱又は暴動の鎮圧における軍務に対する恩給及び報奨金の支払いのために負担した債務を含め、疑問視されてはならない。ただし、合衆国もいかなる州も、合衆国に対する反乱又は暴動を援助するために負担した債務又は義務、又はいかなる奴隷の喪失若しくは解放に対する請求を、引き受け又は支払ってはならない。全てのこのような債務、義務及び請求は、違法かつ無効とされる。
   - 第5節
   - 連邦議会は、適切な立法により、この条の規定を実施する権限を有する。
-  - '※修正第26条第1節により変更。'
 osakaText:
   - 注：憲法第1条第2節は、修正第14条第2節で修正されたんや。
   - 第1節
