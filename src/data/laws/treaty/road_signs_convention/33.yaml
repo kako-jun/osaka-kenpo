@@ -1,0 +1,16 @@
+article: 33
+title: 第33条
+titleOsaka: ''
+originalText:
+  - '1. (a) Where a signaling system is installed at a level-crossing to give warning of the approach of trains or of the imminent closing of the gates (barriers) or half-gates (half-barriers), it shall consist of a red flashing light or of red lights flashing alternately, as specified in Article 23, paragraph 1(b), of this Convention. However:'
+  - (i) Flashing red lights may be supplemented or replaced by light signals of the three-colour red-amber-green system described in Article 23, paragraph 2, of this Convention, or by such a signal without the green light, if other three-colour light signals are installed on the road near the level-crossing or if the crossing is equipped with gates;
+  - (ii) On earth-tracks (dirt roads) where traffic is very light and on footpaths, only a sound signal need be used.
+  - (b) The light signals may be supplemented by a sound signal in all cases.
+  - 2. The light signals shall be installed on the edge of the carriageway appropriate to the direction of traffic; whenever conditions such as the visibility of the signals or the density of traffic so require, the lights shall be repeated on the other side of the road. However, if it is considered preferable because of local conditions, the lights may be repeated on an island in the middle of the carriageway, or placed above the carriageway.
+  - 3. In accordance with Article 10, paragraph 4, of this Convention, sign B, 2, "STOP", may be set up at a level-crossing which has neither gates, half-gates nor light signals giving warning of the approach of trains; at level-crossings where this sign is displayed, drivers shall stop at the stop line or, in the absence of such a line, level with the sign and not move off again until they have ascertained that no train is approaching.
+osakaText: []
+commentary:
+  - この条は、踏切の信号について定めています。列車の接近や遮断機（半遮断機）の閉鎖が迫っていることを警告する信号は、第23条第1項(b)の赤の点滅灯または交互に点滅する赤い灯で構成します。ただし、遮断機がある踏切などでは、赤・黄・緑の3色式の信号灯で補ったり置き換えたりすることができます。交通がきわめて少ない土の道や歩行者道では、音の信号だけでもかまいません。光の信号は、すべての場合に音の信号で補えます。
+  - 光の信号は、進行方向に応じた車道の端に設置し、視認性や交通量によって必要なときは反対側にも繰り返します。地域の事情に応じて、車道の中央の島や、車道の上に設置してもよいとされています。遮断機も警報灯もない踏切には、標識 B, 2「STOP」を設置でき、その踏切では、停止線（なければ標識の位置）で止まり、列車が近づいていないことを確かめてから発進します。
+  - 例えば、列車が近づく踏切で赤い灯火が交互に点滅している場合、運転者は停止線の手前で止まって待たなければなりません。音の警報がある場合も同じ意味です。
+commentaryOsaka: []
