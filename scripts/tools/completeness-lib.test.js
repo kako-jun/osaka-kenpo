@@ -180,6 +180,17 @@ describe('compareLaw', () => {
     expect(failureCount(r)).toBeGreaterThan(0);
   });
 
+  it('公式に条ごと無くても isDeleted: true の記録は許容し、そうでないものは余分にする', () => {
+    const repo = new Map([
+      ['1', full('甲')],
+      ['9', { isDeleted: true }],
+      ['9-2', full('余')],
+    ]);
+    const r = compareLaw({ official: articles, supplUnits: [], repoFiles: repo });
+    expect(r.deletedRecords).toEqual(['9']);
+    expect(r.extra).toEqual(['9-2']);
+  });
+
   it('附則は内容で対応づけ、公式にあってリポに無いものは未収録として別枠に出す', () => {
     const sp = (amend, arts) => ({
       tag: 'SupplProvision',
