@@ -4,6 +4,7 @@
  *
  * e-Gov 法令API v2 の現行条文を分母にして、リポの条ファイルと突き合わせる。
  *   a. 公式の本則の全条（枝番・『削除』範囲を1条ずつに展開）がリポにあるか／余分なファイルが無いか
+ *      （公式に条ごと無くても、リポ側が isDeleted: true の記録は『削除済み記録（許容）』として別枠で数え、失敗にしない）
  *   b. 現行条の originalText が公式本文と一致するか
  *   c. 現行条の4欄（originalText・commentary・osakaText・commentaryOsaka）が埋まっているか
  *   d. 附則: 公式にあってリポに無いものを「未収録」として別枠で出す（失敗にはしない）
@@ -126,10 +127,12 @@ function printLaw(law, r, limit) {
   console.log(`\n■ ${law.name}（jp/${law.slug}・${law.lawId}）`);
   console.log(
     `  公式の総数 ${r.officialCount}（うち削除 ${r.officialDeleted}）／リポの本則ファイル ${r.mainRepoCount}` +
-      `／欠落 ${r.missing.length}／余分 ${r.extra.length}／本文の差分 ${r.textDiffs.length}／欄の空き ${r.emptyFields.length}条`
+      `／欠落 ${r.missing.length}／余分 ${r.extra.length}／削除済み記録（許容）${r.deletedRecords.length}件／本文の差分 ${r.textDiffs.length}／欄の空き ${r.emptyFields.length}条`
   );
   if (r.missing.length) console.log(`  [欠落] ${head(r.missing, limit)}`);
   if (r.extra.length) console.log(`  [余分] ${head(r.extra, limit)}`);
+  if (r.deletedRecords.length)
+    console.log(`  [削除済み記録（許容） ${r.deletedRecords.length}件] ${head(r.deletedRecords, limit)}`);
   if (r.unknownNames.length) console.log(`  [未知のファイル名] ${head(r.unknownNames, limit)}`);
   if (r.deletedMismatch.length)
     console.log(
@@ -212,6 +215,7 @@ async function main() {
     mainRepoCount: sum((r) => r.mainRepoCount),
     missing: sum((r) => r.missing.length),
     extra: sum((r) => r.extra.length),
+    deletedRecords: sum((r) => r.deletedRecords.length),
     textDiffs: sum((r) => r.textDiffs.length),
     deletedMismatch: sum((r) => r.deletedMismatch.length),
     emptyFieldArticles: sum((r) => r.emptyFields.length),
@@ -263,14 +267,14 @@ async function main() {
 
   console.log('\n=== 法律別の表 ===');
   console.log(
-    '法律 | 公式の総数 | リポのファイル | 欠落 | 余分 | 本文の差分 | 欄の空き(条) | 附則未収録'
+    '法律 | 公式の総数 | リポのファイル | 欠落 | 余分 | 削除済み記録(許容) | 本文の差分 | 欄の空き(条) | 附則未収録'
   );
   for (const { law, r } of results)
     console.log(
-      `${law.name} | ${r.officialCount} | ${r.mainRepoCount} | ${r.missing.length} | ${r.extra.length} | ${r.textDiffs.length} | ${r.emptyFields.length} | ${r.supplUnrecorded.length}`
+      `${law.name} | ${r.officialCount} | ${r.mainRepoCount} | ${r.missing.length} | ${r.extra.length} | ${r.deletedRecords.length} | ${r.textDiffs.length} | ${r.emptyFields.length} | ${r.supplUnrecorded.length}`
     );
   console.log(
-    `合計 | ${total.officialCount} | ${total.mainRepoCount} | ${total.missing} | ${total.extra} | ${total.textDiffs} | ${total.emptyFieldArticles} | ${total.supplUnrecorded}`
+    `合計 | ${total.officialCount} | ${total.mainRepoCount} | ${total.missing} | ${total.extra} | ${total.deletedRecords} | ${total.textDiffs} | ${total.emptyFieldArticles} | ${total.supplUnrecorded}`
   );
 
   if (failures.length) {

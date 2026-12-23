@@ -240,6 +240,7 @@ export function compareLaw({ official, supplUnits, repoFiles }) {
     repoCount: repoFiles.size,
     missing: [],
     extra: [],
+    deletedRecords: [],
     unknownNames: [],
     textDiffs: [],
     deletedMismatch: [],
@@ -254,7 +255,11 @@ export function compareLaw({ official, supplUnits, repoFiles }) {
   for (const a of official) if (!repoFiles.has(a.stem)) res.missing.push(a.stem);
   for (const stem of repoFiles.keys()) {
     const kind = classifyStem(stem);
-    if (kind === 'main' && !officialMap.has(stem)) res.extra.push(stem);
+    if (kind === 'main' && !officialMap.has(stem)) {
+      // 公式の本則に条ごと存在しなくても、リポ側が isDeleted: true の記録なら許容（別枠で数える）
+      if (repoFiles.get(stem)?.isDeleted === true) res.deletedRecords.push(stem);
+      else res.extra.push(stem);
+    }
     if (kind === 'unknown') res.unknownNames.push(stem);
   }
 
