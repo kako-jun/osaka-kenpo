@@ -241,16 +241,15 @@ export function getArticleSortKey(article: string): number {
   if (kisokuMatch) return 50000 + (parseInt(kisokuMatch[1], 10) || 0);
   const keikaMatch = article.match(/^keika-(.+)$/);
   if (keikaMatch) return 75000 + (parseInt(keikaMatch[1], 10) || 0);
-  // 改正法を含む新形式の附則: 従来の suppl-N（101000 未満）の後に、改正法の古い順→法律番号→条番号
+  // 改正法を含む新形式の附則: 公布年→法律番号→条番号→枝番 を1つの整数に詰める（浮動小数の桁落ちを避ける）。
+  // 範囲: 法律番号・条番号 < 10000、枝番 < 1000。値は 1e11 超で、従来の suppl-N・amend-N より大きい
+  // （同じ法律で suppl-N と新形式は同じ区分、amend とは共存しない）
   const amending = parseAmendingSupplementary(article);
   if (amending) {
     const year = ERAS[amending.era].startYear + amending.eraYear - 1;
     return (
-      101000 +
-      (year - 1800) +
-      amending.lawNumber / 1e4 +
-      amending.articleNo / 1e8 +
-      (amending.branch ?? 0) / 1e12
+      (((year - 1800) * 1e4 + amending.lawNumber) * 1e4 + amending.articleNo) * 1e3 +
+      (amending.branch ?? 0)
     );
   }
   const supplMatch = article.match(/^suppl-(.+)$/);

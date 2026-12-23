@@ -132,16 +132,39 @@ describe('附則（改正法を含む新形式 suppl-<元号><年>-<法律番号
     expect(ids(r.supplementary)).toEqual(['suppl-1', 'suppl-3', 'suppl-h29-44-1', 'suppl-r6-33-1']);
   });
 
-  it('附則は本文・規則・経過規定より後ろ、修正条項（amend）より前', () => {
+  it('附則は本文・規則・経過規定より後ろ、従来の suppl-N より後', () => {
     expect(getArticleSortKey('suppl-r6-33-1')).toBeGreaterThan(getArticleSortKey('999'));
     expect(getArticleSortKey('suppl-r6-33-1')).toBeGreaterThan(getArticleSortKey('keika-6'));
-    expect(getArticleSortKey('suppl-r6-33-1')).toBeLessThan(getArticleSortKey('amend-1'));
+    expect(getArticleSortKey('suppl-r6-33-1')).toBeGreaterThan(getArticleSortKey('suppl-999'));
   });
 
   it('Nostalgic ID は条ファイル名からそのまま作られる', () => {
     expect(getNostalgicId('jp', 'minpou', 'suppl-r6-33-1')).toBe(
       'osaka-kenpo-jp-minpou-suppl-r6-33-1'
     );
+  });
+});
+
+describe('新形式の附則のキーは桁が衝突しない', () => {
+  it('枝番・大きな法律番号・条番号でも全て別のキーで、順序が保たれる', () => {
+    const expected = [
+      'suppl-r6-33-1',
+      'suppl-r6-33-1-2',
+      'suppl-r6-33-1-3',
+      'suppl-r6-33-1-10',
+      'suppl-r6-33-2',
+      'suppl-r6-33-10',
+      'suppl-r6-33-999',
+      'suppl-r6-34-1',
+      'suppl-r6-9999-1',
+      'suppl-r7-1-1',
+    ];
+    const keys = expected.map(getArticleSortKey);
+    expect(new Set(keys).size).toBe(expected.length);
+    expect(
+      [...expected].reverse().sort((a, b) => getArticleSortKey(a) - getArticleSortKey(b))
+    ).toEqual(expected);
+    keys.forEach((k) => expect(Number.isSafeInteger(k)).toBe(true));
   });
 });
 
