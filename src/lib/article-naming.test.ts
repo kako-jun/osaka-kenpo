@@ -145,6 +145,29 @@ describe('附則（改正法を含む新形式 suppl-<元号><年>-<法律番号
   });
 });
 
+describe('新形式の附則: 範囲外・不正な名前は新形式として扱わない', () => {
+  it.each([
+    'suppl-r6-10000-1',
+    'suppl-r6-33-10000',
+    'suppl-r6-1-1-1000',
+    'suppl-r99999-1-1',
+    'suppl-r0-33-1',
+    'suppl-r6-0-1',
+    'suppl-r6-33-0',
+    'suppl-r6-33-1-0',
+    'suppl-r6-33-1-',
+  ])('%s は null', (id) => {
+    expect(parseAmendingSupplementary(id)).toBeNull();
+    expect(getArticleSortKey(id)).toBeLessThan(200000);
+  });
+
+  it('境界値は新形式', () => {
+    expect(parseAmendingSupplementary('suppl-r99-9999-9999-999')).not.toBeNull();
+    expect(parseAmendingSupplementary('suppl-m1-1-1-1')).not.toBeNull();
+    expect(Number.isSafeInteger(getArticleSortKey('suppl-r99-9999-9999-999'))).toBe(true);
+  });
+});
+
 describe('新形式の附則のキーは桁が衝突しない', () => {
   it('枝番・大きな法律番号・条番号でも全て別のキーで、順序が保たれる', () => {
     const expected = [

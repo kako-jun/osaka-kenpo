@@ -50,13 +50,16 @@ export interface AmendingSupplementary {
 export function parseAmendingSupplementary(article: string): AmendingSupplementary | null {
   const m = article.match(/^suppl-([mtshr])(\d+)-(\d+)-(\d+)(?:-(\d+))?$/);
   if (!m) return null;
-  return {
-    era: m[1],
-    eraYear: parseInt(m[2], 10),
-    lawNumber: parseInt(m[3], 10),
-    articleNo: parseInt(m[4], 10),
-    branch: m[5] !== undefined ? parseInt(m[5], 10) : undefined,
-  };
+  const eraYear = parseInt(m[2], 10);
+  const lawNumber = parseInt(m[3], 10);
+  const articleNo = parseInt(m[4], 10);
+  const branch = m[5] !== undefined ? parseInt(m[5], 10) : undefined;
+  // 並びキーを整数に詰めるための範囲（範囲外は新形式とみなさず、従来形式の扱いに落とす）
+  if (eraYear < 1 || eraYear > 99) return null;
+  if (lawNumber < 1 || lawNumber > 9999) return null;
+  if (articleNo < 1 || articleNo > 9999) return null;
+  if (branch !== undefined && (branch < 1 || branch > 999)) return null;
+  return { era: m[1], eraYear, lawNumber, articleNo, branch };
 }
 
 /**
