@@ -47,6 +47,7 @@
     "clean:titles": "node scripts/clean-law-titles.js",
     "check:titles": "python3 scripts/find_missing_titles.py",
     "classify:titles": "node scripts/classify-empty-titles.js",
+    "check:completeness": "node scripts/tools/check-completeness.mjs",
     "db:seed": "node scripts/tools/generate-d1-seed.js > db/seed.sql",
     "db:schema:push": "node scripts/tools/d1-curl-execute.js db/schema-clean.sql",
     "db:seed:push": "node scripts/tools/d1-curl-execute.js db/seed.sql --parallel=10",

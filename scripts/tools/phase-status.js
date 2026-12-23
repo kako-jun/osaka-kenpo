@@ -9,6 +9,8 @@
  *   Phase 2: + commentary（標準日本語の解説）
  *   Phase 3: + osakaText（大阪弁訳）
  *   Phase 4: + commentaryOsaka（大阪弁解説）
+ *   Phase は累積。上位の欄だけあって途中の欄が空の条（例: commentaryOsaka はあるが commentary が無い）は
+ *   「欠落あり」として別枠で出し、全体を「完了」と判定しない。
  *
  * 使い方:
  *   node scripts/tools/phase-status.js              # 全法律のサマリ
@@ -25,6 +27,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import yaml from 'js-yaml';
+import { classifyPhase } from './phase-status-lib.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..', '..');
@@ -52,6 +55,7 @@ function analyzeLaw(category, law) {
     p3: 0,
     p4: 0,
     remaining: { commentary: [], osakaText: [], commentaryOsaka: [] },
+    gapped: [], // 途中の欄が抜けている条: { id, gaps }
   };
   for (const f of files) {
     let d;
@@ -67,7 +71,7 @@ function analyzeLaw(category, law) {
       stats.deleted++;
       continue;
     }
-    if (!(d.originalText || []).length) {
+    if (classifyPhase(d).phase === 0) {
       stats.empty++;
       continue;
     }
@@ -75,10 +79,9 @@ function analyzeLaw(category, law) {
     const hasC = (d.commentary || []).length > 0;
     const hasO = (d.osakaText || []).length > 0;
     const hasCO = (d.commentaryOsaka || []).length > 0;
-    if (hasCO) stats.p4++;
-    else if (hasO) stats.p3++;
-    else if (hasC) stats.p2++;
-    else stats.p1++;
+    const { phase, gaps } = classifyPhase(d);
+    stats[`p${phase}`]++;
+    if (gaps.length) stats.gapped.push({ id, gaps });
     if (!hasC) stats.remaining.commentary.push(id);
     if (!hasO) stats.remaining.osakaText.push(id);
     if (!hasCO) stats.remaining.commentaryOsaka.push(id);
@@ -120,6 +123,14 @@ function listLaws() {
   return all;
 }
 
+function printGapped(stats) {
+  if (!stats.gapped.length) return;
+  console.log(
+    `欠落あり（途中の欄が抜けている条）: ${stats.gapped.length}条 → 完了とは判定しません`
+  );
+  console.log(`  ${formatList(stats.gapped.map((g) => `${g.id}[${g.gaps.join('+')}なし]`))}`);
+}
+
 function printLawDetail(stats) {
   const { category, law, active, deleted, empty, p1, p2, p3, p4 } = stats;
   console.log(`${category}/${law}`);
@@ -128,7 +139,8 @@ function printLawDetail(stats) {
       (empty ? ` / 原文なし: ${empty} (未着手)` : '')
   );
   console.log(`Phase 4: ${p4} / Phase 3: ${p3} / Phase 2: ${p2} / Phase 1: ${p1}`);
-  if (active === p4) {
+  printGapped(stats);
+  if (active === p4 && !stats.gapped.length) {
     console.log('→ 全フェーズ完了済み。');
     return;
   }
@@ -180,20 +192,23 @@ function main() {
   // サマリ（全法律）
   let tActive = 0;
   let tP4 = 0;
+  let tGapped = 0;
   console.log('category/law: 有効条文(削除) | P4 P3 P2 P1');
   console.log('---');
   for (const [cat, law] of laws) {
     const s = analyzeLaw(cat, law);
     tActive += s.active;
     tP4 += s.p4;
-    const done = s.active > 0 && s.active === s.p4 ? ' [完了]' : '';
+    tGapped += s.gapped.length;
+    const done = s.active > 0 && s.active === s.p4 && !s.gapped.length ? ' [完了]' : '';
+    const gap = s.gapped.length ? ` 欠落あり:${s.gapped.length}条` : '';
     console.log(
-      `${cat}/${law}: ${s.active}条(${s.deleted}) | P4:${s.p4} P3:${s.p3} P2:${s.p2} P1:${s.p1}${done}`
+      `${cat}/${law}: ${s.active}条(${s.deleted}) | P4:${s.p4} P3:${s.p3} P2:${s.p2} P1:${s.p1}${gap}${done}`
     );
   }
   console.log('---');
   const pct = tActive ? ((tP4 / tActive) * 100).toFixed(1) : '0.0';
-  console.log(`合計: 有効 ${tActive}条 / Phase 4 完了 ${tP4}条 (${pct}%)`);
+  console.log(`合計: 有効 ${tActive}条 / Phase 4 完了 ${tP4}条 (${pct}%) / 欠落あり ${tGapped}条`);
 }
 
 main();
