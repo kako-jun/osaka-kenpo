@@ -4,7 +4,7 @@ titleOsaka: ''
 originalText:
   - The international committee shall choose its chairman and secretary by secret ballot. The governments of the high contracting parties shall be notified of the result of such elections.
   - The chairman and secretary of the committee, and the director of the bureau, must belong to different countries.
-  - After having been formed, the committee shall hold no new elections and make no appointments until three months after notice thereof shall have been given to all the members by the bureau of the committee.
+  - After having been formed, the committee shall hold no new elections and make no new appointments until three months after notice thereof shall have been given to all the members by the bureau of the committee.
 osakaText:
   - 国際委員会はな、議長と書記を秘密投票で選ぶことになっとるんやで。その選挙の結果は、締約国の政府にちゃんと知らされることになっとるんや。
   - 委員会の議長と書記、それに局の局長は、それぞれ違う国の出身やないとあかんことになっとるんやねん。
@@ -14,6 +14,7 @@ commentary:
   - 議長・書記・局長という組織の中枢を担う三つの役職を、あえて異なる国の出身者で占めるよう義務づけているのは、特定の一国が国際度量衡局の運営を実質的に支配することを防ぐための工夫です。規則第8条で委員14人が異なる国に属さなければならないと定められているのと同じ発想が、より中枢に近い役職についても徹底されています。
   - 例えば、ある国の出身者がすでに委員会の議長を務めている場合、その同じ国の出身者が書記や局長に選ばれることは、この条文によって認められません。また、委員会が発足した後は、選挙や任命を行うたびに、全委員に3か月前までに予告することを求めているのは、遠隔地にいる委員も含めて、全員が準備して参加できるようにし、拙速な人事を防ぐためです。
   - この3か月という猶予期間の規定は、規則第13条で定められた「休会中の通信による意見聴取」の仕組みとも通じるものであり、委員会が対面で頻繁に集まれない当時の事情の中でも、性急な決定を避けて手続きの正当性を確保しようとする、条約全体に共通する慎重な姿勢を示しています。
+  - なお、この規則は1921年10月6日のセーヴル条約で改められ、現行（BIPM公開の最新版）では規則第9条と第10条の順序が入れ替わっています。本条の内容は現行の規則第9条にあたり、委員会が秘密投票で議長と書記を選ぶこと、議長・書記・局長が別々の国に属することなどは、ほぼ同じ内容で引き継がれています。
 commentaryOsaka:
   - トップの役職を、みんな同じ出身の人で固めてしもたら、周りから公平に見えへんようになってまうことってあるやろ。
   - この条文はな、国際委員会が議長と書記を秘密投票で選ぶこと、その結果を締約国政府に知らせることを決めとるんや。そんで、議長と書記、それに局長の三つの役職は、それぞれ違う国の出身者やないとあかんことになっとるんやで。委員会が発足したすぐ後は、全メンバーに知らせてから3か月経つまでは、新しい選挙も任命もできへんことになっとるんやな。
