@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getArticle, getArticleNavList, getLawMetadata, type ArticleNavRow } from '@/lib/db';
 import { ArticleClient } from './ArticleClient';
 import { lawsMetadata } from '@/data/lawsMetadata';
-import { navExcerptFromHead, formatArticleNumber, getArticleSortKey } from '@/lib/utils';
+import { navExcerptFromHead, getArticleLabel, getArticleSortKey, isPreamble } from '@/lib/utils';
 import buildDateJson from '@/data/build-date.json';
 
 export const runtime = 'edge';
@@ -17,7 +17,7 @@ export async function generateMetadata({
   const lawName = staticLaw?.shortName || law;
 
   const articleRow = await getArticle(law_category, law, article);
-  const articleLabel = formatArticleNumber(article);
+  const articleLabel = getArticleLabel(article, articleRow?.title);
 
   if (articleRow?.is_deleted === 1) {
     return {
@@ -26,7 +26,10 @@ export async function generateMetadata({
     };
   }
 
-  const articleTitle = articleRow?.title ? `${articleLabel}（${articleRow.title}）` : articleLabel;
+  const articleTitle =
+    articleRow?.title && !isPreamble(article)
+      ? `${articleLabel}（${articleRow.title}）`
+      : articleLabel;
   const title = `${articleTitle} - ${lawName} - おおさかけんぽう`;
 
   let description = `${lawName} ${articleLabel}を大阪弁で親しみやすく解説。`;
@@ -127,7 +130,7 @@ export default async function ArticlePage({
           <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-[0_0_20px_rgba(0,0,0,0.08)] p-8 text-center">
             <div className="text-gray-400 text-5xl mb-6">§</div>
             <h1 className="text-2xl font-bold text-gray-400 mb-4">
-              {formatArticleNumber(article)}
+              {getArticleLabel(article, articleRow.title)}
             </h1>
             <p className="text-gray-500 text-lg mb-8">この条文は削除されています</p>
             <a
@@ -170,7 +173,7 @@ export default async function ArticlePage({
 
   // JSON-LD: このサイトの独自価値は「大阪弁での解説」。原文(e-Gov重複)ではなく
   // 大阪弁訳・大阪弁解説を articleBody に据えて、独自コンテンツとして宣言する。
-  const articleLabel = formatArticleNumber(article);
+  const articleLabel = getArticleLabel(article, articleRow.title);
   const osakaBody = [
     ...(articleData.osakaText || []),
     ...((articleData.commentaryOsaka || []) as string[]),

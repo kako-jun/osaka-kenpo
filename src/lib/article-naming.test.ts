@@ -1,0 +1,157 @@
+import { describe, it, expect } from 'vitest';
+import {
+  formatArticleNumber,
+  getArticleLabel,
+  getArticleSortKey,
+  parseAmendingSupplementary,
+  isPreamble,
+} from '@/lib/utils';
+import { classifyArticles, getBaseArticleNumber } from '@/lib/article-classify';
+import { sortArticles } from '@/lib/article-loader-core/article-sorter';
+import { getNostalgicId } from '@/lib/eeyan';
+import type { ArticleData } from '@/lib/schemas/article';
+
+const rows = (...ids: string[]) => ids.map((article) => ({ article }));
+const ids = (list: { article: string | number }[]) => list.map((a) => String(a.article));
+
+describe('前文 preamble', () => {
+  it('isPreamble は preamble だけ true', () => {
+    expect(isPreamble('preamble')).toBe(true);
+    expect(isPreamble('1')).toBe(false);
+    expect(isPreamble(1)).toBe(false);
+  });
+
+  it('並びは第1条より前', () => {
+    expect(getArticleSortKey('preamble')).toBeLessThan(getArticleSortKey('1'));
+  });
+
+  it('番号表示は「前文」', () => {
+    expect(formatArticleNumber('preamble')).toBe('前文');
+  });
+
+  it('表示名は法律ごとの title（序言・Präambel 等）、空なら「前文」', () => {
+    expect(getArticleLabel('preamble', '序言')).toBe('序言');
+    expect(getArticleLabel('preamble', '<ruby>前文<rt>ぜんぶん</rt></ruby>')).toContain('前文');
+    expect(getArticleLabel('preamble', '')).toBe('前文');
+    expect(getArticleLabel('preamble', null)).toBe('前文');
+  });
+
+  it('前文以外は title があっても番号表示のまま', () => {
+    expect(getArticleLabel('1', '天皇')).toBe('第1条');
+    expect(getArticleLabel('suppl-1', '施行期日')).toBe('附則第1条');
+  });
+
+  it('classifyArticles: 本文区分の先頭に並ぶ（附則等には入らない）', () => {
+    const r = classifyArticles(rows('2', 'preamble', '1', '1-2', 'suppl-1'));
+    expect(ids(r.normal)).toEqual(['preamble', '1', '1-2', '2']);
+    expect(ids(r.supplementary)).toEqual(['suppl-1']);
+  });
+
+  it('ページ分割では最初のページ（基本番号1）に入る', () => {
+    expect(getBaseArticleNumber('preamble')).toBe(1);
+    expect(getBaseArticleNumber('121-2')).toBe(121);
+    expect(getBaseArticleNumber('suppl-1')).toBe(-1);
+  });
+
+  it('YAML ローダーの並びでも先頭', () => {
+    const mk = (article: string | number) => ({ article }) as ArticleData;
+    const sorted = sortArticles([mk(2), mk('preamble'), mk(1)]);
+    expect(sorted.map((a) => a.article)).toEqual(['preamble', 1, 2]);
+  });
+
+  it('Nostalgic ID は条ファイル名からそのまま作られる', () => {
+    expect(getNostalgicId('jp', 'constitution', 'preamble')).toBe(
+      'osaka-kenpo-jp-constitution-preamble'
+    );
+  });
+});
+
+describe('附則（改正法を含む新形式 suppl-<元号><年>-<法律番号>-<条>）', () => {
+  it('解析', () => {
+    expect(parseAmendingSupplementary('suppl-r6-33-1')).toEqual({
+      era: 'r',
+      eraYear: 6,
+      lawNumber: 33,
+      articleNo: 1,
+      branch: undefined,
+    });
+    expect(parseAmendingSupplementary('suppl-h29-44-1')?.era).toBe('h');
+    expect(parseAmendingSupplementary('suppl-s22-222-3-2')?.branch).toBe(2);
+  });
+
+  it('従来形式や他の形式は新形式ではない', () => {
+    expect(parseAmendingSupplementary('suppl-1')).toBeNull();
+    expect(parseAmendingSupplementary('suppl-12')).toBeNull();
+    expect(parseAmendingSupplementary('amend-1')).toBeNull();
+    expect(parseAmendingSupplementary('r6-33-1')).toBeNull();
+    expect(parseAmendingSupplementary('suppl-x6-33-1')).toBeNull();
+  });
+
+  it('表示名に改正法を出す', () => {
+    expect(formatArticleNumber('suppl-r6-33-1')).toBe('附則（令和6年法律第33号）第1条');
+    expect(formatArticleNumber('suppl-h29-44-1')).toBe('附則（平成29年法律第44号）第1条');
+    expect(formatArticleNumber('suppl-s22-222-3')).toBe('附則（昭和22年法律第222号）第3条');
+    expect(formatArticleNumber('suppl-t15-1-1')).toBe('附則（大正15年法律第1号）第1条');
+    expect(formatArticleNumber('suppl-m29-89-2')).toBe('附則（明治29年法律第89号）第2条');
+    expect(formatArticleNumber('suppl-r6-33-1-2')).toBe('附則（令和6年法律第33号）第1条の2');
+  });
+
+  it('既存の suppl-N の表示は変わらない', () => {
+    expect(formatArticleNumber('suppl-1')).toBe('附則第1条');
+    expect(formatArticleNumber('suppl-212')).toBe('附則第212条');
+  });
+
+  it('並び: 既存 suppl-N → 改正法の古い順 → 法律番号 → 条番号 → 枝番', () => {
+    const sorted = [
+      'suppl-r6-33-2',
+      'suppl-r6-33-1',
+      'suppl-h29-44-1',
+      'suppl-10',
+      'suppl-r6-9-5',
+      'suppl-2',
+      'suppl-s22-222-1',
+      'suppl-r6-33-1-2',
+      'suppl-m29-89-1',
+    ].sort((a, b) => getArticleSortKey(a) - getArticleSortKey(b));
+    expect(sorted).toEqual([
+      'suppl-2',
+      'suppl-10',
+      'suppl-m29-89-1',
+      'suppl-s22-222-1',
+      'suppl-h29-44-1',
+      'suppl-r6-9-5',
+      'suppl-r6-33-1',
+      'suppl-r6-33-1-2',
+      'suppl-r6-33-2',
+    ]);
+  });
+
+  it('suppl-N と新形式は同じ「附則」区分で、並びは正しい', () => {
+    const r = classifyArticles(rows('suppl-r6-33-1', '5', 'suppl-3', 'suppl-h29-44-1', 'suppl-1'));
+    expect(ids(r.normal)).toEqual(['5']);
+    expect(ids(r.supplementary)).toEqual(['suppl-1', 'suppl-3', 'suppl-h29-44-1', 'suppl-r6-33-1']);
+  });
+
+  it('附則は本文・規則・経過規定より後ろ、修正条項（amend）より前', () => {
+    expect(getArticleSortKey('suppl-r6-33-1')).toBeGreaterThan(getArticleSortKey('999'));
+    expect(getArticleSortKey('suppl-r6-33-1')).toBeGreaterThan(getArticleSortKey('keika-6'));
+    expect(getArticleSortKey('suppl-r6-33-1')).toBeLessThan(getArticleSortKey('amend-1'));
+  });
+
+  it('Nostalgic ID は条ファイル名からそのまま作られる', () => {
+    expect(getNostalgicId('jp', 'minpou', 'suppl-r6-33-1')).toBe(
+      'osaka-kenpo-jp-minpou-suppl-r6-33-1'
+    );
+  });
+});
+
+describe('既存形式の挙動は変わらない', () => {
+  it('並び・表示', () => {
+    expect(getArticleSortKey('suppl-1')).toBe(100001);
+    expect(getArticleSortKey('amend-1')).toBe(200001);
+    expect(getArticleSortKey('kisoku-1')).toBe(50001);
+    expect(getArticleSortKey('keika-1')).toBe(75001);
+    expect(getArticleSortKey('121-2')).toBeCloseTo(121.002);
+    expect(formatArticleNumber('amend-14')).toBe('修正第14条');
+  });
+});

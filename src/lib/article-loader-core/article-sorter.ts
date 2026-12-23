@@ -7,6 +7,10 @@ import type { ArticleData } from '../schemas/article';
  */
 export function sortArticles(articles: ArticleData[]): ArticleData[] {
   return articles.sort((a, b) => {
+    // 前文（preamble）はその法律の先頭
+    if (a.article === 'preamble') return b.article === 'preamble' ? 0 : -1;
+    if (b.article === 'preamble') return 1;
+
     const aNum =
       typeof a.article === 'number'
         ? a.article
