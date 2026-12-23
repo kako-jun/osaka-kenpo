@@ -1,0 +1,30 @@
+article: 1
+title: 第1条
+titleOsaka: ''
+originalText:
+- '1 The purposes of the Union are:'
+- a) to maintain and extend international cooperation among all its Member States for the improvement and rational use of telecommunications of all kinds;
+- a bis) to promote and enhance participation of entities and organizations in the activities of the Union and foster fruitful cooperation and partnership between them and Member States for the fulfilment of the overall objectives as embodied in the purposes of the Union;
+- b) to promote and to offer technical assistance to developing countries in the field of telecommunications, and also to promote the mobilization of the material, human and financial resources needed for its implementation, as well as access to information;
+- c) to promote the development of technical facilities and their most efficient operation with a view to improving the efficiency of telecommunication services, increasing their usefulness and making them, so far as possible, generally available to the public;
+- d) to promote the extension of the benefits of the new telecommunication technologies to all the world’s inhabitants;
+- e) to promote the use of telecommunication services with the objective of facilitating peaceful relations;
+- f) to harmonize the actions of Member States and promote fruitful and constructive cooperation and partnership between Member States and Sector Members in the attainment of those ends;
+- g) to promote, at the international level, the adoption of a broader approach to the issues of telecommunications in the global information economy and society, by cooperating with other world and regional intergovernmental organizations and those non-governmental organizations concerned with telecommunications.
+- '2 To this end, the Union shall in particular:'
+- a) effect allocation of bands of the radio-frequency spectrum, the allotment of radio frequencies and the registration of radio-frequency assignments and, for space services, of any associated orbital position in the geostationary-satellite orbit or of any associated characteristics of satellites in other orbits, in order to avoid harmful interference between radio stations of different countries;
+- b) coordinate efforts to eliminate harmful interference between radio stations of different countries and to improve the use made of the radio-frequency spectrum for radiocommunication services and of the geostationary-satellite and other satellite orbits;
+- c) facilitate the worldwide standardization of telecommunications, with a satisfactory quality of service;
+- d) foster international cooperation and solidarity in the delivery of technical assistance to the developing countries and the creation, development and improvement of telecommunication equipment and networks in developing countries by every means at its disposal, including through its participation in the relevant programmes of the United Nations and the use of its own resources, as appropriate;
+- e) coordinate efforts to harmonize the development of telecommunication facilities, notably those using space techniques, with a view to full advantage being taken of their possibilities;
+- f) foster collaboration among Member States and Sector Members with a view to the establishment of rates at levels as low as possible consistent with an efficient service and taking into account the necessity for maintaining independent financial administration of telecommunications on a sound basis;
+- g) promote the adoption of measures for ensuring the safety of life through the cooperation of telecommunication services;
+- h) undertake studies, make regulations, adopt resolutions, formulate recommendations and opinions, and collect and publish information concerning telecommunication matters;
+- i) promote, with international financial and development organizations, the establishment of preferential and favourable lines of credit to be used for the development of social projects aimed, inter alia, at extending telecommunication services to the most isolated areas in countries;
+- j) promote participation of concerned entities in the activities of the Union and cooperation with regional and other organizations for the fulfilment of the purposes of the Union.
+osakaText: []
+commentary:
+- 第1条は、ITU（国際電気通信連合）が何のために存在するのかを定める条文です。第1項では、あらゆる種類の電気通信の改善と合理的な利用のために、加盟国どうしの国際協力を維持・拡大することをはじめ、開発途上国への技術援助、技術設備の発展、新しい電気通信技術の恩恵を世界のすべての人々に広げること、平和的な関係の促進などが目的として挙げられています。
+- 第2項は、その目的を果たすために連合が特に行うことを列挙しています。代表的なものは、無線周波数帯の分配や周波数の割当て・登録を行い、異なる国の無線局の間で有害な混信が起きないようにすること、電気通信の世界的な標準化を進めること、開発途上国への技術援助で協力すること、人命の安全のための措置を促すこと、電気通信に関する情報を収集して公表することなどです。
+- たとえば、スマートフォンが国をまたいでも使えたり、国ごとにばらばらの電波が互いに干渉しなかったりするのは、周波数の調整と標準化という、この条文が掲げる仕事が土台にあるからです。この条文は、ITUの活動全体の目的であり、以降の各条文はこの目的を実現するための仕組みを定めていると読むことができます。
+commentaryOsaka: []
