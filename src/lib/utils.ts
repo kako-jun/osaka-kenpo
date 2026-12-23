@@ -75,11 +75,12 @@ export function formatArticleNumber(article: number | string): string {
   const amending = parseAmendingSupplementary(s);
   if (amending) {
     const era = ERAS[amending.era];
+    // 元年は「元年」と表示する（平成元年・令和元年 など）
+    const year = amending.eraYear === 1 ? '元' : String(amending.eraYear);
+    const law = `附則（${era.name}${year}年法律第${amending.lawNumber}号）`;
+    if (amending.articleNo === undefined) return law;
     const branch = amending.branch !== undefined ? `の${amending.branch}` : '';
-    if (amending.articleNo === undefined) {
-      return `附則（${era.name}${amending.eraYear}年法律第${amending.lawNumber}号）`;
-    }
-    return `附則（${era.name}${amending.eraYear}年法律第${amending.lawNumber}号）第${amending.articleNo}条${branch}`;
+    return `${law}第${amending.articleNo}条${branch}`;
   }
   const supplMatch = s.match(/^suppl-(.+)$/);
   if (supplMatch) return `附則第${supplMatch[1]}条`;
