@@ -1,0 +1,20 @@
+article: 24
+title: 第24条
+titleOsaka: ''
+originalText:
+  - '1. The only lights which may be used as light signals for pedestrians only are the following, which shall have the meanings here assigned to them:'
+  - '(a) Non-flashing lights:'
+  - (i) A green light shall mean that pedestrians may cross;
+  - (ii) An amber light shall mean that pedestrians may not cross, but that those already on the carriageway may continue to the other side;
+  - (iii) A red light shall mean that pedestrians may not enter the carriageway;
+  - '(b) Flashing lights: a flashing green light shall mean that the period during which pedestrians may cross the carriageway is about to end and the red light is about to appear.'
+  - 2. Light signals for pedestrians shall preferably be of the two-colour system, comprising two lights, red and green respectively; however, they may be of the three-colour system, comprising three lights, red, amber and green respectively. Two lights shall never be shown simultaneously.
+  - 3. The lights shall be arranged vertically, with the red light always at the top and the green light always at the bottom. The red light shall preferably be in the form of a standing pedestrian or of standing pedestrians and the green light in the form of a walking pedestrian or of walking pedestrians.
+  - 4. Light signals for pedestrians shall be so designed and arranged as to exclude any possibility of their being mistaken by drivers for light signals for vehicular traffic.
+  - 5. Light signals for pedestrians may be supplemented by audible or tactile signals at pedestrian crossings to facilitate crossings of the carriageway by blind pedestrians.
+osakaText: []
+commentary:
+  - この条は、歩行者専用の信号について定めています。歩行者用の信号灯は、点滅しない緑（渡ってよい）、黄（新たに渡ってはいけないが、すでに車道にいる人は反対側まで進んでよい）、赤（車道に入ってはいけない）と、点滅する緑（渡ってよい時間がまもなく終わり、赤が出ること）に限られます。
+  - 歩行者用の信号は、赤と緑の2色式が望ましいとされますが、赤・黄・緑の3色式でもかまいません。灯火は縦に並べ、赤を常に上、緑を常に下に置きます。赤は立っている歩行者の形、緑は歩いている歩行者の形にするのが望ましいとされています。運転者が車両用の信号と間違えないような設計・配置が求められ、視覚に障害がある歩行者のために、音または触覚の信号を補うことができます。
+  - 例えば、歩行者用信号の緑が点滅し始めたら、渡る時間が終わりに近いという合図です。その時に渡り始めるのは避け、すでに渡っている人は急いで渡りきることになります。
+commentaryOsaka: []
