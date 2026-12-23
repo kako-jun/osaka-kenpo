@@ -1,0 +1,17 @@
+article: 5
+title: 第5条
+titleOsaka: ''
+originalText:
+- The articles specified in Article 2 may be registered.
+- Every registered packet must be prepaid.
+- The postage payable on registered articles is the same as that on articles not registered.
+- The charge to be made for registration and for return receipts must not exceed that made in the interior service of the country of origin.
+- In case of the loss of a registered article, except in the case of vis major, there shall be paid an indemnity of 50 francs to the sender, or, at his request, to the addressee, by the Administration of the country in the territory or in the maritime service of which the loss has occurred-that is to say, where the trace of the article has been lost,-unless, according to the legislation of such country, the Administration is not responsible for the loss of registered articles sent through its interior post.
+- The payment of this indemnity shall be effected with the least possible delay, and, at the latest, within a year from the date of application.
+- All claim for an indemnity is excluded if it be not made within one year, counting from the date on which the registered article was posted.
+osakaText: []
+commentary:
+- 第5条は、書留（registered）の扱いを定めています。第2条にある郵便物は書留にできます。書留は必ず前払いで、郵便料金は書留でない場合と同じです。書留の手数料と受領証（return receipts）の手数料は、差出国の国内郵便で取る額を超えてはなりません。
+- 書留の郵便物を失った場合は、不可抗力による場合を除き、差出人（本人の求めがあれば宛先人）に50フランの賠償金を支払います。支払うのは、紛失した場所、つまり郵便物の行方が分からなくなった国の郵便局です。ただし、その国の法律で、国内の書留の紛失について郵便局が責任を負わないとされている場合は除きます。
+- 賠償金の支払いは、できる限り早く、遅くとも申し出から1年以内に行います。賠償を求める申し出は、郵便物を差し出した日から1年以内にしなければ、請求できなくなります。たとえば、書留を出して1年半たってから紛失に気づいても、この条約のもとでは賠償を求められません。
+commentaryOsaka: []

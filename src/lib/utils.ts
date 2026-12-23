@@ -39,25 +39,26 @@ export interface AmendingSupplementary {
   era: string; // m / t / s / h / r
   eraYear: number; // 元号の年
   lawNumber: number; // 改正法の法律番号
-  articleNo: number; // 附則の条番号
+  articleNo?: number; // 附則の条番号（条番号のない附則は undefined）
   branch?: number; // 枝番（附則第1条の2 → 2）
 }
 
 /**
- * 改正法を含む新形式の附則 `suppl-<元号略号><年>-<法律番号>-<条番号>[-<枝番>]` を解析する。
+ * 改正法を含む新形式の附則 `suppl-<元号略号><年>-<法律番号>[-<条番号>[-<枝番>]]` を解析する。
+ * 条番号を持たない附則（附則の本文だけのもの）は `suppl-<元号略号><年>-<法律番号>`（articleNo なし）。
  * 従来形式（suppl-N）や他の形式は null
  */
 export function parseAmendingSupplementary(article: string): AmendingSupplementary | null {
-  const m = article.match(/^suppl-([mtshr])(\d+)-(\d+)-(\d+)(?:-(\d+))?$/);
+  const m = article.match(/^suppl-([mtshr])(\d+)-(\d+)(?:-(\d+)(?:-(\d+))?)?$/);
   if (!m) return null;
   const eraYear = parseInt(m[2], 10);
   const lawNumber = parseInt(m[3], 10);
-  const articleNo = parseInt(m[4], 10);
+  const articleNo = m[4] !== undefined ? parseInt(m[4], 10) : undefined;
   const branch = m[5] !== undefined ? parseInt(m[5], 10) : undefined;
   // 並びキーを整数に詰めるための範囲（範囲外は新形式とみなさず、従来形式の扱いに落とす）
   if (eraYear < 1 || eraYear > 99) return null;
   if (lawNumber < 1 || lawNumber > 9999) return null;
-  if (articleNo < 1 || articleNo > 9999) return null;
+  if (articleNo !== undefined && (articleNo < 1 || articleNo > 9999)) return null;
   if (branch !== undefined && (branch < 1 || branch > 999)) return null;
   return { era: m[1], eraYear, lawNumber, articleNo, branch };
 }
@@ -74,8 +75,12 @@ export function formatArticleNumber(article: number | string): string {
   const amending = parseAmendingSupplementary(s);
   if (amending) {
     const era = ERAS[amending.era];
+    // 元年は「元年」と表示する（平成元年・令和元年 など）
+    const year = amending.eraYear === 1 ? '元' : String(amending.eraYear);
+    const law = `附則（${era.name}${year}年法律第${amending.lawNumber}号）`;
+    if (amending.articleNo === undefined) return law;
     const branch = amending.branch !== undefined ? `の${amending.branch}` : '';
-    return `附則（${era.name}${amending.eraYear}年法律第${amending.lawNumber}号）第${amending.articleNo}条${branch}`;
+    return `${law}第${amending.articleNo}条${branch}`;
   }
   const supplMatch = s.match(/^suppl-(.+)$/);
   if (supplMatch) return `附則第${supplMatch[1]}条`;
@@ -244,14 +249,14 @@ export function getArticleSortKey(article: string): number {
   if (kisokuMatch) return 50000 + (parseInt(kisokuMatch[1], 10) || 0);
   const keikaMatch = article.match(/^keika-(.+)$/);
   if (keikaMatch) return 75000 + (parseInt(keikaMatch[1], 10) || 0);
-  // 改正法を含む新形式の附則: 公布年→法律番号→条番号→枝番 を1つの整数に詰める（浮動小数の桁落ちを避ける）。
+  // 改正法を含む新形式の附則（条番号なしは 0 として同じ法律の第1条より前）: 公布年→法律番号→条番号→枝番 を1つの整数に詰める（浮動小数の桁落ちを避ける）。
   // 範囲: 法律番号・条番号 < 10000、枝番 < 1000。値は 1e11 超で、従来の suppl-N・amend-N より大きい
   // （同じ法律で suppl-N と新形式は同じ区分、amend とは共存しない）
   const amending = parseAmendingSupplementary(article);
   if (amending) {
     const year = ERAS[amending.era].startYear + amending.eraYear - 1;
     return (
-      (((year - 1800) * 1e4 + amending.lawNumber) * 1e4 + amending.articleNo) * 1e3 +
+      (((year - 1800) * 1e4 + amending.lawNumber) * 1e4 + (amending.articleNo ?? 0)) * 1e3 +
       (amending.branch ?? 0)
     );
   }
