@@ -32,7 +32,7 @@ export async function generateMetadata({
       : articleLabel;
   const title = `${articleTitle} - ${lawName} - おおさかけんぽう`;
 
-  let description = `${lawName} ${articleLabel}を大阪弁で親しみやすく解説。`;
+  let description = `${lawName} ${articleLabel}をおおさか弁で親しみやすく解説。`;
   if (articleRow?.osaka_text) {
     try {
       const parsed = JSON.parse(articleRow.osaka_text);

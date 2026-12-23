@@ -14,7 +14,7 @@ export async function generateMetadata({
   const categoryTitle =
     LAW_CATEGORIES[law_category as keyof typeof LAW_CATEGORIES] || '法律カテゴリ';
   const title = `${categoryTitle} - おおさかけんぽう`;
-  const description = `${categoryTitle}の法律一覧。おおさかけんぽうで条文を大阪弁で親しみやすく読めます。`;
+  const description = `${categoryTitle}の法律一覧。おおさかけんぽうで条文をおおさか弁で親しみやすく読めます。`;
 
   return {
     title,

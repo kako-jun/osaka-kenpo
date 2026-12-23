@@ -12,8 +12,8 @@
 | -------- | ---------------------------------- |
 | Phase 1  | `originalText` がある              |
 | Phase 2  | + `commentary`（標準日本語の解説） |
-| Phase 3  | + `osakaText`（大阪弁訳）          |
-| Phase 4  | + `commentaryOsaka`（大阪弁解説）  |
+| Phase 3  | + `osakaText`（おおさか弁訳）          |
+| Phase 4  | + `commentaryOsaka`（おおさか弁解説）  |
 
 進捗の確認: `node scripts/tools/phase-status.js [category/law_slug]`
 
@@ -25,7 +25,7 @@
 | 任意のURL        | 歴史法・外国法・条約 | URLから原文を取得してパース（**残りの preparing 法律の主経路**） |
 | テキスト貼り付け | 上記で取れないもの   | 貼り付けテキストをパース                                         |
 
-- e-Gov再取得で既存の大阪弁訳を復元する場合: `node scripts/tools/restore-osaka-by-content.js <law_id>`（jp カテゴリのみ）
+- e-Gov再取得で既存のおおさか弁訳を復元する場合: `node scripts/tools/restore-osaka-by-content.js <law_id>`（jp カテゴリのみ）
 - e-Gov法令番号の一覧は [CLAUDE.md](../../CLAUDE.md) を参照
 
 ### 0.1. 定番ソースの確認（Wikisourceを優先・存在しない場合は自動フォールバックしない）
@@ -108,7 +108,7 @@ src/data/laws/[category]/[law_name]/[article_number].yaml
 ```yaml
 article: 1
 title: '原文のタイトル'
-titleOsaka: '大阪弁のタイトル（未定なら空文字）'
+titleOsaka: 'おおさか弁のタイトル（未定なら空文字）'
 originalText:
   - '原文の段落1'
   - '原文の段落2'
@@ -158,7 +158,7 @@ categories:
 ```yaml
 name: '刑法' # 正式名称
 shortName: '刑法' # 短い表示名（任意）
-badge: '悪いことしたらアカンで？' # カードに出る大阪弁の一言（任意）
+badge: '悪いことしたらアカンで？' # カードに出るおおさか弁の一言（任意）
 year: 1907 # 成立年
 source: 'e-Gov法令検索' # 出典の名称
 description: '明治40年制定の刑法。犯罪と刑罰を定める基本刑法典。'
@@ -175,7 +175,7 @@ links: # 任意
 
 #### 有名条文データ (`famous_articles.yaml`) - 任意
 
-キー = 条文番号（文字列）、値 = 大阪弁の一言。`#` コメントで章分けしてよい:
+キー = 条文番号（文字列）、値 = おおさか弁の一言。`#` コメントで章分けしてよい:
 
 ```yaml
 # 総則
@@ -204,7 +204,7 @@ chapters:
 - **3段落以上、300文字以上**
 - 具体例を含める（「例えば」で始まる段落）
 - 歴史的背景や他の条文との関係にも言及する
-- 大阪弁解説（commentaryOsaka）の品質基準は [translation-style-guide.md](./translation-style-guide.md) を参照。**commentaryOsaka は commentary の大阪弁化ではない**。大阪らしい観点・たとえ話を軸に、一から独自に解説し直したもの（構成・切り口も commentary と揃えない）
+- おおさか弁解説（commentaryOsaka）の品質基準は [translation-style-guide.md](./translation-style-guide.md) を参照。**commentaryOsaka は commentary のおおさか弁化ではない**。おおさか先生の視点・身近な例え話を軸に、一から独自に解説し直したもの（構成・切り口も commentary と揃えない）
 
 ### 2.1. check-law-quality.js / check-hallucination.js の運用実態（重要）
 
@@ -257,21 +257,21 @@ chapters:
 
 ## 6. 翻訳作業のポイント
 
-### 6.1. 大阪弁翻訳のトーン
+### 6.1. おおさか弁翻訳のトーン
 
-- 「春日歩（大阪さん）」風の親しみやすい口調（キャラクター名は本文に出さない）
+- 「おおさか先生」（大人になった春日歩のイメージの大阪人）の口調。定義は translation-style-guide.md が正本（キャラクター名は本文に出さない）
 - 詳細は [translation-style-guide.md](./translation-style-guide.md) が正本
 
-### 6.2. 大阪弁翻訳の読みやすさ向上
+### 6.2. おおさか弁翻訳の読みやすさ向上
 
-長い複文の場合は、原文は変更せずに大阪弁のみ適切に分割して読みやすくする：
+長い複文の場合は、原文は変更せずにおおさか弁のみ適切に分割して読みやすくする：
 
 **基本方針:**
 
 - 原文は法的正確性を保つため変更しない
-- 大阪弁翻訳のみ複文を程よく分割する
+- おおさか弁翻訳のみ複文を程よく分割する
 - 1文ずつにする必要はないが、適度に区切って理解しやすくする
-- カッコ内の定義も大阪弁に統一する
+- カッコ内の定義もおおさか弁に統一する
 
 **分割例:**
 
@@ -286,7 +286,7 @@ osakaText:
   - '新しい産業も作れる技術やから、経済社会の発展の基盤になるんやで。'
 ```
 
-**カッコ内の定義も大阪弁化:**
+**カッコ内の定義もおおさか弁化:**
 
 ```yaml
 # 修正前
@@ -305,7 +305,7 @@ osakaText:
 - [ ] カテゴリページで法律が表示される
 - [ ] 法律一覧ページで全条文が表示される
 - [ ] 個別条文ページが正常に表示される
-- [ ] 原文・大阪弁の切り替えが動作する
+- [ ] 原文・おおさか弁の切り替えが動作する
 
 ### 7.2. アニメーション確認
 
@@ -350,7 +350,7 @@ osakaText:
 **対処:** 全テキストフィールドが配列形式になっているか確認
 
 **問題:** 枝番条文が欠落する
-**対処:** 過去に fetch-egov-law.js が枝番を落とす問題があった（修正済み）。追加後に `node scripts/tools/check-subdivided-articles-all-laws.js` で確認
+**対処:** 過去に fetch-egov-law.js が枝番を落とす問題があった（修正済み）。追加後に `node scripts/tools/check-completeness.mjs --law <slug>` で確認（詳細は scripts/tools/README.md）
 
 ### 8.3. リンク関連
 
