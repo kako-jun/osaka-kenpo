@@ -1,29 +1,37 @@
 article: kisoku-1
-title: 附属書（用語の定義）
+title: 附属書　国際電気通信連合の憲章、条約及び業務規則において使用する若干の用語の定義
 titleOsaka: ''
 originalText:
-- 'For the purpose of the above instruments of the Union, the following terms shall have the meanings defined below:'
-- 'Member State: A State which is considered to be a Member of the International Telecommunication Union in application of Article 2 of this Constitution.'
-- 'Sector Member: An entity or organization authorized in accordance with Article 19 of the Convention to participate in the activities of a Sector.'
-- 'Administration: Any governmental department or service responsible for discharging the obligations undertaken in the Constitution of the International Telecommunication Union, in the Convention of the International Telecommunication Union and in the Administrative Regulations.'
-- 'Harmful Interference: Interference which endangers the functioning of a radionavigation service or of other safety services or seriously degrades, obstructs or repeatedly interrupts a radiocommunication service operating in accordance with the Radio Regulations.'
-- 'Public Correspondence: Any telecommunication which the offices and stations must, by reason of their being at the disposal of the public, accept for transmission.'
-- 'Delegation: The totality of the delegates and, should the case arise, any representatives, advisers, attachés, or interpreters sent by the same Member State. Each Member State shall be free to make up its delegation as it wishes. In particular, it may include in its delegation, inter alia, in the capacity of delegates, advisers or attachés, persons belonging to any entity or organization authorized in accordance with the relevant provisions of the Convention.'
-- 'Delegate: A person sent by the government of a Member State to a plenipotentiary conference, or a person representing a government or an administration of a Member State at another conference or at a meeting of the Union.'
-- 'Operating Agency: Any individual, company, corporation or governmental agency which operates a telecommunication installation intended for an international telecommunication service or capable of causing harmful interference with such a service.'
-- 'Recognized Operating Agency: Any operating agency, as defined above, which operates a public correspondence or broadcasting service and upon which the obligations provided for in Article 6 of this Constitution are imposed by the Member State in whose territory the head office of the agency is situated, or by the Member State which has authorized this operating agency to establish and operate a telecommunication service on its territory.'
-- 'Radiocommunication: Telecommunication by means of radio waves.'
-- 'Broadcasting Service: A radiocommunication service in which the transmissions are intended for direct reception by the general public. This service may include sound transmissions, television transmissions or other types of transmission.'
-- 'International Telecommunication Service: The offering of a telecommunication capability between telecommunication offices or stations of any nature that are in or belong to different countries.'
-- 'Telecommunication: Any transmission, emission or reception of signs, signals, writing, images and sounds or intelligence of any nature by wire, radio, optical or other electromagnetic systems.'
-- 'Telegram: Written matter intended to be transmitted by telegraphy for delivery to the addressee. This term also includes radiotelegrams unless otherwise specified.'
-- 'Government Telecommunications: Telecommunications originating with any: – Head of State; – Head of government or members of a government; – Commanders-in-Chief of military forces, land, sea or air; – diplomatic or consular agents; – the Secretary-General of the United Nations; Heads of the principal organs of the United Nations; – the International Court of Justice, or replies to government telecommunications mentioned above.'
-- 'Private Telegrams: Telegrams other than government or service telegrams.'
-- 'Telegraphy: A form of telecommunication in which the transmitted information is intended to be recorded on arrival as a graphic document; the transmitted information may sometimes be presented in an alternative form or may be stored for subsequent use. Note: A graphic document records information in a permanent form and is capable of being filed and consulted; it may take the form of written or printed matter or of a fixed image.'
-- 'Telephony: A form of telecommunication primarily intended for the exchange of information in the form of speech.'
+- 連合の文書の適用上、次の用語は、次に定義する意味を有する。
+- 構成国　第二条の規定により国際電気通信連合の構成員と認められる国
+- 部門構成員　条約第十九条の規定に従い部門の活動に参加することを承認された団体又は機関
+- 主管庁　国際電気通信連合憲章、国際電気通信連合条約及び業務規則の義務を履行するためにとるべき措置について責任を有する政府の機関
+- 有害な混信　無線航行業務その他の安全業務の運用を妨害し、又は無線通信規則に従って行う無線通信業務の運用に重大な悪影響を与え、若しくはこれを反覆的に中断し若しくは妨害する混信
+- 公衆通信　局が公衆の用に供されている事実により、局が伝送するために受信しなければならない電気通信
+- 代表団　同一の構成国が派遣する代表及び場合により代表者、顧問、随員又は通訳の全体
+- 各構成国は、任意にその代表団を構成するものとし、特に、条約の関連規定により承認された団体又は機関に属する者を、特に代表、顧問又は随員の資格で、代表団に含めることができる。
+- 代表　全権委員会議に対して構成国の政府が派遣する者又は連合の他の会議若しくは会合において構成国の政府若しくは主管庁を代表する者
+- 事業体　個人、団体、企業又は政府の施設で、国際電気通信業務を行うための電気通信設備又は国際電気通信業務に有害な混信を生じさせるおそれのある電気通信設備を運用するもの
+- 認められた事業体　第一〇〇七号に定義する事業体のうち公衆通信業務又は放送業務を運用する事業体で、その主たる事務所の所在地がある構成国によって、又は自国の領域において電気通信業務に関する設置及び運用を当該事業体に許可した構成国によって、第六条に定める義務を課されたもの
+- 無線通信　電波による電気通信
+- 放送業務　一般公衆によって直接に受信されるための発射を行う無線通信業務。放送業務は、音響のための発射、テレビジョンのための発射その他の形態の発射を含むことができる。
+- 国際電気通信業務　異なった国に存在し又は属するすべての種類の電気通信の局の間における電気通信の提供
+- 電気通信　有線、無線、光線その他の電磁的方式によるすべての種類の記号、信号、文言、影像、音響又は情報のすべての伝送、発射又は受信
+- 電報　受取人に配達するため電信によって伝送することを意図した文言。この用語は、別段の定めがない限り、無線電報を含む。
+- 官用電気通信　次のいずれかのものから発する電気通信又はその返信
+- 元首
+- 政府の長又は政府の一員である者
+- 陸軍、海軍又は空軍の司令長官
+- 外交官又は領事官
+- 国際連合事務総長又は国際連合の主要機関の長
+- 国際司法裁判所
+- 私報　官用電報又は業務用電報以外の電報
+- 電信　伝送された情報を受信と同時に画像記録の形式で記録するための電気通信の形式。伝送された情報は、場合により、他の形式で提供すること又は将来の使用のために記録することができる。
+- 注　画像記録とは、情報の媒体であって、筆記され若しくは印刷された文言又は静止影像を永久的な形式で記録するものであり、かつ、整理し及び検索することができるものをいう。
+- 電話　主として言語の形式で情報を交換するための電気通信の形式
 osakaText: []
 commentary:
-- この附属書は、憲章、条約、業務規則で使われる主な用語の定義を集めたもので、第5条により憲章の不可分の一部とされています。加盟国、部門構成員、主管庁、有害な混信、公衆通信、代表団、運営機関、電気通信、電信、電話など、連合の文書を読むために必要な用語の意味がここで決められています。
-- たとえば、「有害な混信」は、無線航行業務その他の安全に関する業務の運用を危険にし、または無線通信規則に従って行われる無線通信業務を著しく劣化させ、妨げ、もしくは繰り返し中断させる混信、と定義されています。また「電気通信」は、符号、信号、文書、影像、音響または情報を、有線、無線、光学その他の電磁的方式で伝送し、発射し、または受信することを指すとされています。
-- 政府の電気通信（第1014号）の定義は、第41条の優先の対象を考えるときに参照されます。条文の本文を読むときは、重要な語が出てきたらこの附属書で定義を確認する、という使い方になります。
+- この附属書は、憲章、条約、業務規則で使われる主な用語の定義を集めたもので、第5条により憲章の不可分の一部とされています。構成国、部門構成員、主管庁、有害な混信、公衆通信、代表団、事業体、電気通信、電信、電話など、連合の文書を読むために必要な用語の意味がここで決められています。
+- たとえば、「有害な混信」は、無線航行業務その他の安全業務の運用を妨害し、または無線通信規則に従って行う無線通信業務の運用に重大な悪影響を与え、もしくはこれを反覆的に中断しもしくは妨害する混信、と定義されています。また「電気通信」は、有線、無線、光線その他の電磁的方式による、記号、信号、文言、影像、音響または情報の伝送、発射または受信を指すとされています。
+- 官用電気通信（第1014号）の定義は、第41条の優先の対象を考えるときに参照されます。条文の本文を読むときは、重要な語が出てきたらこの附属書で定義を確認する、という使い方になります。
 commentaryOsaka: []
