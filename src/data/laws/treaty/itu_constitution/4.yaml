@@ -1,14 +1,16 @@
 article: 4
-title: 第4条
+title: 連合の文書
 titleOsaka: ''
 originalText:
-- '1 The instruments of the Union are: – this Constitution of the International Telecommunication Union, – the Convention of the International Telecommunication Union, and – the Administrative Regulations.'
-- 2 This Constitution, the provisions of which are complemented by those of the Convention, is the basic instrument of the Union.
-- '3 The provisions of both this Constitution and the Convention are further complemented by those of the Administrative Regulations, enumerated below, which regulate the use of telecommunications and shall be binding on all Member States: – International Telecommunication Regulations, – Radio Regulations.'
-- 4 In the case of inconsistency between a provision of this Constitution and a provision of the Convention or of the Administrative Regulations, the Constitution shall prevail. In the case of inconsistency between a provision of the Convention and a provision of the Administrative Regulations, the Convention shall prevail.
+- １　連合の文書は、国際電気通信連合憲章、国際電気通信連合条約及び業務規則とする。
+- ２　この憲章は、連合の基本的文書とし、条約によって補足される。
+- ３　この憲章及び条約は、電気通信の利用を規律し、及びすべての構成国を拘束する次に掲げる業務規則によって、更に補足される。
+- 国際電気通信規則
+- 無線通信規則
+- ４　この憲章の規定と条約又は業務規則の規定との間に矛盾がある場合には、この憲章の規定が優先する。条約の規定と業務規則の規定との間に矛盾がある場合には、条約の規定が優先する。
 osakaText: []
 commentary:
-- 第4条は、ITUの「文書」にどのようなものがあり、どれが優先するのかを定めています。連合の文書は、この憲章、条約、そして業務規則（Administrative Regulations）の三つです。憲章は、条約によって補完される連合の基本文書だと明記されています。
-- 憲章と条約をさらに補うものとして、電気通信の利用を規律し、すべての加盟国を拘束する業務規則があります。ここで挙げられているのは、国際電気通信規則と無線通信規則の二つです。
+- 第4条は、ITUの「文書」にどのようなものがあり、どれが優先するのかを定めています。連合の文書は、この憲章、条約、そして業務規則（Administrative Regulations）の三つです。憲章は、条約によって補足される連合の基本的文書だと明記されています。
+- 憲章と条約をさらに補足するものとして、電気通信の利用を規律し、すべての構成国を拘束する業務規則があります。ここで挙げられているのは、国際電気通信規則と無線通信規則の二つです。
 - 矛盾があるときの優先順位は明確です。憲章の規定と、条約または業務規則の規定が食い違えば憲章が優先し、条約と業務規則が食い違えば条約が優先します。たとえば、ある規則の一部が憲章の内容に反しているように見える場合、規則よりも憲章の定めが基準になります。憲章を頂点とする三段の階層がここで決められています。
 commentaryOsaka: []
