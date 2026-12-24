@@ -421,7 +421,7 @@ export const lawsMetadata: LawsMetadata = {
           path: '/law/treaty/road_signs_convention',
           status: 'preparing',
           year: 1968,
-          badge: '世界共通！旅OK！',
+          badge: '標識を国際統一！',
         },
         {
           id: 'metre_convention',
