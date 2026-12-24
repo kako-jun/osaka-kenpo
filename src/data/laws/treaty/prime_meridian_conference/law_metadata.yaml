@@ -2,5 +2,6 @@ name: 国際子午線会議決議
 shortName: 国際子午線会議
 badge: 時間のルール！
 year: 1884
-source: International Meridian Conference (1884年10月1日-22日開催)
+source: International Conference Held at Washington for the Purpose of Fixing a Prime Meridian and a Universal Day, Protocols of the Proceedings（1884年）の最終文書（Final Act、1884年10月22日）にある7つの決議の英語本文。会議の決議で条約ではなく、公定訳がないため、英語を原文とする
+sourceUrl: https://www.gutenberg.org/ebooks/17759
 description: 世界標準時と経度0度の基準を決定した国際会議。グリニッジ天文台を通る子午線を経度0度と定め、世界を24の時間帯に分割する現在の時差システムを確立。スマートフォンの時刻表示や国際放送の時間調整の基盤。
