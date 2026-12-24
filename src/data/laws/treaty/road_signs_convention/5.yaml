@@ -3,24 +3,29 @@ title: 第5条
 titleOsaka: ''
 originalText:
   - '1. The system prescribed in this Convention differentiates between the following classes of road signs:'
-  - '(a) Danger warning signs: these signs are intended to warn road-users of a danger on the road and to inform them of its nature;'
-  - '(b) Regulatory signs: these signs are intended to inform road-users of special obligations, restrictions or prohibitions with which they must comply; they are subdivided into:'
+  - '(a) Danger warning signs: these signs are intended to warn road users of a danger on the road and to inform them of its nature;'
+  - '(b) Regulatory signs: these signs are intended to inform road users of special obligations, restrictions or prohibitions with which they must comply; they are subdivided into:'
   - (i) Priority signs;
-  - (ii) Prohibitory or restrictive signs;
+  - (ii) Prohibitory and restrictive signs;
   - (iii) Mandatory signs;
   - (iv) Special regulation signs;
-  - '(c) Informative signs: these signs are intended to guide road-users while they are travelling or to provide them with other information which may be useful; they are subdivided into:'
+  - '(c) Informative signs: these signs are intended to guide road users while they are travelling or to provide them with other information which may be useful; they are subdivided into:'
   - (i) Information, facilities or service signs;
-  - (ii) Direction, position or indication signs;
-  - Advance direction signs; Direction signs; Road identification signs; Place identification signs; Confirmatory signs; Indication signs;
-  - (iii) Additional panels.
-  - 2. Where this Convention allows a choice between several signs or several symbols,
-  - (a) Contracting Parties undertake to adopt only one of such signs or symbols for the whole of their territories;
+  - '(ii) Other information signs:'
+  - Advance direction signs;
+  - Direction signs;
+  - Road identification signs;
+  - Place identification signs;
+  - Confirmatory signs;
+  - Indication signs;
+  - '(d) Additional panels: these signs, only used with other signs, provide additional information.'
+  - 2. Where this Convention allows a choice between several signs, several symbols, or several colours,
+  - (a) Contracting Parties undertake to adopt only one of such signs or symbols for the whole of their territories and only one of such colours for the permanent signs of Annex 1, section A and Annex 1, section C and the relevant permanent signs of Annex 1, section B for the whole of their territories and only one of such colours for the temporary signs for the whole of their territories;
   - (b) Contracting Parties shall endeavour to reach regional agreements on the same choice;
   - (c) The provisions of Article 3, paragraph 3, of this Convention shall apply to signs and symbols of the types which are not chosen.
 osakaText: []
 commentary:
-  - この条は、道路標識を大きく3つの種類に分類しています。危険警告標識は、道路上の危険とその内容を知らせる標識です。規制標識は、道路利用者に特別な義務・制限・禁止を知らせる標識で、優先標識、禁止・制限標識、指示標識、特別規制標識に分かれます。案内標識は、旅行中の道路利用者を導いたり、有用な情報を提供したりする標識で、情報・施設・サービス標識、方向・位置・指示標識、補助パネルに分かれます。
-  - 第2項は、条約が複数の標識や記号から選べるようにしている場合の決まりです。締約国は、そのうち1つだけを自国の全域で採用すること、できるだけ地域的な合意で同じ選択をするよう努めること、選ばれなかった種類の標識には第3条第3項の取り替えの規定が適用されることが定められています。
-  - 例えば、条約が「止まれ」の標識に2つの型（B, 2a と B, 2b）を認めている場合、ある国は国内のどの道路でも片方の型だけを使います。国の中で場所によって型が違うと、運転者が戸惑うためです。分類があることで、色や形を見ただけで「警告」「規制」「案内」のどれかが分かるようになっています。
+  - この条は、道路標識を大きく4つの種類に分類しています。危険警告標識は、道路上の危険とその内容を知らせる標識です。規制標識は、道路利用者に特別な義務・制限・禁止を知らせる標識で、優先標識、禁止・制限標識、指示標識、特別規制標識に分かれます。案内標識は、移動中の道路利用者を導いたり、有用な情報を提供したりする標識で、情報・施設・サービス標識と、その他の情報標識（予告方向標識、方向標識、道路識別標識、地点識別標識、確認標識、表示標識）に分かれます。補助パネルは、ほかの標識と一緒にだけ使い、追加の情報を伝えるものです。
+  - 第2項は、条約が複数の標識・記号・色から選べるようにしている場合の決まりです。締約国は、標識や記号はそのうち1つだけを自国の全域で採用します。色も、危険警告標識、禁止・制限標識、関係する優先標識のうち常設のものについて1色、一時的な標識について1色を、全域で採用します。さらに、できるだけ地域的な合意で同じ選択をするよう努めること、選ばれなかった種類の標識や記号には第3条第3項の取り替えの規定が適用されることが定められています。
+  - 例えば、危険警告標識には、正三角形の型と、正方形の対角線を縦にした型の2つがあり、ある国は国内のどの道路でも片方の型だけを使います。国の中で場所によって型が違うと、運転者が戸惑うためです。分類があることで、色や形を見ただけで「警告」「規制」「案内」のどれかが分かるようになっています。
 commentaryOsaka: []
