@@ -2,23 +2,23 @@ article: 6
 title: 第6条
 titleOsaka: ''
 originalText:
-  - 'The international bureau of weights and measures shall be charged with the following duties:'
-  - 1st. All comparisons and verifications of the new prototypes of the meter and kilogram.
-  - 2d. The custody of the international prototypes.
-  - 3d. The periodical comparison of the national standards with the international prototypes and with their test copies, as well as comparisons of the standard thermometers.
-  - 4th. The comparison of the prototypes with the fundamental standards of non-metrical weights and measures used in different countries for scientific purposes.
-  - 5th. The sealing and comparison of geodesic measuring-bars.
-  - 6th. The comparison of standards and scales of precision, the verification of which may be requested by governments or by scientific societies, or even by constructors or men of science.
+  - 度量衡萬國中央局ハ左ノ事務ヲ擔任スヘシ
+  - 第一　新製メートル及キログランム原器ノ比較監査ニ關スル事
+  - 第二　萬國原器ノ保存
+  - 第三　定期ヲ以テ各國摸製原器ヲ萬國原器及其擬製品ト比較シ且各國標準寒暖計ヲ相比較スル事
+  - 第四　新製原器ヲ以テ各國及ヒ學術上ニ於テ使用スル所ノ度量衡原器ニシテメートル法ニ基カサルモノニ比較スル事
+  - 第五　測地用ノ尺度ヲメートル原器ニ照準シテ之ヲ比較スル事
+  - 第六　政府學士協會美術家又ハ學士ノ囑托ニ應シ諸原器及確正尺度ヲ比較監査スル事
 osakaText:
   - 国際度量衡局には、次の仕事が任されてるんやで。
   - 一つ目は、メートルとキログラムの新しい原器について、比べて確かめる作業を、すべて行うことや。
   - 二つ目は、国際原器を預かって、守っていくことやで。
   - 三つ目は、各国の国家標準器を、国際原器やその試験用の複製と、決まった間隔で比べることや。あわせて、標準温度計の比較もするんやで。
   - 四つ目は、原器と、いろんな国で科学のために使われてる、メートル法やない重さや長さの基本の標準器とを、比べることなんや。
-  - 五つ目は、測地に使う測定棒に封印をして、比べることやで。
+  - 五つ目は、測地に使うものさしを、メートル原器に照らし合わせて比べることやで。
   - 六つ目は、精密な標準器や目盛りの比較で、政府や学会、それに製作者や学者から頼まれたら、その確かめをすることやねん。
 commentary:
-  - この条文は、国際度量衡局が担うべき具体的な業務を6項目にわたって列挙したものです。新しいメートル原器・キログラム原器の比較と検定、国際原器の保管、各国の国家標準と国際原器との定期的な比較、非メートル系の基準との科学的比較、測地用計量桿の封印と比較、そして政府・学術団体・技術者などから依頼された標準器の比較検定が、それぞれ局の任務として明記されています。
+  - この条文は、国際度量衡局が担うべき具体的な業務を6項目にわたって列挙したものです。新しいメートル原器・キログラム原器の比較と検定、国際原器の保管、各国の国家標準と国際原器との定期的な比較、非メートル系の基準との科学的比較、測地用の尺度のメートル原器との照合、そして政府・学術団体・技術者などから依頼された標準器の比較検定が、それぞれ局の任務として明記されています。
   - これらの業務のうち、特に重要だったのが最初の項目、すなわち新しい原器の比較検定です。メートル条約締結後、国際度量衡局では白金イリジウム合金による新しい国際メートル原器と国際キログラム原器が製作され、既存の基準との厳密な比較検証が行われました。この作業の成果として、1889年に開催された第1回国際度量衡総会において、各締約国に国際原器の複製(国家原器)を配布することが決定されます。
   - 例えば、日本も1885年にこの条約に加盟しており、1889年の配布決定を受けて、翌1890年にフランスから「日本国メートル原器」(No.22)と「日本国キログラム原器」(No.6)が到着しました。これらは中央度量衡器検定所(現・産業技術総合研究所)で保管され、日本国内における長さと質量の基準として、以後長らく用いられました。局はこうした国家原器についても、定期的に国際原器と比較する任務を負い、長年にわたって経年変化を監視してきました。なお、メートルは1960年に、キログラムは2019年に、原器ではなく物理現象・物理定数による定義に改められており、現在は国際原器が単位を定義しているわけではありません。
   - なお、こうした比較検定の作業に必要な人員体制については第7条で、国際原器そのものの保管・アクセス制限については第8条で、それぞれ具体的に定められています。
