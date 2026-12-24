@@ -2,15 +2,13 @@ article: 3
 title: 第3条
 titleOsaka: ''
 originalText:
-- The general Union rate of postage is fixed at 25 centimes for a single prepaid letter.
-- Nevertheless, as a measure of conversion, the option is reserved to each country, in order to suit its monetary or other requirements, of levying a rate higher or lower than this charge, provided that it does not exceed 32 centimes or go below 20 centimes.
-- Every letter which does not exceed 15 grammes in weight shall be considered a single letter. The charge upon letters exceeding that weight shall be a single rate for every 15 grammes or fraction of 15 grammes.
-- The charge on unpaid letters shall be double the rate levied in the country of destination on prepaid letters.
-- The prepayment of post-cards is compulsory. The postage to be charged upon them is fixed at one-half of that on paid letters, with power to round off the fractions.
-- For all conveyance by sea of more than 300 nautical miles within the district of the Union, there may be added to the ordinary postage an additional charge which shall not exceed the half of the general Union rate fixed for a paid letter.
+- 聯合疆内ニ於テ拂ハシムヘキ郵便税ハ前拂ニテ信書一通廿五センチム（一センチムハ我カ凡ソ一厘九毛ニ當ル）ト定ム可シ然レトモ通貨其他計算上ノ異同ヲ調理セン爲メ右定税ヲ多少增減スルハ各國其自由ニ任スヘシ尤モ此增減ハ三十五センチムヨリ過超セサルヘク廿センチムヨリ減少セサルヘシ
+- 重量十五グラムニ過キサル信書ハ一通トナスヘシ故ニ此重量ニ超ル信書ハ毎十五グラム若シクハ其分數毎ニ一通ツヽノ定税ヲ拂ハシムベシ
+- 前拂セザル信書ハ其届先ノ國ニ於テ二倍税ヲ拂ハシムヘシ郵便端書ハ前拂スルヲ以テ定則トス尤モ其税額ハ前拂信書定税ノ半減タルヘシ若シ其税額ニ分數ヲ生スルカ如キハ之ヲ全數ニ充テヘシ
+- 聯合ノ疆内ニ於テ海運ノ路程三百海里以上ニ及フモノハ通常税ノ外更ニ增税ヲ拂ハシム此增税ハ聯合疆内ニ於テ前拂信書定税ノ半額ニ超ユヘカラス
 osakaText: []
 commentary:
-- 第3条は、書状の料金（郵便料金）を定めています。前払いの書状1通の連合共通料金は25サンチームです。ただし、各国の通貨事情に合わせて調整できるよう、20サンチームを下回らず32サンチームを超えない範囲で、国ごとに高低をつけることが認められています。
-- 重さの区切りは15グラムで、これを超える書状は、15グラム（またはその端数）ごとに1単位の料金がかかります。料金を払っていない書状は、到着国で前払いの書状に課される料金の2倍を取られます。はがきは前払いが必須で、料金は前払い書状の半分です。連合の区域内で300海里を超える海上運送がある場合は、連合共通料金の半分を超えない額を加算できます。
+- 第3条は、書状の料金（郵便料金）を定めています。前払いの書状1通の連合共通料金は25サンチームです。ただし、各国の通貨事情に合わせて調整できるよう、20サンチームを下回らず35サンチームを超えない範囲で、国ごとに高低をつけることが認められています。なお、上限の「三十五センチム」は日本の公定訳の数字で、米国政府の公式英訳では32サンチームです。
+- 重さの区切りは15グラムで、これを超える書状は、15グラム（またはその端数）ごとに1単位の料金がかかります。料金を払っていない書状は、到着国で前払いの書状に課される料金の2倍を取られます。はがきは前払いが必須で、料金は前払い書状の半分で、端数が出れば切り上げます。連合の区域内で300海里以上の海上運送がある場合は、連合共通料金の半分を超えない額を加算できます。
 - たとえば、20グラムの書状を前払いで出すなら、15グラムを超えているため2単位分の料金がかかります。切手を貼らずに出した場合は、受け取る側の国で、前払い料金の2倍を払うことになります。
 commentaryOsaka: []
