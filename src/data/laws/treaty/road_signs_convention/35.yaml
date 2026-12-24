@@ -2,14 +2,13 @@ article: 35
 title: 第35条
 titleOsaka: ''
 originalText:
-  - 1. The gates and half-gates of level-crossings shall be clearly marked in alternate stripes of red and white, red and yellow, black and white, or black and yellow. They may, however, be coloured white or yellow only, provided that a large red disc is displayed at the centre.
-  - '2. At all level-crossings which have neither gates nor half-gates there shall be placed, in the immediate vicinity of the railway line, sign A, 28 as described in Annex 1, section A. If there is a light signal giving warning of the approach of trains or sign B, 2, "STOP", sign A, 28 shall be placed on the same support as the light signal or sign B, 2. Placing of sign A, 28 is not mandatory at:'
-  - (a) An intersection between a road and a railway track at which rail traffic proceeds very slowly and road traffic is regulated by a railwayman making the necessary hand signals; or
-  - (b) An intersection between a railway track and either an earth-track (dirt road) where traffic is very light, or a footpath.
-  - 3. [Deleted]
+  - 1. The gates and half-gates of level crossings shall be clearly marked in alternate stripes of red and white, red and yellow, black and white, or black and yellow. They may, however, be coloured white or yellow only, provided that a large red disc is displayed at the centre.
+  - '2. At all level crossings which have neither gates nor half-gates there shall be placed, in the immediate vicinity of the railway, the sign described in Annex 1, section A, subsection II, paragraph 24 (OTHER LEVEL CROSSINGS). If there is a light signal giving warning of the approach of trains or sign described in Annex 1, section B, paragraph 2 (STOP), LEVEL CROSSINGS sign shall be placed on the same support as the light signal or STOP sign. Placing of LEVEL CROSSINGS sign is not mandatory at:'
+  - (a) An intersection between a road and a railway at which rail traffic proceeds very slowly and road traffic is regulated by a railway officer making the necessary hand signals; or
+  - (b) An intersection between a railway and either an earth-track (dirt road) where traffic is very light, or a footpath.
 osakaText: []
 commentary:
   - この条は、踏切の遮断機と標識の設置について定めています。遮断機や半遮断機は、赤と白、赤と黄、黒と白、または黒と黄の縞で明確に標示します。白または黄だけに塗る場合は、中央に大きな赤い円盤を表示します。
-  - 遮断機も半遮断機もない踏切では、線路のすぐそばに、附属書1セクションAの標識 A, 28 を設置します。踏切の列車接近警告灯や標識 B, 2「STOP」がある場合は、A, 28 を同じ支柱に付けます。ただし、列車がきわめてゆっくり進み、道路の交通を鉄道の係員が手信号で規制する交差点や、交通がきわめて少ない土の道、歩行者道との交差では、A, 28 の設置は必須ではありません。第3項は削除されています。
-  - 例えば、遮断機のない小さな踏切では、A, 28 の標識が設置されていて、運転者は線路の存在を事前に知ることができます。遮断機に白だけを塗る場合でも赤い円盤があれば、遠くから見ても踏切の遮断機だと分かります。
+  - 遮断機も半遮断機もない踏切では、線路のすぐそばに、附属書1セクションAに記述された踏切の標識を設置します。列車の接近を知らせる信号や「STOP」の標識がある場合は、踏切の標識を同じ支柱に付けます。ただし、列車がきわめてゆっくり進み、道路の交通を鉄道の係員が手信号で規制する交差点や、交通がきわめて少ない土の道、歩行者道との交差では、設置は必須ではありません。
+  - 例えば、遮断機のない小さな踏切では、線路のすぐ手前に踏切の標識が設置されていて、運転者は線路の存在を知ることができます。遮断機に白だけを塗る場合でも赤い円盤があれば、遠くから見ても踏切の遮断機だと分かります。
 commentaryOsaka: []
