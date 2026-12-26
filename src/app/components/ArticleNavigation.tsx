@@ -47,6 +47,7 @@ export const ArticleNavigation = ({
             prevArticle={prevArticle}
             nextArticle={nextArticle}
             currentArticle={currentArticle}
+            currentTitle={articles[currentIndex]?.title}
             currentIndex={currentIndex}
             totalArticles={articles.length}
             onShowPopup={() => setShowArticlePopup(true)}
@@ -71,6 +72,7 @@ export const ArticleNavigation = ({
             prevArticle={prevArticle}
             nextArticle={nextArticle}
             currentArticle={currentArticle}
+            currentTitle={articles[currentIndex]?.title}
             currentIndex={currentIndex}
             totalArticles={articles.length}
             onShowPopup={() => setShowArticlePopup(true)}

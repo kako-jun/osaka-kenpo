@@ -84,6 +84,8 @@ export function ArticleClient({
       <ArticleNavigationButtons
         prevArticle={prevArticle}
         nextArticle={nextArticle}
+        prevTitle={allArticles[currentIndex - 1]?.title}
+        nextTitle={allArticles[currentIndex + 1]?.title}
         onNavigate={navigateToArticle}
       />
 

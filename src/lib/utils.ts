@@ -98,8 +98,15 @@ export function formatArticleNumber(article: number | string): string {
 // 文書独自の番号の呼び方（規則N・第N決議・第N令・D. N）。「第N条」に置き換えると呼び方が失われる
 const OWN_LABEL = /^(?:規則\s*(\d+)|第\s*(\d+)\s*(?:決議|令)|D\.\s*(\d+))(?=\s|$)/;
 
+// オリンピック憲章の付属細則（規則20　付属細則・規則7～14　付属細則）。本則の「規則20」と区別するため全体を呼び方にする
+const BY_LAW_LABEL = /^規則\s*((\d+)(?:\s*[～〜、]\s*\d+)*)\s*付属細則$/;
+
 /** title が条番号と同じ番号の独自の呼び方で始まれば、その呼び方と残りに分ける */
 function splitOwnLabel(article: number | string, title: string) {
+  const byLaw = BY_LAW_LABEL.exec(title);
+  if (byLaw && String(article) === `kisoku-${byLaw[2]}`) {
+    return { label: `規則${byLaw[1]}付属細則`, rest: '' };
+  }
   const m = OWN_LABEL.exec(title);
   // 付属細則は kisoku-N のファイルなので、番号は N と比べる
   if (!m || (m[1] ?? m[2] ?? m[3]) !== String(article).replace(/^kisoku-/, '')) return null;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { EyeIcon } from '@/components/icons';
-import { formatArticleNumber, getArticleLabel, getDisplayTitle, getExcerpt } from '@/lib/utils';
+import { getArticleLabel, getDisplayTitle, getExcerpt } from '@/lib/utils';
 import { sanitizeHtml } from '@/lib/sanitize';
 
 interface ArticleListItemProps {
@@ -39,7 +39,7 @@ export function ArticleListItem({
           : 'bg-white border-[#E94E77] cursor-pointer shadow-[0_0_15px_rgba(0,0,0,0.05)] hover:shadow-[0_0_20px_rgba(0,0,0,0.1)]'
       }`}
       {...(isDeleted
-        ? { 'aria-disabled': true, 'aria-label': `${formatArticleNumber(article)} 削除済み` }
+        ? { 'aria-disabled': true, 'aria-label': `${getArticleLabel(article, title)} 削除済み` }
         : {})}
     >
       <div className="flex flex-col sm:flex-row sm:items-center pb-4">
