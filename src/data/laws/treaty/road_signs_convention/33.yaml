@@ -8,9 +8,18 @@ originalText:
   - (b) The light signals may be supplemented by a sound signal in all cases.
   - 2. The light signals shall be installed on the edge of the carriageway appropriate to the direction of traffic; whenever conditions such as the visibility of the signals or the density of traffic so require, the lights shall be repeated on the other side of the road. However, if it is considered preferable because of local conditions, the lights may be repeated on an island in the middle of the carriageway, or placed above the carriageway.
   - 3. In accordance with Article 10, paragraph 42, of this Convention, the sign described in Annex 1, section B, paragraph 2 (STOP), may be set up at a level crossing which has neither gates, half-gates nor light signals giving warning of the approach of trains; at level crossings where this sign is displayed, drivers shall stop at the stop line or, in the absence of such a line, level with the sign and not move off again until they have ascertained that no train is approaching.
-osakaText: []
+osakaText:
+- 1. (a) 踏切に、列車が近づいてることや、門（遮断機）や半分の門（半遮断機）がもうすぐ閉まることを警告する信号の設備を設ける場合は、この条約の第23条第1項(b)に定めるとおり、赤の点滅灯火か、交互に点滅する赤の灯火にするもんとするんや。ただし、
+- (i) 踏切の近くの道路にほかの三色の灯火の信号が設けられてる場合や、踏切に遮断機が備わってる場合は、赤の点滅灯火を、この条約の第23条第2項に書かれた赤、黄、緑の三色方式の灯火の信号か、緑の灯火がないそういう信号で、補うたり置き換えたりしてもええで。
+- (ii) 交通がえらい少ない土の道（未舗装の道路）や歩行者の道では、音の信号だけを使うのでもええんや。
+- (b) 灯火の信号は、どの場合にも、音の信号で補うことができるで。
+- 2. 灯火の信号は、交通の方向に応じた車道の端に設置するもんとするんや。信号の見えやすさや交通の混み具合などの条件から必要なときは、道路の反対側にもくり返して灯火を置くで。ただし、その場所の条件から望ましいと考えられる場合は、灯火を車道の中央の島にくり返して置いたり、車道の上に置いたりしてもええんや。
+- 3. この条約の第10条第42項に沿って、附属書1のセクションBの第2項（止まれ）に書かれた標識は、遮断機も半遮断機も、列車の接近を警告する灯火の信号もない踏切に立ててもええで。この標識が出てる踏切では、運転者は停止線で止まって、停止線がない場合は標識の位置に合わせて止まって、列車が近づいてへんことを確かめるまで、また動き出したらあかんのや。
 commentary:
   - この条は、踏切の信号について定めています。列車の接近や遮断機（半遮断機）の閉鎖が迫っていることを警告する信号は、第23条第1項(b)の赤の点滅灯または交互に点滅する赤い灯で構成します。ただし、遮断機がある踏切などでは、赤・黄・緑の3色式の信号灯で補ったり置き換えたりすることができます。交通がきわめて少ない土の道や歩行者道では、音の信号だけでもかまいません。光の信号は、すべての場合に音の信号で補えます。
   - 光の信号は、進行方向に応じた車道の端に設置し、視認性や交通量によって必要なときは反対側にも繰り返します。地域の事情に応じて、車道の中央の島や、車道の上に設置してもよいとされています。遮断機も警報灯もない踏切には、「STOP」の標識を設置でき、その踏切では、停止線（なければ標識の位置）で止まり、列車が近づいていないことを確かめてから発進します。なお、第3項の英語の公式文書は「Article 10, paragraph 42」と印刷されていますが、第10条に第42項はなく、フランス語版は第10条第2項を指しています。
   - 例えば、列車が近づく踏切で赤い灯火が交互に点滅している場合、運転者は停止線の手前で止まって待たなければなりません。音の警報がある場合も同じ意味です。
-commentaryOsaka: []
+commentaryOsaka:
+- 踏切の赤い光が点滅してたら、そこは「急げば通れる」場所やないんや。この条は、列車が近づくことや遮断機が閉まりそうなことを知らせる信号を定めてるで。基本は赤の点滅、場合によっては三色の信号などで補ったり置き換えたりすることもできるんや。
+- 例えばな、調理室の扉の前で、Rさんが熱いお鍋を運び出すのを待ってるとするやん。通る人は一歩くらいなら大丈夫と思わず、鍋が通り過ぎるまで見守るやろ？列車は急に横へよけられへんから、道を渡る側が止まるんやで。音の信号は光の信号を助けられて、交通がえらい少ない土の道や歩行者の道では音だけでも認められるんや。
+- 信号は通る方向の車道の端に置き、見えにくかったり混んでたりしたら反対側にも足すんや。場所によっては中央の島や道の上に置くこともできるで。灯りも遮断機もない踏切で止まれの標識があるなら、止まって列車を確かめるまで動いたらあかん。なお、第3項の「第10条第42項」は、公式文書の印刷のままの番号やねん。踏切に遮断機があったり、近くに三色の信号があったりする場合に、道のいつもの信号と仲間の形で知らせられる、と思うと分かりやすいわ。

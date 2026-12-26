@@ -6,9 +6,16 @@ originalText:
   - '2. Where the extent of the road works and the volume of traffic justify it, the limits of the works shall be marked by setting up continuous or discontinuous barriers painted with alternate red and white, red and yellow, black and white, or black and yellow stripes, and in addition, at night, if the barriers are not reflectorized, by lights and reflecting devices. Reflecting devices and fixed lights used for this purpose shall be red or dark yellow and flashing lights shall be dark yellow. However:'
   - (a) Lights and devices visible only to traffic moving in one direction and marking the limits of road works on the opposite side of the road from that traffic may be white;
   - (b) Lights and devices marking the limits of road works separating the two directions of traffic may be white or light yellow.
-osakaText: []
+osakaText:
+- 1. 車道の道路工事の範囲は、はっきり示すもんとするんや。
+- 2. 道路工事の広さと交通の量から必要やと言える場合は、赤と白、赤と黄、黒と白、または黒と黄の縞を塗った、連続した、または途切れ途切れの防護柵を立てて工事の範囲を示すもんとして、それに加えて夜間は、柵が反射するもんでなければ、灯火や反射の装置も使うで。この目的に使う反射の装置と固定の灯火は赤か濃い黄色、点滅する灯火は濃い黄色にするもんとするんや。ただし、
+- (a) 一方の方向の交通にだけ見えて、その交通と道路の反対側にある工事の範囲を示す灯火と装置は、白でもええで。
+- (b) 二つの方向の交通を分ける道路工事の範囲を示す灯火と装置は、白か薄い黄色でもええんや。
 commentary:
   - この条は、道路工事の標識についての決まりです。車道上の工事の範囲ははっきり示さなければなりません。工事の規模や交通量から必要と考える場合は、赤と白、赤と黄、黒と白、または黒と黄の縞に塗ったバリアで、連続的または断続的に工事区間の境界を示します。夜間は、バリアが反射式でないなら、灯火や反射器も加えます。
   - この目的に使う反射器と固定灯は赤または濃い黄色、点滅灯は濃い黄色でなければなりません。ただし、工事区間の境界のうち、一方向の交通にだけ見える灯火や反射器で、反対側の道路側にあるものは白でもよく、2つの方向の交通を分ける境界の灯火や反射器は白または薄い黄でもかまいません。
   - 例えば、道路の片側を工事する場合は、赤と白の縞のバリアで工事区間を囲み、夜はバリアに赤か濃い黄色の灯火を取り付けます。運転者が、工事の境界を遠くからでも確実に認識できるようにするための決まりです。
-commentaryOsaka: []
+commentaryOsaka:
+- 工事の場所は、どこまでが通れて、どこからが危ないんか、ぱっと分かることが大切やねん。この条は、工事の範囲をはっきり示すことを求めて、規模や交通量によって縞の柵を使う方法を決めてるんや。夜は、柵が反射せえへんなら灯りや反射器も足すで。
+- 例えばな、廊下の一部を掃除して床がぬれてるとき、Hさんがぬれてる範囲を分かるように目印で囲めば、ほかの子は近づきすぎんですむやろ？入口に一つだけ置いて、奥まで安全に見えるんは無理やわなあ。道路の工事は車が速う動くから、境目を遠くから分かるようにすることがもっと大事なんや。
+- 色は赤と白、赤と黄、黒と白、黒と黄の組み合わせがあるで。反射器や固定灯は原則赤か濃い黄色、点滅は濃い黄色や。ただし、見る方向や工事の位置によって、白や薄い黄色を使える場面もあるんや。色を変える条件があるのは、どちら側から見た境目なんかを伝えるためなんやろなあ。通る人にも、そこで働く人にも、輪郭が見える工事場所であってほしいわ。

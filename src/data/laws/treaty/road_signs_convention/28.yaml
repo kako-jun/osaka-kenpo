@@ -5,9 +5,15 @@ originalText:
   - 1. Other markings on the carriageway, such as arrows, parallel or oblique stripes, or inscriptions, may be used to repeat the instructions given by signs or to give road users information which cannot be suitably conveyed by signs. Such markings shall be used, in particular, to show the boundaries of parking zones or strips, to mark bus or trolleybus stops where parking is prohibited, and for pre-selection before intersections. However, if there is an arrow on the carriageway where it is divided into traffic lanes by means of longitudinal markings, drivers shall follow the direction or one of the directions indicated in the lane along which they are travelling.
   - 2. Subject to the provisions of Article 27, paragraph 4 of this Convention which relate to pedestrian crossings, the marking of part of the carriageway or of an area raised slightly above the level of the carriageway by parallel oblique stripes framed by a continuous line, or by broken lines, shall, in the case of areas framed by a continuous line, mean that vehicles must not enter that area, and in the case of areas framed by broken lines, that vehicles shall not enter that area unless it can be seen that it is safe to do so or in order to turn into a joining road on the opposite side of the carriageway.
   - 3. A zigzag line at the side of the carriageway shall mean that parking on that side of the carriageway is prohibited as far as the line extends. Such line possibly together with the word "BUS" or with the letter "A" may be used to indicate a bus or trolleybus stop.
-osakaText: []
+osakaText:
+- 1. 矢印、平行や斜めの縞、文字などの、車道のその他の標示は、標識が出してる指示をくり返すため、または、標識ではうまく伝えられへん情報を道路利用者に伝えるために使うてもええんや。こういう標示は、とくに、駐車の区域や駐車帯の境目を示すため、駐車が禁止されてるバスやトロリーバスの停留所を示すため、それから交差点の手前で進路を前もって選ぶために使うもんとするで。ただし、縦向きの標示で車線に分けられた車道に矢印がある場合、運転者は、自分が走ってる車線に示された方向か、示された方向のうちの一つに従うんや。
+- 2. この条約の第27条第4項の横断歩道についての決まりに従うことを前提に、車道の一部や、車道の高さより少し高うした区域に、連続した線か破線で囲んだ平行の斜め縞を描いた場合、連続した線で囲んだ区域は、車両が入ったらあかん、という意味や。破線で囲んだ区域は、安全やと見て分かる場合か、車道の反対側で接続する道路に曲がるためでない限り、車両はその区域に入ったらあかん、という意味やで。
+- 3. 車道の端のジグザグの線は、線が続いてる限り、車道のその側では駐車が禁止されてる、という意味や。こういう線は、「BUS」という語や「A」の文字といっしょに、バスやトロリーバスの停留所を示すのに使うてもええで。
 commentary:
   - この条は、矢印、平行や斜めの縞、文字など、その他の路面標示について定めています。これらは、標識の指示を繰り返したり、標識では適切に伝えにくい情報を伝えたりするために使います。駐車ゾーンの境界、バスやトロリーバスの停留所での駐車禁止、交差点の手前での進路の選択などに使うことが特に挙げられています。車道が縦線で車線に分かれていて矢印がある場合は、運転者は自分が走っている車線に示された方向（のうちの1つ）に従います。
   - 車道の一部または少し盛り上がった部分に、連続線で囲った平行の斜め縞を描いた場合は、車両がその区域に入ってはいけないという意味です。破線で囲った場合は、安全だと見て分かるとき、または反対側の道路に曲がるときを除いて入ってはいけません。車道の端のジグザグ線は、線の続く限り、その側での駐車が禁止されていることを意味し、「BUS」の文字や「A」の文字とともに、バスまたはトロリーバスの停留所の表示にも使えます。
   - 例えば、交差点の手前で車線ごとに左折・直進・右折の矢印が描かれていれば、運転者は自分がいる車線の矢印の方向にしか進めません。路面の矢印も、標識と同じく、従うべき指示です。
-commentaryOsaka: []
+commentaryOsaka:
+- 矢印やしま模様は、道の上に描いた追加の説明書きみたいなもんやね。標識の指示をもう一度伝えたり、標識だけでは言い表しにくいことを知らせたりするんや。駐車する範囲、停留所、交差点の手前の進路選びにも役立つで。車線に矢印があったら、自分の車線が示す方向に進むんや。
+- 体育の移動で、床に「右の列は体育館、左の列は運動場」と矢印がある場面を考えてみよか。Cさんが自分の列に並んでから、急に反対へ行こうとしたら、周りがびっくりするわなあ。道路の車線の矢印も同じで、曲がる直前に気分で変えるんやなく、前もって行き先に合う車線を選ぶんや。二つ方向が示されてたら、そのどちらかを選べるで。
+- 斜め縞を囲む線にも気をつけてな。つながった線の内側は入れへん。破線の場合は、安全やと確かめられるときか、反対側の道へ曲がるために入ることがあるんや。道路の端のジグザグは、その線が続くあいだ駐車したらあかん印で、停留所の表示にも使えるで。模様を一括りに「飾り」にせず、形ごとの声を聞くんが大事やなあ。

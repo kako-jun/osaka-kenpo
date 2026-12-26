@@ -9,9 +9,19 @@ originalText:
   - 5. The sign of Annex 1, section B, paragraph 4 (END OF PRIORITY) may be repeated one or more times in advance of the point where the priority ends; the sign or signs set up in advance of that point shall be placed together with an additional panel described in Annex 1, section H, paragraph 1 (DISTANCE PANEL).
   - 6. If warning of an intersection is given on a priority road by danger warning signs described in Annex 1, section A, subsection II, paragraph 19 (INTERSECTION WITH A GIVE WAY ROAD), or if at the intersection the road is a priority road and has been signposted as such by the sign described in Annex 1, section B, paragraph 3 (PRIORITY ROAD), the signs described in Annex 1, section B, paragraphs 1 (GIVE WAY) and 2 (STOP) shall be placed at the intersection on all the other roads; however, the placing of those signs shall not be mandatory on roads such as paths or earth-tracks where drivers are required to give way at the intersection even in the absence of such signs.
   - 7. The signs for informing road users of a rule of priority on narrow sections of road are described in Annex 1, section B, paragraphs 5 (PRIORITY FOR ONCOMING TRAFFIC) and 6 (PRIORITY OVER ONCOMING TRAFFIC).
-osakaText: []
+osakaText:
+- 1. 交差点の特別な優先の決まりを、道路利用者に知らせたり伝えたりする標識は、附属書1のセクションBの第1項から第4項までに書かれてるんや。
+- 2. 附属書1のセクションBの第1項（譲れ）と第2項（止まれ）に書かれてる標識は、交差点に、できれば車両が止まらなあかん地点か、譲るときに越えたらあかん地点にそろえて置くんや。権限のある当局が必要やと考える場合は、交差点以外のところに置いてもええで。「止まれ」の標識は、権限のある当局が、とくに、交差点の両側の、運転者が近づいてる道路の区間が運転者から見えにくいせいで、運転者を止まらせるのがええと考える場合にだけ立てるもんとするんや。
+- 3. 附属書1のセクションBの第3項（優先道路）に書かれてる標識は、道路の始まりに置いて、交差点を過ぎるごとにくり返してもええで。交差点の手前や交差点に立ててもええんや。
+- 4. 附属書1のセクションBの第4項（優先の終わり）に書かれてる標識は、附属書1のセクションBの第3項（優先道路）の標識が当てはまらんようになる地点の手前に置くんや。
+- 5. 附属書1のセクションBの第4項（優先の終わり）の標識は、優先が終わる地点よりも前もって、一回か何回かくり返してもええで。その地点より前に立てる標識は、附属書1のセクションHの第1項（距離のパネル）に書かれてる補助パネルといっしょに置くんや。
+- 6. 優先道路で、交差点があることを、附属書1のセクションA、サブセクションIIの第19項（譲る側の道路との交差点）に書かれてる危険警告標識で知らせる場合や、交差点でその道路が優先道路で、附属書1のセクションBの第3項（優先道路）に書かれてる標識でそうやと示されてる場合は、附属書1のセクションBの第1項（譲れ）か第2項（止まれ）に書かれてる標識を、ほかのすべての道路の交差点に置くんや。ただし、小道や土の道のように、そういう標識がなくても運転者が交差点で譲らなあかん道路には、これらの標識を置くことは義務やないで。
+- 7. 道路の狭い区間の優先の決まりを道路利用者に知らせる標識は、附属書1のセクションBの第5項（対向車が優先）と第6項（対向車より優先）に書かれてるんや。
 commentary:
   - この条は、交差点などでの優先関係を示す優先標識を定めています。標識の内容は附属書1のセクションBに書かれており、第1項から第4項までが交差点の優先ルールを知らせる「GIVE WAY」（譲れ）、「STOP」（止まれ）、「PRIORITY ROAD」（優先道路）、「END OF PRIORITY」（優先道路の終わり）、第5項と第6項が狭い区間での優先を示す標識です。この条の本文は、それらをどこに置くかを決めています。
   - 「GIVE WAY」と「STOP」は、できれば車両が止まるべき地点、または譲るときに越えてはならない地点に合わせて、交差点に設置します。必要と考えるときは交差点以外にも設置できます。「PRIORITY ROAD」は道路の始まりに置き、交差点ごとに繰り返すことができます。優先が終わる地点の手前には「END OF PRIORITY」を設置し、もっと手前で予告するときは距離のパネルを付けます。
   - 例えば、細い道が、標識で示された優先道路にぶつかる交差点では、細い道の側に「GIVE WAY」か「STOP」を設置することになります（ただし、小道や土の道のように、標識がなくても譲る義務がある道路には必須ではありません）。「STOP」は、見通しが悪いなど、停止を求めるのが適当だと当局が考える場合に限って設置するものとされています。
-commentaryOsaka: []
+commentaryOsaka:
+- 交差点で二台が出合うたら、どっちが先に行くんやろ？この条は、それを前もって知らせる「優先標識」の置き方を決めてるんや。譲れ、止まれ、優先道路、優先の終わり、それに狭い区間でどちらが先かを示す標識が仲間やで。
+- 廊下の角は、ひやっとする場所やんなあ。給食の台車を押すHさんと、走ってくる子が出会うたとするで。「台車が先」と前から決まって知らせてあれば、相手は自然にひと呼吸おけるやろ？優先道路の標識が立って、横の道に「譲れ」か「止まれ」が立つのは、両方が同じ約束を見てる状態をつくるためなんや。「譲れ」や「止まれ」は、できれば車が実際に止まる位置にそろえて立てるんや。合図と足を止める場所が近いと、迷わんですむもんなあ。
+- 止まれの標識を「見通しが悪いなど、止まらせるのがええ」と当局が考える場合に限る、というのがおもしろいところやね。何でもかんでも止まれと言うてたら、止まる意味が薄れてしまうもんなあ。優先が終わる手前には終わりの標識を出して、早めに予告するなら距離の板も付ける。小道や土の道のように、もともと譲る義務がある道には、譲れの標識は必ずしも要らへんのやで。知らせ忘れても、知らせすぎてもあかん、という加減が大事なんやな。

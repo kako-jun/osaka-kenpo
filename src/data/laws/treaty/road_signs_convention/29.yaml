@@ -6,9 +6,16 @@ originalText:
   - 2. If road markings are painted, they shall be yellow or white; however, blue may be used for markings showing places where parking is permitted but subject to some conditions or restrictions (limit of duration, payment, category of user, etc.). When both yellow and white are used in the territory of a Contracting Party, markings of the same class shall be of the same colour. For the purposes of this paragraph, the term "white" shall include shades of silver or light grey.
   - 3. In tracing out the inscriptions, symbols and arrows of road markings, account shall be taken of the need to elongate them considerably in the direction of movement of traffic, because of the very narrow angle at which they are seen by drivers.
   - 4. Road markings intended for moving vehicles shall be easily recognized in good time by drivers. They must be visible during the day and at night. It is recommended that such markings, especially in areas where lighting is insufficient, be retroreflective.
-osakaText: []
+osakaText:
+- 1. この条約の第26条と第28条にいう道路標示は、車道に塗料で描いても、同じくらい効き目があるほかのどんな方法で施してもええんや。
+- 2. 道路標示を塗料で描く場合は、黄色か白にするもんとするで。ただし青は、駐車が認められてるけど、条件や制限（時間の限度、料金、利用者の種類など）がある場所を示す標示に使うてもええんや。締約国の領域で黄色と白の両方を使う場合、同じ種類の標示は同じ色にするもんとするで。この項では、「白」という言葉には、銀色や薄い灰色の色合いも含むもんとするんや。
+- 3. 道路標示の文字、記号、矢印を描くときは、運転者がえらい狭い角度から見ることになるから、交通の進む向きに大きく引き伸ばす必要があることを考えに入れるんや。
+- 4. 走ってる車両に向けた道路標示は、運転者が間に合うように、らくに気づけるもんにするんや。昼も夜も見えなあかん。こういう標示は、とくに照明が足りへんところでは、再帰反射するもんにすることをすすめるで。
 commentary:
   - この条は、道路標示の描き方と色の決まりです。第26条と第28条の標示は、塗装でも、同じ効果が得られるほかの方法でもかまいません。塗装する場合の色は黄または白で、駐車が認められるが条件や制限（時間、料金、利用者の種類など）がある場所を示す場合に限り、青も使えます。黄と白の両方を使う国では、同じ種類の標示は同じ色に統一します。この項では、白には銀色や薄い灰色の色合いも含まれます。
   - 文字、記号、矢印は、運転者が非常に浅い角度から見るため、車両の進行方向に大きく引き伸ばして描くことが求められています。走行中の車両に向けた道路標示は、運転者が余裕をもって容易に認識できること、昼も夜も見えることが必要で、とくに照明が不十分な場所では再帰反射性にすることが勧告されています。
   - 例えば、路面に描かれた「STOP」の文字が細長く間延びして見えるのは、低い位置から斜めに見る運転者が読みやすいように、進行方向に引き伸ばしているためです。
-commentaryOsaka: []
+commentaryOsaka:
+- 路面の文字を近くから見ると、えらい細長いことがあるやろ？あれは描きまちがいとは限らへん。運転席からは低い角度で見えるから、進行方向に大きく伸ばして、読む人には自然な形に見えるようにしてるんや。条文は線や記号の描き方と色まで考えてるで。
+- 例えばな、床に貼った案内の字を、Wさんが遠くの入口から読むとするやん。真上から見たら整ってる文字でも、斜めからやと縦がぎゅっと縮んで見えるかもしれへん。見る位置を想像して描き方を変える、いうんは相手への気づかいやなあ。塗料に限らず、同じ効果が出るほかの方法もええことになってるんや。
+- 色は基本が黄か白で、条件や制限つきで駐車できる場所には青も使えるで。黄と白の両方を使う国は、同じ種類の標示を同じ色にそろえるんや。銀色や薄い灰色も白の仲間に数えるで。それに、走る車向けの印は昼も夜も早めに見えなあかん。暗いところでは反射する材料がすすめられてる。きれいに塗るだけやなく、ちゃんと読めることがいちばんの目的なんやね。

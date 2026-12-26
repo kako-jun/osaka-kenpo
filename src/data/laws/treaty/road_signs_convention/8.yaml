@@ -8,9 +8,18 @@ originalText:
   - 3. Nothing in this Convention shall prohibit the addition, in order to facilitate the interpretation of signs, of an inscription in an additional panel; such an inscription may also be placed on the sign itself, if this does not make the sign more difficult to understand for drivers who cannot understand the inscription.
   - 4. Where the competent authorities consider it advisable to make the meaning of a sign or symbol more explicit or to limit the application of a sign to certain periods, this can be done by inscriptions on the sign as provided in Annex 1 to this Convention or on an additional panel. If regulatory signs are to be restricted to road users or if certain road users are to be exempt from the regulation, this is done through additional panels according to Annex 1, section H, subsection II, paragraph 3 (ROAD USER PANEL) and 4 (PERSON WITH DISABILITIES PANEL).
   - 5. The inscriptions referred to in paragraphs 3 and 4 of this Article shall be in the national language or in one or more of the national languages, and also, if the Contracting Party concerned considers it advisable, in other languages, in particular official languages of the United Nations.
-osakaText: []
+osakaText:
+- 1. 標識を国をこえて理解しやすうするために、この条約が定める標識と信号の体系は、標識の種類ごとに特徴のある形と色を使うことと、できる限り文字やのうて図の記号を使うことを土台にしてるんや。締約国が、定められた記号を変える必要があると考える場合でも、その変更で、記号の大事な特徴を変えてしもたらあかんで。
+- 1 bis. 可変表示の標識を使う場合には、そこに映し出す文字や記号も、この条約が定める標識と信号の体系に合うてなあかん。ただし、ある方式の標識や信号の技術のうえの条件から必要で、とくに十分な読みやすさを確保するためであって、しかも読みまちがいが起こりようがない場合には、定められた濃い色の標識や記号を薄い色で表して、そのとき薄い色の地は濃い色の地に置き換えてもええんや。標識の記号と、その縁の赤い色は、変えたらあかんで。
+- 2. この条約の第3条第1項(a)(ii)に沿って、この条約に定められてへん標識や記号を採り入れたい締約国は、その新しい標識や記号について、地域の中で合意できるように努めるんや。
+- 3. この条約のどこも、標識の解釈を助けるために、補助パネルに文字を書き足すことを禁止するもんやないで。その文字は、文字が分からへん運転者にとって標識が理解しにくうならへんのやったら、標識そのものに書いてもええんや。
+- 4. 権限のある当局が、標識や記号の意味をもっとはっきりさせるほうがええ、または標識が当てはまる期間を限るほうがええと考える場合には、この条約の附属書1に定めるとおりに標識に文字を書くか、補助パネルに書くことでできるで。規制標識を、ある道路利用者に限って当てはめる場合や、ある道路利用者を規制から外す場合は、附属書1のセクションH、サブセクションIIの第3項（道路利用者のパネル）と第4項（障害のある人のパネル）に沿った補助パネルでするんや。
+- 5. この条の第3項と第4項にいう文字は、国の言語で、または国の言語のうち一つか二つ以上で書くもんとして、関係する締約国が望ましいと考える場合は、ほかの言語、とくに国際連合の公用語でも書くんやで。
 commentary:
   - この条は、標識の表現方法の基本原則を定めています。国際的に標識を理解しやすくするため、この条約の標識・信号の体系は、各種類の標識に特有の形と色を使い、できる限り文字ではなく図記号を使うことを基本としています。各国が図記号を修正する必要を認める場合でも、その本質的な特徴を変えてはなりません。また、可変表示の標識でも、表示される文字や記号は、この条約の体系に合致している必要があります。
   - 補足の文字についても決まりがあります。標識の解釈を助けるため、補助パネルに文字を添えることは禁止されておらず、理解の妨げにならなければ標識そのものに書くこともできます。標識の意味をより明確にしたい場合や、適用を特定の期間に限りたい場合も、標識上の文字か補助パネルを使います。規制標識を特定の道路利用者だけに効かせたり、特定の人を除外したりするときは、附属書1セクションHの道路利用者のパネルや、障害のある人のパネルを使います。文字は国の言語（複数ある場合はそのうちの1つ以上）で書き、適当と考える場合は他の言語、特に国際連合の公用語でも書いてよいとされています。
   - 例えば、「駐車禁止」の標識の下に、「月曜から金曜の8時から18時」という補助パネルを付ければ、規制が効く時間を限定できます。図記号を中心にすることで、外国から来た運転者も、言葉が分からなくても標識の意味を理解できるようにするのが、この条の狙いです。
-commentaryOsaka: []
+commentaryOsaka:
+- 言葉が分からへん国で道を走るとき、頼りになるんは何やと思う？この条は、形と色と絵の記号を土台にして、文字はできるだけ後ろに回そう、と決めてるんや。記号を国ごとに手直しすることがあっても、大事な特徴は変えたらあかんのやで。
+- お手洗いの入口の絵は、すごい発明やと思うねん。Rさんが初めての外国の駅におっても、絵の形を見たらたいてい迷わへんやろ？そこに長い説明文だけが貼ってあったら、読めへん人は立ち尽くしてまうわなあ。せやから文字は、記号を助ける脇役として、補助パネルや標識の中にそっと足すことになってるんや。
+- 電光の可変表示も同じ約束の仲間やで。見やすくする技術の都合があって、読みまちがえる心配がないなら、濃い部分と薄い部分を入れ替えて光らせてもええんやけど、赤い記号と赤い縁の色は変えられへん。赤は「気をつけて」「あかん」を伝える大事な声やもんなあ。文字を添える場合は国の言語で書いて、望ましいと考える国は国連の公用語などもあわせるんや。絵を主役にしつつ、言葉の手助けも忘れへんのがええなあ。「平日のこの時間だけ」と当てはまる期間を限りたいときや、ある道路利用者だけを外したいときは、文字や補助パネルの出番やで。絵だけでは言い切れへんことを、そっと横から助けるんやね。

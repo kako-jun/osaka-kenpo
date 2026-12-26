@@ -6,9 +6,16 @@ originalText:
   - '2. At all level crossings which have neither gates nor half-gates there shall be placed, in the immediate vicinity of the railway, the sign described in Annex 1, section A, subsection II, paragraph 24 (OTHER LEVEL CROSSINGS). If there is a light signal giving warning of the approach of trains or sign described in Annex 1, section B, paragraph 2 (STOP), LEVEL CROSSINGS sign shall be placed on the same support as the light signal or STOP sign. Placing of LEVEL CROSSINGS sign is not mandatory at:'
   - (a) An intersection between a road and a railway at which rail traffic proceeds very slowly and road traffic is regulated by a railway officer making the necessary hand signals; or
   - (b) An intersection between a railway and either an earth-track (dirt road) where traffic is very light, or a footpath.
-osakaText: []
+osakaText:
+- 1. 踏切の門（遮断機）と半分の門（半遮断機）は、赤と白、赤と黄、黒と白、または黒と黄の縞を交互に入れて、はっきり標示するもんとするんや。ただし、大きな赤い円盤を真ん中に表示するんやったら、白だけか黄だけに塗ってもええで。
+- 2. 遮断機も半遮断機もないすべての踏切には、線路のすぐ近くに、附属書1のセクションA、サブセクションIIの第24項（その他の踏切）に書かれてる標識を置くもんとするんや。列車の接近を警告する灯火の信号か、附属書1のセクションBの第2項（止まれ）に書かれた標識がある場合は、踏切の標識は、灯火の信号か止まれの標識と同じ支柱に付けるもんとするで。次の場合は、踏切の標識を置くことは義務やないで。
+- (a) 列車がえらいゆっくり進んで、道路の交通を、鉄道の係員が必要な手の合図をして規制する、道路と鉄道の交差するところ、または
+- (b) 鉄道と、交通がえらい少ない土の道（未舗装の道路）か、歩行者の道との交差するところ。
 commentary:
   - この条は、踏切の遮断機と標識の設置について定めています。遮断機や半遮断機は、赤と白、赤と黄、黒と白、または黒と黄の縞で明確に標示します。白または黄だけに塗る場合は、中央に大きな赤い円盤を表示します。
   - 遮断機も半遮断機もない踏切では、線路のすぐそばに、附属書1セクションAに記述された踏切の標識を設置します。列車の接近を知らせる信号や「STOP」の標識がある場合は、踏切の標識を同じ支柱に付けます。ただし、列車がきわめてゆっくり進み、道路の交通を鉄道の係員が手信号で規制する交差点や、交通がきわめて少ない土の道、歩行者道との交差では、設置は必須ではありません。
   - 例えば、遮断機のない小さな踏切では、線路のすぐ手前に踏切の標識が設置されていて、運転者は線路の存在を知ることができます。遮断機に白だけを塗る場合でも赤い円盤があれば、遠くから見ても踏切の遮断機だと分かります。
-commentaryOsaka: []
+commentaryOsaka:
+- 遮断機って、なんで縞々なんやろうなあ。この条は、踏切の棒を赤と白などの二色の縞ではっきり見せること、白か黄の一色にするんやったら真ん中に大きな赤い丸を付けることを決めてるんや。どっちにしても「ここに棒があるで」が遠くから目に飛びこんでくるようにしてるんやね。
+- ほな、棒がない踏切はどうなると思う？線路のすぐそばに踏切の標識を立てるんやで。床に寝てる縄跳びの縄って、立ってる人より見つけにくいやろ？線路も道と同じ高さにすうっと寝てるから、「ここにおるよ」と立って知らせる役がいるんやなあ。列車の接近を知らせる灯りや止まれの標識があるなら、同じ柱にまとめて付けるんや。見る場所が一つですむのは、親切やねえ。
+- せやけど、必ずではない場合もあるで。列車がえらいゆっくりで係員が手の合図で道を整理するところや、交通がえらい少ない土の道、歩行者の道との交差や。ここで注意してほしいんは、標識が義務やないからいうて、列車が来えへんわけやないこと。札がなくても、線路を見たら右と左を確かめてな。

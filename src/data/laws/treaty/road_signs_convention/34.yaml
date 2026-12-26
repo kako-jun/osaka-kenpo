@@ -4,9 +4,14 @@ titleOsaka: ''
 originalText:
   - 1. At level crossings equipped with gates or staggered half-gates on either side of the railway line, the presence of such gates or half-gates across the road shall mean that no road user may proceed beyond the nearest gate or half-gate; the movement of gates towards a position across the road and the movement of half-gates shall have the same meaning.
   - 2. The showing of the red light or lights mentioned in Article 33, paragraph 1, subparagraph (a), of this Convention, or the operation of the sound signal mentioned in the said paragraph 1, shall likewise mean that no road user may proceed beyond the stop line or, if there is no stop line, beyond the level of the signal. The showing of the amber light of the three colour system mentioned in Article 33, paragraph 1 (a) (i), shall mean that no road user may proceed beyond the stop line or, if there is no stop line, beyond the level of the signal, unless the vehicle concerned is so close to the signal when the amber light appears that it cannot safely be stopped before passing the signal.
-osakaText: []
+osakaText:
+- 1. 線路の両側に、門（遮断機）か互い違いの半分の門（半遮断機）を備えた踏切では、そういう門や半分の門が道路を横切ってあることは、どの道路利用者も、いちばん近い門か半分の門を越えて進んだらあかん、という意味や。門が道路を横切る位置へ向かって動いてることと、半分の門が動いてることも、同じ意味を持つんやで。
+- 2. この条約の第33条第1項(a)にいう赤の灯火が出てること、または同じ第1項にいう音の信号が鳴ってることも、同じように、どの道路利用者も停止線を越えて、停止線がない場合は信号の位置を越えて進んだらあかん、という意味や。第33条第1項(a)(i)にいう三色方式の黄色の灯火が出てることは、どの道路利用者も停止線を越えて、停止線がない場合は信号の位置を越えて進んだらあかん、という意味やで。ただし、黄色の灯火が出たときに、その車両が信号にえらい近うて、信号を通り過ぎる前に安全に止まられへん場合は別や。
 commentary:
   - この条は、踏切にある遮断機と信号の意味を定めています。線路の両側に遮断機または互い違いの半遮断機がある踏切では、遮断機が道路をふさいでいること、またはふさぐ方向に動いていることは、最も近い遮断機を越えて進んではならないことを意味します。
   - 第33条第1項(a)の赤い灯火の表示や音の信号の作動も、停止線（なければ信号の位置）を越えて進んではならないことを意味します。3色式の黄色が現れた場合も、信号に近づきすぎて安全に止まれない車両を除き、停止線または信号の位置を越えて進んではならないという意味です。
   - 例えば、遮断機が下り始めているのを見たら、まだ完全に下りきっていなくても、その遮断機を越えて踏切に入ることはできません。遮断機が動いている最中も、「進んではならない」という意味になる点が、この条の特徴です。
-commentaryOsaka: []
+commentaryOsaka:
+- 遮断機がまだ下りきってへん。半分あいてる。さあ、どうする？この条の答えは、あかん、やねん。下りて道をふさいでるときだけやなくて、ふさぐほうへ動いてる最中も、もう「進んだらあかん」なんやで。
+- 例えばな、お風呂のお湯があふれそうになってから蛇口に手を伸ばすんと、「もうすぐやな」で止めるんとでは、どっちが安心やろ？遮断機の動きは「もうすぐ列車が来るで」っていうお知らせそのものなんやなあ。「まだすき間があるから通れる」と考えるんは、お知らせを逆さまに読んでるようなもんや。棒は車を力ずくで止める壁というより、先に教えてくれる腕なんやと思うわ。
+- 赤い灯りがついたときも、音が鳴ったときも同じで、停止線があればその手前、なければ信号の位置の手前で待つんや。三色の黄色も「越えたらあかん」やけど、もう信号に近すぎて安全に止まられへん車は別やで。急に止まるほうが危ない、いうこともあるもんなあ。光と音と棒の動き、どれか一つに気づいたら、そこで待ってな。

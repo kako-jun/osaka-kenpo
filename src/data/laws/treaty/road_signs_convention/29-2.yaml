@@ -5,9 +5,15 @@ originalText:
   - 1. When permanent road markings are to be modified for a specific period, in particular because of road works or diversions, temporary markings shall be applied in colours different from the colours used for permanent markings.
   - 2. Temporary markings shall take precedence over permanent markings and road users are required to conform to them. When the simultaneous presence of permanent and temporary road markings could be a source of confusion, the permanent markings shall be covered over or removed.
   - 3. Temporary markings shall preferably be retroreflective and may be supplemented by beacons, cat’s eyes or reflectors with a view to improving traffic guidance.
-osakaText: []
+osakaText:
+- 1. 常設の道路標示を、とくに道路工事や迂回のために、特定の期間だけ変える場合には、常設の標示に使うてる色とは違う色で、仮の標示をするもんとするんや。
+- 2. 仮の標示は常設の標示より優先されて、道路利用者はそれに従わなあかんで。常設の道路標示と仮の道路標示が同時にあることで混乱するかもしれへんときは、常設の標示を覆うか消すもんとするんや。
+- 3. 仮の標示は、再帰反射するもんが望ましいで。交通をもっと上手に導けるように、標識灯、キャッツアイ、反射器で補ってもええんや。
 commentary:
   - この条は、一時的な道路標示について定めています。道路工事や迂回などのために、恒久的な標示を一定の期間変更する場合は、恒久的な標示に使っている色とは違う色で、一時的な標示を施します。
   - 一時的な標示は恒久的な標示に優先し、道路利用者はそれに従わなければなりません。恒久的な標示と一時的な標示が同時に存在して混乱を招くおそれがあるときは、恒久的な標示を覆うか消します。一時的な標示は、再帰反射性であることが望ましく、交通の誘導を改善するために、ビーコン、キャッツアイ、反射器で補うこともできます。
   - 例えば、工事のために車線をずらす区間では、元の白線とは違う色の線を引いて新しい車線を示し、元の線が紛らわしい場所では、その線を覆い隠すか消します。元の線と新しい線のどちらに従えばよいか迷わせないための決まりです。
-commentaryOsaka: []
+commentaryOsaka:
+- 工事や迂回で道の通り方が一時的に変わると、古い線が急に「迷子の案内」になるかもしれへんなあ。この条は、特定の期間だけ常設の標示を変えるときは、別の色で仮の標示をすると決めてるんや。
+- 例えばな、文化祭で廊下の通路を一日だけ変えるとき、いつもの床の矢印がそのままやと、Uさんはどっちを信じればええんか困るやろ？仮の目印を分かる色で足して、まぎらわしい古い矢印は隠しておく。そうすれば、その日の道がすっと読めるんやで。道路でも仮の標示が常設の標示より優先されるんや。
+- ただ色を変えるだけで安心、ではないんやね。両方が見えて混乱しそうなら、古いほうを覆うか消さなあかん。夜にも目に入るように反射する材料が望ましくて、キャッツアイや反射器、標識灯で導きを足すこともできるで。一時的やからこそ、「今だけの約束」をはっきり見せるのが大切なんや。工事が終われば日常の道に戻るけど、通る人の安全は今この瞬間も待ってくれへんもんなあ。
