@@ -39,7 +39,7 @@ export function CommentarySection({
         <span className="text-white text-sm font-bold">ワンポイント解説</span>
       </div>
 
-      <div className="p-4 pt-2 relative pb-6">
+      <div className="p-4 pt-2 pb-6">
         <AnimatedContent
           showOsaka={showOsaka}
           originalContent={
@@ -65,13 +65,14 @@ export function CommentarySection({
             </div>
           }
         />
-        {/* スピーカーボタン: 右下に配置（原文セクションと同様） */}
-        <div className="absolute bottom-2 right-0">
+        {/* スピーカーボタン: 本文の下の行に右寄せ（原文セクションと同様） */}
+        <div className="flex justify-end">
           <SpeakerButton
             text={
               showOsaka ? (commentaryOsaka || commentary).join('\n\n') : commentary.join('\n\n')
             }
             voice={showOsaka ? 'female' : 'male'}
+            className="-mr-4 -mb-4"
           />
         </div>
       </div>

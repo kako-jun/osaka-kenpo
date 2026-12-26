@@ -99,6 +99,7 @@ Ruby annotations: `0.6em` for furigana.
 - Size: `48px` circle
 - Base: `bg-gray-100 hover:bg-gray-200`
 - Active: `animate-pulse bg-blue-100 text-blue-600`
+- Placement: in its own right-aligned row directly below the body text, in normal flow (never absolutely positioned over the text). In content sections this is the bottom-right of the card; in the commentary card it sits above the divider and action buttons
 
 ### Menu Sidebar
 
