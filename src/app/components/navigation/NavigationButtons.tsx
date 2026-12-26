@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons';
-import { formatArticleNumber } from '@/lib/utils';
+import { getArticleLabel } from '@/lib/utils';
 import type { ArticleItem } from '@/hooks/useArticleList';
 
 interface NavigationButtonsProps {
@@ -9,6 +9,7 @@ interface NavigationButtonsProps {
   prevArticle: ArticleItem | null;
   nextArticle: ArticleItem | null;
   currentArticle: string | number;
+  currentTitle?: string;
   currentIndex: number;
   totalArticles: number;
   onShowPopup: () => void;
@@ -21,6 +22,7 @@ export function NavigationButtons({
   prevArticle,
   nextArticle,
   currentArticle,
+  currentTitle,
   currentIndex,
   totalArticles,
   onShowPopup,
@@ -44,7 +46,7 @@ export function NavigationButtons({
           onClick={onShowPopup}
           className="text-blue-600 font-medium hover:text-blue-800 px-2 py-1 text-sm"
         >
-          {formatArticleNumber(currentArticle)} ({currentIndex + 1}/{totalArticles})
+          {getArticleLabel(currentArticle, currentTitle)} ({currentIndex + 1}/{totalArticles})
         </button>
 
         {nextArticle ? (
@@ -69,7 +71,7 @@ export function NavigationButtons({
           className="flex items-center px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700 transition-colors whitespace-nowrap"
         >
           <ChevronLeftIcon className="w-4 h-4 mr-1" />
-          {formatArticleNumber(prevArticle.article)}
+          {getArticleLabel(prevArticle.article, prevArticle.title)}
         </Link>
       )}
 
@@ -78,7 +80,7 @@ export function NavigationButtons({
           onClick={onShowPopup}
           className="text-blue-600 font-medium hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors cursor-pointer"
         >
-          {formatArticleNumber(currentArticle)} ({currentIndex + 1} / {totalArticles})
+          {getArticleLabel(currentArticle, currentTitle)} ({currentIndex + 1} / {totalArticles})
         </button>
       </div>
 
@@ -87,7 +89,7 @@ export function NavigationButtons({
           href={`/law/${lawCategory}/${law}/${nextArticle.article}`}
           className="flex items-center px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700 transition-colors whitespace-nowrap"
         >
-          {formatArticleNumber(nextArticle.article)}
+          {getArticleLabel(nextArticle.article, nextArticle.title)}
           <ChevronRightIcon className="w-4 h-4 ml-1" />
         </Link>
       )}

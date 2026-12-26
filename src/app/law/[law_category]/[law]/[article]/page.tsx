@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import { getArticle, getArticleNavList, getLawMetadata, type ArticleNavRow } from '@/lib/db';
 import { ArticleClient } from './ArticleClient';
 import { lawsMetadata } from '@/data/lawsMetadata';
-import { navExcerptFromHead, getArticleLabel, getArticleSortKey, isPreamble } from '@/lib/utils';
+import {
+  navExcerptFromHead,
+  getArticleLabel,
+  getArticleSortKey,
+  getDisplayTitle,
+  stripHtml,
+} from '@/lib/utils';
 import buildDateJson from '@/data/build-date.json';
 
 export const runtime = 'edge';
@@ -26,10 +32,8 @@ export async function generateMetadata({
     };
   }
 
-  const articleTitle =
-    articleRow?.title && !isPreamble(article)
-      ? `${articleLabel}（${articleRow.title}）`
-      : articleLabel;
+  const displayTitle = stripHtml(getDisplayTitle(article, articleRow?.title));
+  const articleTitle = displayTitle ? `${articleLabel}（${displayTitle}）` : articleLabel;
   const title = `${articleTitle} - ${lawName} - おおさかけんぽう`;
 
   let description = `${lawName} ${articleLabel}をおおさか弁で親しみやすく解説。`;
@@ -168,7 +172,9 @@ export default async function ArticlePage({
       article: a.article,
       title: a.title || '',
       titleOsaka: a.title_osaka || undefined,
-      originalText: (!a.title ? navExcerptFromHead(a.original_text_head) : '') || undefined,
+      originalText:
+        (!getDisplayTitle(a.article, a.title) ? navExcerptFromHead(a.original_text_head) : '') ||
+        undefined,
     }));
 
   // JSON-LD: このサイトの独自価値は「大阪弁での解説」。原文(e-Gov重複)ではなく

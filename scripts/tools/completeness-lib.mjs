@@ -138,6 +138,7 @@ export function collectMainArticles(lawFullText) {
 /**
  * 附則の単位を集める（条があれば条ごと、条なし附則は SupplProvision 全体で1単位）。
  * label は「改正法の番号 + 条」。
+ * excerpt は抄録（Extract）で本文が省かれた項がある単位。公式の本文は一部しかない。
  */
 export function collectSupplUnits(lawFullText) {
   const body = (lawFullText.children || []).find((c) => c.tag === 'LawBody');
@@ -151,8 +152,10 @@ export function collectSupplUnits(lawFullText) {
       for (const a of arts) {
         units.push({
           label: `${amend} 第${a.attr.Num}条`.replace(/_/g, '-'),
+          article: a.attr.Num.replace(/_/g, '-'),
           deleted: isDeletedArticleNode(a),
           text: articleTextVariants(a),
+          excerpt: sp.attr?.Extract === 'true' && paragraphTexts(a).some((t) => !t),
           provision: idx,
         });
       }
@@ -296,10 +299,23 @@ export function compareLaw({ official, supplUnits, repoFiles }) {
       (u, i) => !u.deleted && Object.values(u.text).includes(norm) && !matched.has(i)
     );
     // 同文の附則が複数あるときは未対応のものから順に割り当てる。足りなければ対応済みでも一致とみなす
-    const idxAny =
+    let idxAny =
       idx >= 0
         ? idx
         : supplUnits.findIndex((u) => !u.deleted && Object.values(u.text).includes(norm));
+    // 抄録で項が省かれた附則は、同じ条番号の単位に限り、公式に載っている分をリポが含んでいれば一致とする
+    // （省かれた項は検査できない）
+    if (idxAny < 0) {
+      // suppl-3 → 3、suppl-r7-39-3 → 3
+      const articleNo = stem.replace(/^suppl-(?:[mtshr]\d+-\d+-)?/, '');
+      idxAny = supplUnits.findIndex(
+        (u) =>
+          !u.deleted &&
+          u.excerpt &&
+          u.article === articleNo &&
+          Object.values(u.text).some((t) => t && norm.includes(t))
+      );
+    }
     if (idxAny >= 0) matched.add(idxAny);
     else res.supplDiffs.push({ stem, repoLength: norm.length });
   }

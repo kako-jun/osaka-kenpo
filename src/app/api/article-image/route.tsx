@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getArticle, getLawMetadata } from '@/lib/db';
-import { formatArticleNumber } from '@/lib/utils';
+import { getArticleLabel, getDisplayTitle, isPreamble } from '@/lib/utils';
 
 export const runtime = 'edge';
 
@@ -51,8 +51,13 @@ export async function GET(request: Request) {
   const displayText = osakaText.map(stripHtml);
   const displayCommentary = commentaryOsaka.map(stripHtml);
 
-  const titleOsaka = articleRow.title_osaka || articleRow.title || '';
-  const articleLabel = formatArticleNumber(article);
+  const titleOsaka =
+    getDisplayTitle(article, articleRow.title_osaka) || getDisplayTitle(article, articleRow.title);
+  // 通常の条の表示名は条文ページと同じく title から作る。前文だけは大阪弁の呼び名を優先する
+  const articleLabel = getArticleLabel(
+    article,
+    (isPreamble(article) && articleRow.title_osaka) || articleRow.title
+  );
 
   // Klee One フォントを Google Fonts から取得
   let fontData: ArrayBuffer;
