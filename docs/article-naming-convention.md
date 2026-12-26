@@ -104,6 +104,8 @@
 - 一覧・条文ページ・メタデータでは、条番号の位置に `title`（公式の呼び名）が出て、見出しの重複はしない。前後ナビ・構造化データなど `title` を持たない箇所は「前文」と表示する
 - URL は `/law/<カテゴリ>/<法律>/preamble`、Nostalgic ID は `osaka-kenpo-<カテゴリ>-<法律>-preamble`
 
+**通常の条の `title` が条番号だけのとき**（「第109条」「第一百条」「Art 1」「Article. I.」等、表示名と同じ意味）は、画面では重ねて出さない。「第1条 誣告の罪」のように表示名が先頭に付く場合は残り（誣告の罪）だけを出す。判定は `src/lib/utils.ts` の `getDisplayTitle`（YAML は変えない）。
+
 **例**:
 
 - 日本国憲法の前文 → `src/data/laws/jp/constitution/preamble.yaml`
