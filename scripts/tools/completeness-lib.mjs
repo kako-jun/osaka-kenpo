@@ -152,6 +152,7 @@ export function collectSupplUnits(lawFullText) {
       for (const a of arts) {
         units.push({
           label: `${amend} 第${a.attr.Num}条`.replace(/_/g, '-'),
+          article: a.attr.Num.replace(/_/g, '-'),
           deleted: isDeletedArticleNode(a),
           text: articleTextVariants(a),
           excerpt: sp.attr?.Extract === 'true' && paragraphTexts(a).some((t) => !t),
@@ -302,10 +303,17 @@ export function compareLaw({ official, supplUnits, repoFiles }) {
       idx >= 0
         ? idx
         : supplUnits.findIndex((u) => !u.deleted && Object.values(u.text).includes(norm));
-    // 抄録で項が省かれた附則は、公式に載っている分をリポが含んでいれば一致とする（省かれた項は検査できない）
+    // 抄録で項が省かれた附則は、同じ条番号の単位に限り、公式に載っている分をリポが含んでいれば一致とする
+    // （省かれた項は検査できない）
     if (idxAny < 0) {
+      // suppl-3 → 3、suppl-r7-39-3 → 3
+      const articleNo = stem.replace(/^suppl-(?:[mtshr]\d+-\d+-)?/, '');
       idxAny = supplUnits.findIndex(
-        (u) => !u.deleted && u.excerpt && Object.values(u.text).some((t) => t && norm.includes(t))
+        (u) =>
+          !u.deleted &&
+          u.excerpt &&
+          u.article === articleNo &&
+          Object.values(u.text).some((t) => t && norm.includes(t))
       );
     }
     if (idxAny >= 0) matched.add(idxAny);

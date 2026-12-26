@@ -235,14 +235,19 @@ describe('compareLaw', () => {
       attr: { AmendLawNum: '令和1年法律第1号', ...attr },
       children: [article('3', [para(1, ''), para(4, '第四項。')])],
     });
-    const run = (attr, original) =>
+    const run = (attr, original, stem = 'suppl-3') =>
       compareLaw({
         official: [],
         supplUnits: collectSupplUnits(law([], [sp(attr)])),
-        repoFiles: new Map([['suppl-3', full(original)]]),
+        repoFiles: new Map([[stem, full(original)]]),
       });
     expect(run({ Extract: 'true' }, '第一項。第四項。').supplDiffs).toHaveLength(0);
     expect(run({ Extract: 'true' }, '別の文。').supplDiffs).toHaveLength(1);
     expect(run({}, '第一項。第四項。').supplDiffs).toHaveLength(1);
+    // 別の条の文を含むだけでは一致としない
+    expect(run({ Extract: 'true' }, '第一項。第四項。', 'suppl-4').supplDiffs).toHaveLength(1);
+    expect(run({ Extract: 'true' }, '第一項。第四項。', 'suppl-r7-39-3').supplDiffs).toHaveLength(
+      0
+    );
   });
 });
