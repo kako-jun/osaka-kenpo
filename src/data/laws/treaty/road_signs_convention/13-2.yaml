@@ -5,9 +5,15 @@ originalText:
   - 1. Prohibitory and restrictive, mandatory as well as special regulation signs shall be placed in the immediate vicinity of the point where the prohibition, restriction, obligation or special regulation begins or takes effect and may be repeated if the competent authorities consider it necessary. Nevertheless, if the competent authorities consider it advisable for reasons of visibility or in order to give users advance warning, these signs may be placed at a suitable distance in advance of the point where the prohibition, restriction, obligation or special regulation applies in accordance with Annex 1, section H, subsection II, paragraph 1 (DISTANCE PANEL).
   - 2. Prohibitory, restrictive, and mandatory signs placed level with a sign indicating the beginning of a built-up area shall mean that the rule applies throughout the built-up area, unless a different rule is notified by other signs on certain sections of the road in the built-up area.
   - 3. Prohibitory and restrictive signs shall apply as from the place they are displayed until the point where a contrary sign is displayed, otherwise until the next intersection. If the prohibition or restriction should continue to be applied after the intersection the sign shall be repeated in accordance with provisions in domestic legislation. If, however, these signs, as well as a mandatory or a special regulation sign are placed on a zonal validity sign, described in Annex 1, section E, subsection II, paragraph 8 (BEGINNING OF A ZONE) to this Convention, they will apply to all roads in the zone to the point where the sign indicating the exit from the zone is set up (EXIT FROM A ZONE).
-osakaText: []
+osakaText:
+- 1. 禁止標識と制限標識、指示標識、特別規制標識は、禁止、制限、義務、特別な規制が始まる、または効き始める地点のすぐ近くに置くもんとして、権限のある当局が必要と考える場合は、くり返して置いてもええんや。ただし、権限のある当局が、見えやすさのため、または利用者に前もって知らせるためにええと考える場合は、これらの標識を、附属書1のセクションH、サブセクションIIの第1項（距離のパネル）に沿って、禁止、制限、義務、特別な規制が当てはまる地点より手前の、適当な距離のところに置いてもええで。
+- 2. 市街地の始まりを示す標識と同じ位置に置いた禁止標識、制限標識、指示標識は、その規則が市街地全体に当てはまるという意味になるんや。ただし、市街地の道路の特定の区間で、ほかの標識によって違う規則が知らされてる場合は別やで。
+- 3. 禁止標識と制限標識は、表示されてる場所から、反対の意味の標識が表示される地点まで当てはまり、そうやない場合は次の交差点まで当てはまるんや。禁止や制限を交差点の先でも続けて当てはめるんやったら、国内法令の決まりに従って標識をくり返すで。ただし、これらの標識や、指示標識、特別規制標識を、この条約の附属書1のセクションE、サブセクションIIの第8項（ゾーンの始まり）に書かれてる区域で効く標識に載せた場合は、ゾーンの出口を示す標識（ゾーンの出口）が立ってる地点まで、ゾーンの中のすべての道路に当てはまるんや。
 commentary:
   - この条は、附属書1のセクションC、D、E（禁止・制限標識、指示標識、特別規制標識）に共通する設置のルールを定めています。これらの標識は、禁止・制限・義務・特別な規制が始まる地点のすぐ近くに設置し、必要なら繰り返すことができます。見やすさや事前の予告のために適当と考えるときは、手前の適当な距離に設置してもよく、その場合は附属書1セクションHの距離のパネルの決まりに従います。
   - 効く範囲も定められています。市街地の始まりを示す標識と同じ位置に設置された禁止・制限標識と指示標識は、別の標識で違う規則が示されている区間を除き、市街地全体に効きます。禁止・制限標識は、設置場所から反対の標識が出る地点まで、そうでなければ次の交差点まで効き、交差点の先も続けるなら、国内法の規定に従って繰り返します。ただし、ゾーンの始まりを示す標識に載せた場合は、ゾーンの出口の標識まで、ゾーン内のすべての道路に効きます。
   - 例えば、「駐車禁止」の標識を設置した場合、その効力は、反対の標識がなければ次の交差点までです。先の区間でも駐車を禁止したいなら、交差点を過ぎたところに標識を繰り返します。住宅街の一帯をまとめて駐車禁止にしたいなら、ゾーンの入口と出口に標識を置けば、道路ごとに繰り返す必要がありません。
-commentaryOsaka: []
+commentaryOsaka:
+- 標識を見たとして、その決まりはどこからどこまで効くんやろ？この条は、そこをはっきりさせてるんや。基本は始まる地点のすぐそばに立てて、必要やったら繰り返す。見えやすさや予告のためやったら、距離の板を付けて手前に置くこともできるで。
+- 例えばな、校庭の花壇の前に「ここでボール遊びはやめてね」と札を立てたとするやん。Tさんは、花壇の前だけなんか、校庭全部なんか、気になるやろ？道路でも同じで、禁止や制限の標識は、反対の標識が出るまで、なければ次の交差点まで効くんや。交差点の先も続けたいなら、国の決まりに沿ってもう一回立てるんやで。
+- 町ごとや一帯ごとにまとめる方法もおもしろいで。市街地の始まりの標識と同じ位置に置けば、特別に別の表示がある区間を除いて市街地全体に、ゾーンの入口の標識に載せれば出口の標識まで全部の道に効くんや。道ごとに何枚も立てんでも、入口と出口で包んでしまうんやなあ。標識は一枚の点に見えて、実は面のこともある、というのが気をつけどころやね。手前に置くときの距離の板は「ここからやなくて、もう少し先の話やで」と教える役なんやね。

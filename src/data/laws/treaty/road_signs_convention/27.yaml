@@ -8,9 +8,18 @@ originalText:
   - 3. A transverse marking consisting of a broken line across one or more traffic lanes shall show the line which vehicles may not normally pass when giving way in compliance with the sign described in Annex 1, section B, paragraph 1 (GIVE WAY). In advance of such a marking, a triangle with broad sides, having one side parallel to the marking and the opposite vertex pointing towards approaching vehicles, may be marked on the carriageway to symbolize this sign.
   - 4. To mark pedestrian crossings, relatively broad stripes, parallel to the axis of the carriageway, shall be used.
   - 5. To mark cyclist crossings, either transverse lines, or other markings which cannot be confused with those of pedestrian crossings, shall be used.
-osakaText: []
+osakaText:
+- 1. 一つか複数の車線を横切る連続した線でできた横向きの標示は、附属書1のセクションBの第2項（止まれ）に書かれた標識で、運転者が止まらなあかんことになってる手前の線を示すんや。
+- こういう標示は、灯火の信号や、交通を整理する権限のある係員の合図で、運転者が止まるよう求められるかもしれへん手前の線や、踏切の前の線を示すのに使うてもええで。附属書1のセクションBの第2項（止まれ）に書かれた標識に添える標示の手前の車道に、「STOP」の文字を描いてもええんや。
+- 2. 技術的に無理な場合を除いて、附属書1のセクションBの第2項（止まれ）に書かれた標識B、2が立ってるところではどこでも、この条の第1項に書かれた横向きの標示を車道に描くもんとするで。
+- 3. 一つか複数の車線を横切る破線でできた横向きの標示は、附属書1のセクションBの第1項（譲れ）に書かれた標識に従って道を譲るときに、車両がふつうは越えたらあかん線を示すんや。こういう標示の手前に、この標識を象徴するために、幅の広い辺を持つ三角形を車道に描いてもええで。三角形は、一つの辺を標示と平行にして、向かい合う頂点を近づいてくる車両のほうに向けるんや。
+- 4. 横断歩道を示すには、車道の中心線と平行な、わりと幅の広い縞を使うもんとするで。
+- 5. 自転車の横断するところを示すには、横向きの線か、横断歩道の標示とまぎらわしくならへんほかの標示を使うもんとするんや。
 commentary:
   - この条は、横方向の道路標示（車道を横切る線）の意味を定めています。車線を横切る連続した線は、「STOP」の標識により運転者が止まらなければならない線を示します。信号や交通整理をする係員の合図、踏切の前で止まる位置を示すためにも使えます。「STOP」の標識を設置する場所には、技術的に不可能でない限り、この線を路面に引くことになっています。
   - 破線の横線は、「GIVE WAY」の標識に従って道を譲るときに、通常は越えてはいけない線を示します。その手前には、この標識を表す三角形を路面に描くこともできます。
   - 歩行者の横断歩道は、車道の軸に平行な、比較的幅の広い縞で示さなければなりません。自転車の横断部は、横線または歩行者の横断歩道と取り違えないような別の標示を使います。例えば、「止まれ」の標識がある交差点では、路面にも停止線を引くことで、運転者がどこで止まるべきかを明確にします。
-commentaryOsaka: []
+commentaryOsaka:
+- 車道を横切る線を見かけたら、それは「ここで一旦、考えてな」の合図かもしれへんで。つながった横線は止まれの標識などで止まる位置、破線は譲るときに通常越えたらあかん位置を示すんや。手前に「STOP」の文字や下向きの譲れの形を思わせる三角形を描くこともできるで。
+- 例えばな、水飲み場で順番待ちの線があると、Vさんはどこで待てばええか足元で分かるやろ？ぎりぎりまで出たら、前の人とぶつかりそうになるもんなあ。道路でも、止まれの標識がある場所には、技術的に無理でない限り停止線を描くんや。信号や交通整理の合図、踏切の手前にもこうした線を使えるねん。
+- 横断歩道の縞は、道の進む向きに平行な、わりと太い線やで。自転車の横断部には、横線か、歩行者の横断歩道と取りちがえへん別の印を使うんや。同じ「渡る場所」でも、歩く人と自転車とで進み方がちがうから、見分けられるようにしてるんやなあ。標識を見上げて、線を見て、相手を確かめる。その三つがつながると、交差点が少し落ち着く気がするわ。

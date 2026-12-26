@@ -10,9 +10,20 @@ originalText:
   - (c) Double broken lines may be used to delineate a lane or lanes in which the direction of the traffic flow may be reversed in conformity with Article 23, paragraph 11, of this Convention.
   - 3. Where a longitudinal marking consists of a continuous line adjacent to a broken line on the carriageway, drivers shall take account only of the line that appears on their side. This provision shall not prevent drivers who have overtaken in the manner permitted from resuming their normal position on the carriageway.
   - 4. For the purposes of this Article, longitudinal lines used to mark the edges of the carriageway in order to make them more visible, longitudinal lines connected to transverse lines used to demarcate parking spaces on the carriageway, and longitudinal lines showing a prohibition or restrictions on standing or parking shall not be regarded as longitudinal markings.
-osakaText: []
+osakaText:
+- 1. 車道の上の連続した線でできた縦向きの標示は、車両はその線を越えたり、またいだりしたらあかん、という意味や。その線が二つの方向の交通を分けてる場合は、車両は、運転者から見て、交通の方向に応じた車道の端と反対の側を走ったらあかん、という意味にもなるで。二本の連続した線でできた縦向きの標示も、同じ意味を持つんや。
+- 2. (a) 車道の上の破線でできた縦向きの標示は、禁止の意味は持たへんで、次のどちらかのために使うもんとするんや。
+- (i) 交通を導くために車線を区切ること、または
+- (ii) 連続した線とその線が伝える禁止が近づいてることや、とくに危険のある別の道路の区間が近づいてることを警告すること。
+- (b) 線と線のすき間の長さと、線の長さとの比は、この項の(a)(ii)の目的で破線を使う場合には、(a)(i)の目的で使う場合よりも、かなり小そうするんや。
+- (c) 二本の破線は、この条約の第23条第11項に沿って交通の流れの向きを逆にできる、一つか複数の車線を区切るために使うてもええで。
+- 3. 車道の上で、縦向きの標示が、連続した線と、それに隣り合う破線でできてる場合、運転者は、自分の側に見える線だけを考えるんや。この決まりは、認められたやり方で追い越した運転者が、車道のもとの位置に戻ることを妨げるもんやないで。
+- 4. この条では、車道の端を見えやすうするために引いた縦の線、車道の上の駐車の区画を区切る横の線につながった縦の線、停車や駐車の禁止や制限を示す縦の線は、縦向きの標示とは見なさへんのや。
 commentary:
   - この条は、縦方向の道路標示（車道に沿った線）の意味を定めています。連続した線は、車両がその線を越えたり跨いだりしてはいけないことを意味します。上下線を分ける線の場合は、運転者にとって、進行方向に応じた車道の端と反対の側を走ってはならないという意味にもなります。2本の連続した線も同じ意味です。
   - 破線は禁止の意味を持たず、案内のために車線を区分する、または連続線やその禁止、特に危険な区間が近づくことを警告するために使います。警告のための破線は、車線を区分する破線に比べ、線の間隔と線の長さの比が小さくなります。連続線と破線が隣り合っている場合は、運転者は自分の側にある線だけに従います。ただし、認められた追い越しをした運転者が元の位置に戻ることは妨げられません。
   - 例えば、追い越し禁止の区間では、運転者の側に連続線がある間は対向車線にはみ出して追い越せません。反対に、運転者の側が破線であれば禁止の意味はなく、安全を確認して追い越すことができます。
-commentaryOsaka: []
+commentaryOsaka:
+- 道の真ん中の線は、ただの飾りやないんやで。つながった線は「越えたらあかん、またいだらあかん」、破線そのものには禁止の意味がなくて、車線を分けたり、この先を知らせたりするんや。二本の連続線も、同じように越えられへん約束やねん。
+- 例えばな、体育館の床で、Zさんたちの遊ぶ範囲を太い切れ目のない線で囲んだら、「ここからは出んといてね」と分かりやすいやろ？一方で、点々とした目印が「もうすぐ端やで」と教えることもある。道路の注意用の破線は、車線を分ける破線より、すき間を線の長さに対してずっと短うするから、目にせまって見えるんや。二本の破線は、交通の向きを逆にできる車線の区切りに使えるで。
+- 片方が実線で片方が破線なら、運転者は自分の側の線だけを見るんや。向こうから見たら別の意味になることがある、というのがおもしろいなあ。認められた追い越しのあと、元の位置へ戻るのは妨げられへんで。道の端を見せる線や駐停車の線は、この条の縦向きの標示には数えへんから、そこは分けて覚えといてな。

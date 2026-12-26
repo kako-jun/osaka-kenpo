@@ -10,9 +10,20 @@ originalText:
   - 5. Danger warning signs may be repeated, particularly on motorways and roads treated as motorways. Where they are repeated, the distance between the sign and the beginning of the dangerous section of road shall be shown in accordance with the provisions of paragraph 4 of this Article.
   - However, with respect to danger warning signs giving warning of and distance to level crossings and opening bridges, Contracting Parties may use signs specific for approaches to level crossings and opening bridges, which are described in Annex 1, section A, subsection II, paragraph 27 (APPROACHES TO LEVEL CROSSINGS OR OPENING BRIDGES).
   - 6. If a danger warning sign is used to give warning of a danger on a section of road of some length (e.g. a series of dangerous bends or a section of carriageway in bad condition) and if it is considered desirable to show the length of that section, this shall be done in accordance with Annex 1, section H, subsection II, paragraph 1 (LENGTH INDICATION PANEL.
-osakaText: []
+osakaText:
+- 1. この条約の附属書1のセクションAは、危険警告標識の型を示して、危険警告標識を説明して、その意味を定めてるんや。セクションAのサブセクションIIは、この標識に入れる記号を示して、使い方の指示をいくつか与えてるで。
+- この条約の第46条第2項に沿って、それぞれの国は、危険警告標識について型の一（正三角形）か型の二（対角線の一本を縦にした正方形）のどちらを選んだかを、事務総長に知らせるんや。
+- 2. 危険警告標識の数は、必要もないのに増やしたらあかん。せやけど、この標識は、十分に注意して進む運転者でも間に合うように気づくのが難しい、道路の危険がありうることを知らせるために置くんやで。
+- 3. 危険警告標識は、車両のふだんの速さや標識が見える距離を含めて、道路と交通の状況を考えて、昼も夜もいちばん効き目があるような、危険な地点からの距離のところに置くんや。
+- 4. 標識から危険な道路の区間の始まりまでの距離を、運転者が判断でけへんときや、ふつうに予想するような距離とは違うときは、その距離を示すんや。この距離は、附属書1のセクションH、サブセクションIIの第1項（距離のパネル）に沿って示すで。
+- 5. 危険警告標識は、とくに高速道路や、高速道路として扱う道路では、くり返して置いてもええんや。くり返して置く場合は、標識から危険な道路の区間の始まりまでの距離を、この条の第4項の決まりに沿って示すで。
+- ただし、踏切や開閉する橋を知らせて、そこまでの距離を伝える危険警告標識については、締約国は、附属書1のセクションA、サブセクションIIの第27項（踏切または開閉する橋への接近）に書かれてる、踏切や開閉する橋に近づくとき専用の標識を使うてもええんや。
+- 6. 危険警告標識を、ある程度の長さの道路の区間の危険（たとえば、危ないカーブが続くところや、傷んだ車道の区間）を知らせるのに使って、その区間の長さを示すのが望ましいと考えられる場合は、附属書1のセクションH、サブセクションIIの第1項（長さを示すパネル）に沿って示すんや。
 commentary:
   - この条は、危険警告標識の使い方を定めています。附属書1のセクションAに、標識の型と、それぞれの標識の意味、描く記号とその使い方があり、各国は、型1（正三角形）か型2（正方形の対角線を縦にした形）のどちらを選んだかを、国連事務総長に通知します。標識は、必要以上に増やさず、注意深く走る運転者でも早めに気付きにくい危険を知らせる場所に設置します。
   - 設置位置は、昼夜を問わず最も効果的な、危険な地点からの距離にします。道路の状況や車両の通常の速度、標識が見える距離を考慮します。危険な区間の始まりまでの距離を運転者が判断できないとき、または普通に予想する距離と違うときは、附属書1セクションHの距離のパネルでその距離を示さなければなりません。危険な区間が長く、その長さを示すことが望ましい場合は、長さのパネルを使います。
   - 例えば、急カーブの手前に警告標識を設置する場合、速度が高い道路ほど手前から見える必要があるため、標識を危険箇所から遠めに置き、その下に「あと何メートル」を示す補助パネルを添えることになります。高速道路などで標識を繰り返すときも、距離を示します。踏切と可動橋については、近づいていることと距離を知らせる専用の標識を使うことが、第5項で認められています。
-commentaryOsaka: []
+commentaryOsaka:
+- 「この先、ちょっと気いつけてな」と前もって声をかける標識の使い方を決めてる条文やで。形は正三角形の型か、角を上下にした正方形の型か、どちらかを国が選んで、国連の事務総長に知らせることになってるんや。
+- 例えばな、雨の日の廊下で、先生が「そこ、ぬれてるで」とGさんに言うとするやん。足を踏み出してから言うても間に合わへんし、ずっと遠い階段で言うたら着くころには忘れてまうわなあ。標識も、車の速さや見える距離を考えて、昼も夜もちょうど効く場所に立てるんや。距離が思いがけへんときは、下の小さな板で「あと何メートル」と添えて、長く続く危険なら長さも示すんやで。
+- 心に留めたいんは、数を増やせばええわけやない、というとこやね。注意して運転してても気づきにくい危険にしぼって知らせる。あちこちで「危ない」と言われ続けたら、ほんまに危ない一回が聞き流されてしまうもんなあ。高速道路では繰り返してもええし、踏切や開閉する橋には近づき具合を知らせる専用の標識も使えるんや。注意の呼びかけにも、ちょうどええ量があるんやね。

@@ -12,9 +12,22 @@ originalText:
   - 3. The lights shall be arranged vertically, with the red light always at the top and the green light always at the bottom. The red light shall preferably be in the form of a standing pedestrian or of standing pedestrians and the green light in the form of a walking pedestrian or of walking pedestrians.
   - 4. Light signals for pedestrians shall be so designed and arranged as to exclude any possibility of their being mistaken by drivers for light signals for vehicular traffic.
   - 5. Light signals for pedestrians may be supplemented by audible or tactile signals at pedestrian crossings to facilitate crossings of the carriageway by blind pedestrians.
-osakaText: []
+osakaText:
+- 1. 歩行者だけを対象にした灯火の信号として使うてええ灯火は次のもんだけで、ここで与える意味を持つんや。
+- (a) 点滅せえへん灯火：
+- (i) 緑の灯火は、歩行者は渡ってもええ、という意味やで。
+- (ii) 黄色の灯火は、歩行者は渡ったらあかんけど、すでに車道におる人は向こう側まで進み続けてもええ、という意味や。
+- (iii) 赤の灯火は、歩行者は車道に入ったらあかん、という意味やで。
+- (b) 点滅する灯火：緑の点滅灯火は、歩行者が車道を渡れる時間がもうすぐ終わって、赤の灯火が出ようとしてる、という意味や。
+- 2. 歩行者用の灯火の信号は、赤と緑の二つの灯火でできた二色方式が望ましいで。せやけど、赤、黄、緑の三つの灯火でできた三色方式にしてもええんや。二つの灯火を同時に出したらあかんで。
+- 3. 灯火は縦に並べて、赤の灯火はいつも上、緑の灯火はいつも下にするんや。赤の灯火は、立ってる一人か何人かの歩行者の形に、緑の灯火は、歩いてる一人か何人かの歩行者の形にするのが望ましいで。
+- 4. 歩行者用の灯火の信号は、運転者が車両の交通の灯火の信号とまちがえる可能性をまったくなくすように、設計して配置するもんとするんや。
+- 5. 歩行者用の灯火の信号には、目の見えへん歩行者が車道を渡りやすいように、横断歩道で、音や触って分かる信号を足してもええで。
 commentary:
   - この条は、歩行者専用の信号について定めています。歩行者用の信号灯は、点滅しない緑（渡ってよい）、黄（新たに渡ってはいけないが、すでに車道にいる人は反対側まで進んでよい）、赤（車道に入ってはいけない）と、点滅する緑（渡ってよい時間がまもなく終わり、赤が出ること）に限られます。
   - 歩行者用の信号は、赤と緑の2色式が望ましいとされますが、赤・黄・緑の3色式でもかまいません。灯火は縦に並べ、赤を常に上、緑を常に下に置きます。赤は立っている歩行者の形、緑は歩いている歩行者の形にするのが望ましいとされています。運転者が車両用の信号と間違えないような設計・配置が求められ、視覚に障害がある歩行者のために、音または触覚の信号を補うことができます。
   - 例えば、歩行者用信号の緑が点滅し始めたら、渡る時間が終わりに近いという合図です。その時に渡り始めるのは避け、すでに渡っている人は急いで渡りきることになります。
-commentaryOsaka: []
+commentaryOsaka:
+- 横断歩道の小さな人の形は、言葉を使わんと話しかけてくるんやで。緑は渡ってもええ、赤は車道に入ったらあかん。黄や緑の点滅には、「もうすぐ終わるで」という大事な合図があるんや。
+- 例えばな、体育館の出口を閉める前に、先生が「もうすぐ閉めるよ」と知らせるとするやん。外へ出かけてる途中のFさんは歩ききって、まだ荷物をまとめてるBさんは次の機会を待つ。全員に同じように「止まれ」と言うたら、途中の人が困るもんなあ。三色式の黄は、新しく渡るのはあかんけど、もう車道におる人は向こう側まで進んでええ、という意味やねん。緑の点滅を見たときは、赤が近いと受け取ってな。
+- 赤は立つ人、緑は歩く人の形が望ましいと決めてるんは、色だけに頼らんでも伝わる工夫やね。車の信号と見まちがえへん形や置き方も必要で、目の見えへん人の横断を助ける音や触る信号を足すこともできるんや。渡る人みんなのことを思い浮かべると、小さな灯りの約束がほんまにやさしく見えてくるわ。
