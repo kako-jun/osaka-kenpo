@@ -95,16 +95,29 @@ export function formatArticleNumber(article: number | string): string {
   return `第${article}条`;
 }
 
+// 文書独自の番号の呼び方（規則N・第N決議・第N令・D. N）。「第N条」に置き換えると呼び方が失われる
+const OWN_LABEL = /^(?:規則\s*(\d+)|第\s*(\d+)\s*(?:決議|令)|D\.\s*(\d+))(?=\s|$)/;
+
+/** title が条番号と同じ番号の独自の呼び方で始まれば、その呼び方と残りに分ける */
+function splitOwnLabel(article: number | string, title: string) {
+  const m = OWN_LABEL.exec(title);
+  // 付属細則は kisoku-N のファイルなので、番号は N と比べる
+  if (!m || (m[1] ?? m[2] ?? m[3]) !== String(article).replace(/^kisoku-/, '')) return null;
+  return { label: m[0], rest: title.slice(m[0].length).trim() };
+}
+
 /**
  * 一覧・見出し用の表示名。前文は、その法律の公式の呼び名（YAML の title。序言・前文 等）を
- * 番号の代わりに使う（title が空なら「前文」）。それ以外は formatArticleNumber と同じ
+ * 番号の代わりに使う（title が空なら「前文」）。title が独自の呼び方（規則N 等）で始まれば
+ * それを使う。それ以外は formatArticleNumber と同じ
  */
 export function getArticleLabel(article: number | string, title?: string | null): string {
   if (isPreamble(article)) {
     const name = title ? stripHtml(title).trim() : '';
     return name || formatArticleNumber(article);
   }
-  return formatArticleNumber(article);
+  const own = splitOwnLabel(article, title?.trim() ?? '');
+  return own ? own.label : formatArticleNumber(article);
 }
 
 /** 漢数字（零・〇を含む）またはアラビア数字（全角可）を数値にする。読めなければ NaN */
@@ -143,8 +156,6 @@ const NUM = '[0-9０-９〇零一二三四五六七八九十百千]+';
 const JA_LABEL = new RegExp(
   `^(附則|規則|経過規定|修正)?第\\s*(${NUM}[a-z]?)\\s*[条條](?:の(${NUM}))?`
 );
-// 規則N（オリンピック憲章）
-const RULE_LABEL = new RegExp(`^規則\\s*(${NUM})`);
 // Art 1 / Article. IV. / Amendment XIII
 const EN_LABEL = /^(Art(?:icle)?|Amendment)\b\.?\s*(\d+[a-z]?|[IVXLC]+)\b\.?/i;
 
@@ -160,11 +171,6 @@ function parseLeadingLabel(title: string): { labels: string[]; length: number } 
     const branch = ja[3] ? `の${toNumber(ja[3])}` : '';
     return { labels: [`${ja[1] ?? ''}第${toNumber(ja[2])}条${branch}`], length: ja[0].length };
   }
-  const rule = RULE_LABEL.exec(title);
-  if (rule) {
-    const n = toNumber(rule[1]);
-    return { labels: [`第${n}条`, `規則第${n}条`], length: rule[0].length };
-  }
   const en = EN_LABEL.exec(title);
   if (en) {
     const n = /^\d/.test(en[2]) ? en[2] : String(parseRoman(en[2]));
@@ -175,7 +181,7 @@ function parseLeadingLabel(title: string): { labels: string[]; length: number } 
 }
 
 /**
- * 条番号の表示名（formatArticleNumber）の後ろに添える見出し。
+ * 条番号の表示名（getArticleLabel）の後ろに添える見出し。
  * title が表示名と同じ意味（「第109条」「第一百条」「Article. I.」等）なら空文字、
  * 「第1条 誣告の罪」のように表示名が先頭に付いていれば残り（誣告の罪）を返す。
  * 前文は title 自体を表示名に使う（getArticleLabel）ので常に空文字
@@ -183,6 +189,8 @@ function parseLeadingLabel(title: string): { labels: string[]; length: number } 
 export function getDisplayTitle(article: number | string, title?: string | null): string {
   if (isPreamble(article)) return '';
   const trimmed = title?.trim() ?? '';
+  const own = splitOwnLabel(article, trimmed);
+  if (own) return own.rest;
   const leading = parseLeadingLabel(trimmed);
   if (!leading || !leading.labels.includes(formatArticleNumber(article))) return trimmed;
   const rest = trimmed.slice(leading.length);

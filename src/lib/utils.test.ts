@@ -6,6 +6,7 @@ import {
   getExcerpt,
   formatArticleNumber,
   getDisplayTitle,
+  getArticleLabel,
 } from '@/lib/utils';
 
 describe('extractFirstParagraphFromHead', () => {
@@ -314,6 +315,7 @@ describe('getDisplayTitle', () => {
 
   it.each([
     ['1', '第1条 誣告の罪', '誣告の罪'],
+    ['1', '第1条\u3000誣告の罪', '誣告の罪'],
     ['1', '規則1\u3000オリンピック・ムーブメント', 'オリンピック・ムーブメント'],
     ['kisoku-16', '規則16\u3000付属細則', '付属細則'],
   ])('先頭の条番号を除いて残りを出す: %s %s', (article, title, expected) => {
@@ -326,6 +328,11 @@ describe('getDisplayTitle', () => {
     ['297', '第二節の規定の適用の制限'],
     ['kisoku-7', '規則7～14\u3000付属細則'],
     ['suppl-1', '前文'],
+    ['suppl-103', '附属書VII 第1条 手続の開始'],
+    ['197-2', '第三者供賄'],
+    ['298', '第二節の規定の適用からの選択的除外'],
+    ['kisoku-27', '規則27、28\u3000付属細則'],
+    ['24-2', '第四章のA\u3000各部門の作業の方法'],
     ['1', '第2条'],
     ['1', '<ruby>和<rt>わ</rt></ruby>を以て'],
   ])('話題名や別の番号はそのまま: %s %s', (article, title) => {
@@ -335,5 +342,27 @@ describe('getDisplayTitle', () => {
   it('前文と空の title は空文字', () => {
     expect(getDisplayTitle('preamble', '序言')).toBe('');
     expect(getDisplayTitle('1', undefined)).toBe('');
+  });
+});
+
+describe('独自の呼び方を持つ title', () => {
+  it.each([
+    ['1', '規則1\u3000オリンピック・ムーブメント', '規則1', 'オリンピック・ムーブメント'],
+    ['kisoku-2', '規則2\u3000付属細則', '規則2', '付属細則'],
+    ['1', '第1決議', '第1決議', ''],
+    ['3', '第3令', '第3令', ''],
+    ['10', 'D. 10', 'D. 10', ''],
+  ])('表示名に使い、番号を重ねない: %s %s', (article, title, label, rest) => {
+    expect(getArticleLabel(article, title)).toBe(label);
+    expect(getDisplayTitle(article, title)).toBe(rest);
+  });
+
+  it.each([
+    ['kisoku-7', '規則7～14\u3000付属細則', '規則第7条'],
+    ['kisoku-27', '規則27、28\u3000付属細則', '規則第27条'],
+    ['2', '第1決議', '第2条'],
+    ['kisoku-1', '規則第1条', '規則第1条'],
+  ])('番号が合わない・範囲の title は表示名を変えない: %s %s', (article, title, label) => {
+    expect(getArticleLabel(article, title)).toBe(label);
   });
 });
