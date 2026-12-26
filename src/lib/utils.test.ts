@@ -411,3 +411,49 @@ describe('条約の本則外の部分（suppl-N）', () => {
     expect(getSupplementarySectionLabel([])).toBe('附則');
   });
 });
+
+describe('条約の本則外の部分: 境界の入力', () => {
+  const rows = (...items: [string, string | null][]) =>
+    items.map(([article, title]) => ({ article, title }));
+
+  it('区分の見出しの並びは入力順によらない', () => {
+    expect(
+      getSupplementarySectionLabel(
+        rows(
+          ['suppl-5', '交換公文（日本側書簡）'],
+          ['suppl-4', '付表'],
+          ['suppl-3', '附属書I 種'],
+          ['suppl-2', '署名'],
+          ['suppl-1', '前文']
+        )
+      )
+    ).toBe('前文・署名・附属書・付表・交換公文');
+    expect(
+      getSupplementarySectionLabel(
+        rows(['suppl-1', '附属書II 第1条'], ['suppl-2', '前文'], ['suppl-3', '附属書II 第2条'])
+      )
+    ).toBe('前文・附属書');
+  });
+
+  it.each(['suppl-r6-33-1', 'amend-1'])('%s が混ざると「附則」', (article) => {
+    expect(getSupplementarySectionLabel(rows(['suppl-1', '前文'], [article, '署名']))).toBe('附則');
+  });
+
+  it.each([
+    ['附属書', '附属書', ''],
+    ['附属書　見出し', '附属書', '見出し'],
+    ['附属書I　見出し', '附属書I', '見出し'],
+    ['附属書II　第1条　見出し', '附属書II　第1条', '見出し'],
+  ])('「%s」は附属書として扱う', (title, label, rest) => {
+    expect(getArticleLabel('suppl-1', title)).toBe(label);
+    expect(getDisplayTitle('suppl-1', title)).toBe(rest);
+    expect(getSupplementarySectionLabel(rows(['suppl-1', title]))).toBe('附属書');
+  });
+
+  it('title が null なら附則のまま', () => {
+    expect(getArticleLabel('suppl-1', null)).toBe('附則第1条');
+    expect(getDisplayTitle('suppl-1', null)).toBe('');
+    expect(getSupplementarySectionLabel(rows(['suppl-1', null]))).toBe('附則');
+    expect(getSupplementarySectionLabel(rows(['suppl-1', '前文'], ['suppl-2', null]))).toBe('附則');
+  });
+});
