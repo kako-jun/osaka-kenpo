@@ -228,4 +228,21 @@ describe('compareLaw', () => {
     });
     expect(r2.supplDiffs.map((d) => d.stem)).toEqual(['suppl-2']);
   });
+
+  it('抄録で項が省かれた附則は、載っている項を含むリポの全文と一致とする', () => {
+    const sp = (attr) => ({
+      tag: 'SupplProvision',
+      attr: { AmendLawNum: '令和1年法律第1号', ...attr },
+      children: [article('3', [para(1, ''), para(4, '第四項。')])],
+    });
+    const run = (attr, original) =>
+      compareLaw({
+        official: [],
+        supplUnits: collectSupplUnits(law([], [sp(attr)])),
+        repoFiles: new Map([['suppl-3', full(original)]]),
+      });
+    expect(run({ Extract: 'true' }, '第一項。第四項。').supplDiffs).toHaveLength(0);
+    expect(run({ Extract: 'true' }, '別の文。').supplDiffs).toHaveLength(1);
+    expect(run({}, '第一項。第四項。').supplDiffs).toHaveLength(1);
+  });
 });
