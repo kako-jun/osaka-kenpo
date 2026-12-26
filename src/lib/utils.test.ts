@@ -7,6 +7,7 @@ import {
   formatArticleNumber,
   getDisplayTitle,
   getArticleLabel,
+  getSupplementarySectionLabel,
 } from '@/lib/utils';
 
 describe('extractFirstParagraphFromHead', () => {
@@ -325,8 +326,6 @@ describe('getDisplayTitle', () => {
     ['suppl-h16-62-2', '第一条の規定による刑事訴訟法の一部改正に伴う経過措置'],
     ['127', '危険作って電車とか船が転覆したら第126条と同じ罪'],
     ['297', '第二節の規定の適用の制限'],
-    ['suppl-1', '前文'],
-    ['suppl-103', '附属書VII 第1条 手続の開始'],
     ['197-2', '第三者供賄'],
     ['298', '第二節の規定の適用からの選択的除外'],
     ['24-2', '第四章のA\u3000各部門の作業の方法'],
@@ -364,5 +363,51 @@ describe('独自の呼び方を持つ title', () => {
     ['kisoku-1', '規則第1条', '規則第1条'],
   ])('番号が合わない・範囲の title は表示名を変えない: %s %s', (article, title, label) => {
     expect(getArticleLabel(article, title)).toBe(label);
+  });
+});
+
+describe('条約の本則外の部分（suppl-N）', () => {
+  it.each([
+    ['suppl-1', '前文', '前文', ''],
+    ['suppl-2', '署名', '署名', ''],
+    ['suppl-2', '条約の署名', '条約の署名', ''],
+    ['suppl-3', '付表', '付表', ''],
+    ['suppl-4', '交換公文（合衆国側書簡）', '交換公文（合衆国側書簡）', ''],
+    ['suppl-3', '附属書I 高度回遊性の種', '附属書I', '高度回遊性の種'],
+    ['suppl-4', '附属書II 第1条', '附属書II 第1条', ''],
+    ['suppl-103', '附属書VII 第1条 手続の開始', '附属書VII 第1条', '手続の開始'],
+  ])('%s「%s」は名前で表示し番号を重ねない', (article, title, label, rest) => {
+    expect(getArticleLabel(article, title)).toBe(label);
+    expect(getDisplayTitle(article, title)).toBe(rest);
+  });
+
+  it.each([
+    ['suppl-1', '施行期日', '附則第1条'],
+    ['suppl-2', '', '附則第2条'],
+    ['suppl-3', '署名に関する経過措置', '附則第3条'],
+    ['suppl-4', '附属書の改正に伴う経過措置', '附則第4条'],
+    ['suppl-r6-33-1', '前文', '附則（令和6年法律第33号）第1条'],
+  ])('%s「%s」は附則のまま', (article, title, label) => {
+    expect(getArticleLabel(article, title)).toBe(label);
+    expect(getDisplayTitle(article, title)).toBe(title);
+  });
+
+  const rows = (...titles: string[]) =>
+    titles.map((title, i) => ({ article: `suppl-${i + 1}`, title }));
+
+  it('区分の見出しは含まれる種類を並べる', () => {
+    expect(getSupplementarySectionLabel(rows('前文', '条約の署名'))).toBe('前文・署名');
+    expect(getSupplementarySectionLabel(rows('前文', '署名', '附属書I 種', '附属書II 第1条'))).toBe(
+      '前文・署名・附属書'
+    );
+    expect(
+      getSupplementarySectionLabel(rows('前文', '署名', '付表', '交換公文（日本側書簡）'))
+    ).toBe('前文・署名・付表・交換公文');
+  });
+
+  it('国内法の附則や空の区分は「附則」', () => {
+    expect(getSupplementarySectionLabel(rows('施行期日', ''))).toBe('附則');
+    expect(getSupplementarySectionLabel(rows('前文', '施行期日'))).toBe('附則');
+    expect(getSupplementarySectionLabel([])).toBe('附則');
   });
 });
