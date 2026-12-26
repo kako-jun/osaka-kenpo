@@ -99,6 +99,7 @@ Ruby annotations: `0.6em` for furigana.
 - Size: `48px` circle
 - Base: `bg-gray-100 hover:bg-gray-200`
 - Active: `animate-pulse bg-blue-100 text-blue-600`
+- Placement: bottom-right of the card, in its own right-aligned row in normal flow (never absolutely positioned over body text)
 
 ### Menu Sidebar
 

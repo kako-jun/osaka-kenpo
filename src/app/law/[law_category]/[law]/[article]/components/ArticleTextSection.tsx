@@ -53,7 +53,8 @@ export function ArticleTextSection({
         }
       />
 
-      <div className="absolute bottom-4 right-4 z-10">
+      {/* スピーカーボタン: 本文の下の行に右寄せ（本文と重ねない） */}
+      <div className="flex justify-end -mr-4 -mb-4">
         <SpeakerButton
           text={showOsaka ? osakaText.join('\n\n') : originalText.join('\n\n')}
           voice={showOsaka ? 'female' : 'male'}
