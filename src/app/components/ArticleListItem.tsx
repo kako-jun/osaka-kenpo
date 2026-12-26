@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { EyeIcon } from '@/components/icons';
-import { formatArticleNumber, getArticleLabel, getExcerpt, isPreamble } from '@/lib/utils';
+import { formatArticleNumber, getArticleLabel, getDisplayTitle, getExcerpt } from '@/lib/utils';
 import { sanitizeHtml } from '@/lib/sanitize';
 
 interface ArticleListItemProps {
@@ -26,9 +26,9 @@ export function ArticleListItem({
   viewCount = 0,
   isLiked,
 }: ArticleListItemProps) {
-  // 前文は、その法律の公式の呼び名（title）を番号の位置に出す（見出しの重複を避ける）
-  const preamble = isPreamble(article);
-  const hasTitle = !preamble && title && title.trim() !== '';
+  // 前文は公式の呼び名（title）を番号の位置に出す。条番号だけの title も重ねて出さない
+  const displayTitle = getDisplayTitle(article, title);
+  const hasTitle = displayTitle !== '';
   const excerpt = !hasTitle && originalText ? getExcerpt(originalText) : '';
 
   const innerContent = (
@@ -54,7 +54,7 @@ export function ArticleListItem({
           <div className="text-gray-400 text-base">（削除）</div>
         ) : hasTitle ? (
           <div className="text-gray-800 text-base leading-relaxed">
-            <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(title) }} />
+            <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(displayTitle) }} />
           </div>
         ) : excerpt ? (
           <div className="text-gray-400 text-sm leading-relaxed truncate italic">{excerpt}</div>

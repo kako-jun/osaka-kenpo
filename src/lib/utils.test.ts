@@ -5,6 +5,7 @@ import {
   getArticleSortKey,
   getExcerpt,
   formatArticleNumber,
+  getDisplayTitle,
 } from '@/lib/utils';
 
 describe('extractFirstParagraphFromHead', () => {
@@ -286,5 +287,53 @@ describe('formatArticleNumber', () => {
 
   it('経過規定は 経過規定第N条', () => {
     expect(formatArticleNumber('keika-1')).toBe('経過規定第1条');
+  });
+});
+
+describe('getDisplayTitle', () => {
+  it.each([
+    ['109', '第109条'],
+    ['100', '第一百条'],
+    ['101', '第一百零一条'],
+    ['10-2', '第十条の二'],
+    ['13-2', '第13条の2'],
+    ['5', '第五條'],
+    ['1', 'Art 1'],
+    ['143h', 'Art 143h'],
+    ['143h', '第143h条'],
+    ['1', 'Article 1'],
+    ['4', 'Article. IV.'],
+    ['amend-14', 'AMENDMENT XIV'],
+    ['amend-9', 'Amendment IX'],
+    ['amend-3', '修正第3条'],
+    ['kisoku-10', '規則第10条'],
+    ['keika-1', '経過規定第1条'],
+  ])('条番号だけの title は出さない: %s %s', (article, title) => {
+    expect(getDisplayTitle(article, title)).toBe('');
+  });
+
+  it.each([
+    ['1', '第1条 誣告の罪', '誣告の罪'],
+    ['1', '規則1\u3000オリンピック・ムーブメント', 'オリンピック・ムーブメント'],
+    ['kisoku-16', '規則16\u3000付属細則', '付属細則'],
+  ])('先頭の条番号を除いて残りを出す: %s %s', (article, title, expected) => {
+    expect(getDisplayTitle(article, title)).toBe(expected);
+  });
+
+  it.each([
+    ['suppl-h16-62-2', '第一条の規定による刑事訴訟法の一部改正に伴う経過措置'],
+    ['127', '危険作って電車とか船が転覆したら第126条と同じ罪'],
+    ['297', '第二節の規定の適用の制限'],
+    ['kisoku-7', '規則7～14\u3000付属細則'],
+    ['suppl-1', '前文'],
+    ['1', '第2条'],
+    ['1', '<ruby>和<rt>わ</rt></ruby>を以て'],
+  ])('話題名や別の番号はそのまま: %s %s', (article, title) => {
+    expect(getDisplayTitle(article, title)).toBe(title);
+  });
+
+  it('前文と空の title は空文字', () => {
+    expect(getDisplayTitle('preamble', '序言')).toBe('');
+    expect(getDisplayTitle('1', undefined)).toBe('');
   });
 });

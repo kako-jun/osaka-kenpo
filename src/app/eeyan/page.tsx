@@ -5,7 +5,13 @@ import Link from 'next/link';
 import QRCode from 'qrcode';
 import { setEeyanUserId, getEeyanUserId } from '@/lib/eeyan';
 import { lawsMetadata } from '@/data/lawsMetadata';
-import { formatArticleNumber, stripHtml, getExcerpt, getArticleSortKey } from '@/lib/utils';
+import {
+  getArticleLabel,
+  getDisplayTitle,
+  stripHtml,
+  getExcerpt,
+  getArticleSortKey,
+} from '@/lib/utils';
 import { sanitizeHtml } from '@/lib/sanitize';
 
 interface LikeEntry {
@@ -197,7 +203,8 @@ export default function EeyanPage() {
                     </div>
                     <div className="space-y-1">
                       {sortedArticles.map((like) => {
-                        const hasTitle = like.title && like.title.trim() !== '';
+                        const displayTitle = getDisplayTitle(like.article, like.title);
+                        const hasTitle = displayTitle !== '';
                         const excerpt =
                           !hasTitle && like.originalText ? getExcerpt(like.originalText, 40) : '';
                         return (
@@ -208,12 +215,12 @@ export default function EeyanPage() {
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="text-blue-600 font-medium shrink-0">
-                                {formatArticleNumber(like.article)}
+                                {getArticleLabel(like.article, like.title)}
                               </span>
                               {hasTitle ? (
                                 <span
                                   className="text-gray-600 text-sm truncate"
-                                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(like.title!) }}
+                                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(displayTitle) }}
                                 />
                               ) : excerpt ? (
                                 <span className="text-gray-400 text-sm truncate italic">

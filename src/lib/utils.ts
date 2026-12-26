@@ -107,6 +107,90 @@ export function getArticleLabel(article: number | string, title?: string | null)
   return formatArticleNumber(article);
 }
 
+/** 漢数字（零・〇を含む）またはアラビア数字（全角可）を数値にする。読めなければ NaN */
+function parseArticleDigits(s: string): number {
+  const normalized = s.normalize('NFKC');
+  if (/^\d+$/.test(normalized)) return parseInt(normalized, 10);
+  const digits = '一二三四五六七八九';
+  const units: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };
+  let total = 0;
+  let pending = 0;
+  for (const ch of normalized) {
+    if (ch === '〇' || ch === '零') continue;
+    if (units[ch]) {
+      total += (pending || 1) * units[ch];
+      pending = 0;
+    } else {
+      const d = digits.indexOf(ch);
+      if (d < 0) return NaN;
+      pending = d + 1;
+    }
+  }
+  return total + pending;
+}
+
+function parseRoman(s: string): number {
+  const values: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  const chars = s.toUpperCase().split('');
+  return chars.reduce((sum, ch, i) => {
+    const v = values[ch];
+    return sum + (v < (values[chars[i + 1]] ?? 0) ? -v : v);
+  }, 0);
+}
+
+const NUM = '[0-9０-９〇零一二三四五六七八九十百千]+';
+// 第N条[のM] / 附則・規則・経過規定・修正 第N条
+const JA_LABEL = new RegExp(
+  `^(附則|規則|経過規定|修正)?第\\s*(${NUM}[a-z]?)\\s*[条條](?:の(${NUM}))?`
+);
+// 規則N（オリンピック憲章）
+const RULE_LABEL = new RegExp(`^規則\\s*(${NUM})`);
+// Art 1 / Article. IV. / Amendment XIII
+const EN_LABEL = /^(Art(?:icle)?|Amendment)\b\.?\s*(\d+[a-z]?|[IVXLC]+)\b\.?/i;
+
+/** title の先頭にある条番号表記を、formatArticleNumber と同じ形の候補に直す */
+function parseLeadingLabel(title: string): { labels: string[]; length: number } | null {
+  const toNumber = (s: string) => {
+    const suffix = /[a-z]$/.exec(s)?.[0] ?? '';
+    return `${parseArticleDigits(suffix ? s.slice(0, -1) : s)}${suffix}`;
+  };
+
+  const ja = JA_LABEL.exec(title);
+  if (ja) {
+    const branch = ja[3] ? `の${toNumber(ja[3])}` : '';
+    return { labels: [`${ja[1] ?? ''}第${toNumber(ja[2])}条${branch}`], length: ja[0].length };
+  }
+  const rule = RULE_LABEL.exec(title);
+  if (rule) {
+    const n = toNumber(rule[1]);
+    return { labels: [`第${n}条`, `規則第${n}条`], length: rule[0].length };
+  }
+  const en = EN_LABEL.exec(title);
+  if (en) {
+    const n = /^\d/.test(en[2]) ? en[2] : String(parseRoman(en[2]));
+    const prefix = en[1].toLowerCase() === 'amendment' ? '修正' : '';
+    return { labels: [`${prefix}第${n}条`], length: en[0].length };
+  }
+  return null;
+}
+
+/**
+ * 条番号の表示名（formatArticleNumber）の後ろに添える見出し。
+ * title が表示名と同じ意味（「第109条」「第一百条」「Article. I.」等）なら空文字、
+ * 「第1条 誣告の罪」のように表示名が先頭に付いていれば残り（誣告の罪）を返す。
+ * 前文は title 自体を表示名に使う（getArticleLabel）ので常に空文字
+ */
+export function getDisplayTitle(article: number | string, title?: string | null): string {
+  if (isPreamble(article)) return '';
+  const trimmed = title?.trim() ?? '';
+  const leading = parseLeadingLabel(trimmed);
+  if (!leading || !leading.labels.includes(formatArticleNumber(article))) return trimmed;
+  const rest = trimmed.slice(leading.length);
+  if (!rest) return '';
+  // 「第1条の規定…」のように文の一部なら見出しをそのまま残す
+  return /^\s/.test(rest) ? rest.trim() : trimmed;
+}
+
 /**
  * URL用のslugを生成する
  */
