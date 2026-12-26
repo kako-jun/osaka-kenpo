@@ -12,7 +12,11 @@ import { ScrollAwareBackLink } from '@/app/components/navigation/ScrollAwareBack
 import { ArticleListWithEeyan } from './components/ArticleListWithEeyan';
 import { Pagination } from '@/app/components/Pagination';
 import { lawsMetadata } from '@/data/lawsMetadata';
-import { extractFirstParagraphFromHead, isPreamble } from '@/lib/utils';
+import {
+  extractFirstParagraphFromHead,
+  getSupplementarySectionLabel,
+  isPreamble,
+} from '@/lib/utils';
 import { classifyArticles, getBaseArticleNumber } from '@/lib/article-classify';
 
 export const runtime = 'edge';
@@ -182,6 +186,8 @@ export default async function LawArticlesPage({
   // 条文を分類
   const { normal, kisoku, keika, supplementary } = classifyArticles(articles);
 
+  const supplementaryLabel = getSupplementarySectionLabel(supplementary);
+
   // 条文番号ベースでページ範囲を計算
   const pageRanges = getArticlePageRanges(normal);
   const needsPagination = pageRanges.length > 1;
@@ -247,6 +253,7 @@ export default async function LawArticlesPage({
               currentPage={currentPage}
               isSupplPage={isSupplPage}
               hasSupplementary={supplementary.length > 0}
+              supplementaryLabel={supplementaryLabel}
             />
           </div>
         )}
@@ -256,7 +263,7 @@ export default async function LawArticlesPage({
             // 附則ページ
             <div>
               <h2 className="text-xl font-bold text-[#E94E77] border-b-2 border-[#E94E77] pb-2 mb-4">
-                附則
+                {supplementaryLabel}
               </h2>
               <ArticleListWithEeyan
                 articles={toArticleData(supplementary, law_category, law, famousArticles, true)}
@@ -341,7 +348,7 @@ export default async function LawArticlesPage({
           {!needsPagination && supplementary.length > 0 && !isSupplPage && (
             <div className="mt-8">
               <h2 className="text-xl font-bold text-[#E94E77] border-b-2 border-[#E94E77] pb-2 mb-4">
-                附則
+                {supplementaryLabel}
               </h2>
               <ArticleListWithEeyan
                 articles={toArticleData(supplementary, law_category, law, famousArticles, true)}
@@ -361,6 +368,7 @@ export default async function LawArticlesPage({
               currentPage={currentPage}
               isSupplPage={isSupplPage}
               hasSupplementary={supplementary.length > 0}
+              supplementaryLabel={supplementaryLabel}
             />
           </div>
         )}

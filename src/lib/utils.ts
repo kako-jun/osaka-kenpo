@@ -114,16 +114,60 @@ function splitOwnLabel(article: number | string, title: string) {
 }
 
 /**
+ * 条約の本則の外にある部分（前文・署名・附属書・付表・交換公文）の呼び名。
+ * これらは suppl-N のファイルに収め、title に名前を持つ。国内法の附則の title は見出し（施行期日 等）。
+ * 前文・署名・付表・交換公文は title 全体が一致するものだけ、附属書は「附属書II 第1条」までが呼び名で残りは見出し
+ */
+const TREATY_PARTS: { kind: string; pattern: RegExp }[] = [
+  { kind: '前文', pattern: /^前文$/ },
+  { kind: '署名', pattern: /^(?:条約の)?署名$/ },
+  {
+    kind: '附属書',
+    pattern:
+      /^附属書(?:\s*[IVXLⅠ-Ⅻ0-9０-９一二三四五六七八九十]+)?(?:\s*第\s*[0-9０-９一二三四五六七八九十百]+\s*条)?(?=\s|$)/,
+  },
+  { kind: '付表', pattern: /^付表$/ },
+  { kind: '交換公文', pattern: /^交換公文(?:（[^（）]*）)?$/ },
+];
+
+function splitTreatyPart(article: number | string, title: string) {
+  if (!/^suppl-\d+$/.test(String(article))) return null;
+  for (const { kind, pattern } of TREATY_PARTS) {
+    const m = pattern.exec(title);
+    if (m) return { kind, label: m[0], rest: title.slice(m[0].length).trim() };
+  }
+  return null;
+}
+
+/**
+ * suppl/amend の区分の見出し。すべてが条約の本則外の部分なら、含まれる種類を並べる
+ * （「前文・署名・附属書」等）。それ以外は「附則」
+ */
+export function getSupplementarySectionLabel(
+  articles: { article: number | string; title?: string | null }[]
+): string {
+  const kinds = new Set<string>();
+  for (const { article, title } of articles) {
+    const part = splitTreatyPart(article, title?.trim() ?? '');
+    if (!part) return '附則';
+    kinds.add(part.kind);
+  }
+  const ordered = TREATY_PARTS.map((p) => p.kind).filter((k) => kinds.has(k));
+  return ordered.join('・') || '附則';
+}
+
+/**
  * 一覧・見出し用の表示名。前文は、その法律の公式の呼び名（YAML の title。序言・前文 等）を
- * 番号の代わりに使う（title が空なら「前文」）。title が独自の呼び方（規則N 等）で始まれば
- * それを使う。それ以外は formatArticleNumber と同じ
+ * 番号の代わりに使う（title が空なら「前文」）。title が独自の呼び方（規則N 等）や
+ * 条約の本則外の部分の名前（附属書II 第1条・署名 等）で始まればそれを使う。それ以外は formatArticleNumber と同じ
  */
 export function getArticleLabel(article: number | string, title?: string | null): string {
   if (isPreamble(article)) {
     const name = title ? stripHtml(title).trim() : '';
     return name || formatArticleNumber(article);
   }
-  const own = splitOwnLabel(article, title?.trim() ?? '');
+  const trimmed = title?.trim() ?? '';
+  const own = splitOwnLabel(article, trimmed) ?? splitTreatyPart(article, trimmed);
   return own ? own.label : formatArticleNumber(article);
 }
 
@@ -196,7 +240,7 @@ function parseLeadingLabel(title: string): { labels: string[]; length: number } 
 export function getDisplayTitle(article: number | string, title?: string | null): string {
   if (isPreamble(article)) return '';
   const trimmed = title?.trim() ?? '';
-  const own = splitOwnLabel(article, trimmed);
+  const own = splitOwnLabel(article, trimmed) ?? splitTreatyPart(article, trimmed);
   if (own) return own.rest;
   const leading = parseLeadingLabel(trimmed);
   if (!leading || !leading.labels.includes(formatArticleNumber(article))) return trimmed;

@@ -12,6 +12,8 @@ interface PaginationProps {
   currentPage: number;
   isSupplPage: boolean;
   hasSupplementary: boolean;
+  /** suppl 区分の呼び方（国内法は「附則」、条約は「前文・署名・附属書」等） */
+  supplementaryLabel: string;
 }
 
 export function Pagination({
@@ -20,6 +22,7 @@ export function Pagination({
   currentPage,
   isSupplPage,
   hasSupplementary,
+  supplementaryLabel,
 }: PaginationProps) {
   return (
     <div className="flex flex-wrap gap-1 justify-center">
@@ -49,7 +52,7 @@ export function Pagination({
               : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
           }`}
         >
-          附則
+          {supplementaryLabel}
         </Link>
       )}
     </div>
