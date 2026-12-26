@@ -149,31 +149,31 @@ categories:
         status: available
       - id: universal_postal_convention
         path: /law/treaty/universal_postal_convention
-        status: preparing
+        status: available
       - id: olympic_charter
         path: /law/treaty/olympic_charter
-        status: preparing
+        status: available
       - id: prime_meridian_conference
         path: /law/treaty/prime_meridian_conference
-        status: preparing
+        status: available
       - id: road_signs_convention
         path: /law/treaty/road_signs_convention
-        status: preparing
+        status: available
       - id: metre_convention
         path: /law/treaty/metre_convention
         status: available
       - id: itu_constitution
         path: /law/treaty/itu_constitution
-        status: preparing
+        status: available
       - id: unclos
         path: /law/treaty/unclos
-        status: preparing
+        status: available
       - id: chicago_convention
         path: /law/treaty/chicago_convention
-        status: preparing
+        status: available
       - id: extradition_treaty
         path: /law/treaty/extradition_treaty
-        status: preparing
+        status: available
       - id: who_constitution
         path: /law/treaty/who_constitution
         status: available
