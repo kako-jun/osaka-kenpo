@@ -23,9 +23,12 @@ function createWorker(id: BuiltinVoiceId): Worker {
 
 export async function createEngine(
   id: BuiltinVoiceId,
-  files: Record<string, ArrayBuffer>
+  files: Record<string, ArrayBuffer>,
+  /** 準備できた後でも、Worker が使えなくなったら1回呼ぶ(呼び出し側は作り直す) */
+  onDeath?: () => void,
+  makeWorker: (id: BuiltinVoiceId) => Worker = createWorker
 ): Promise<Engine> {
-  const worker = createWorker(id);
+  const worker = makeWorker(id);
   const pending = new Map<
     number,
     { resolve: (a: SynthesizedAudio) => void; reject: (e: Error) => void }
@@ -48,6 +51,7 @@ export async function createEngine(
     failed(error);
     pending.forEach((p) => p.reject(error));
     pending.clear();
+    onDeath?.();
   };
   /** 応答が無いまま時間が過ぎたら止める。結果が届くたびに張り直す */
   const arm = (ms: number) => {

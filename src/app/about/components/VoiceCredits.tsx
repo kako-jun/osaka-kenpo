@@ -41,7 +41,8 @@ export function VoiceCredits() {
         を使っています（<Link href="/licenses/chibi-tts-LICENSE.txt">Apache License 2.0</Link>）。
       </p>
       <p className="mt-3">
-        <Link href="/licenses/voice-third-party.txt">女声のエンジンと辞書のライセンス</Link>
+        <Link href="/licenses/voice-third-party.txt">エンジン・辞書・ライブラリのライセンス</Link>・
+        <Link href="/licenses/onnxruntime-licenses.txt">ONNX Runtime のライセンス</Link>
       </p>
       <p className="mt-3">
         つくよみちゃんの声質を使用する場合は、出力した音声を次の目的で使用することを禁止します。

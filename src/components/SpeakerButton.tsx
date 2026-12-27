@@ -8,7 +8,12 @@ interface SpeakerButtonProps {
 }
 
 export const SpeakerButton = ({ paragraphs, className = '' }: SpeakerButtonProps) => {
-  const { state, speak, stop, isSpeaking, isSupported } = useSpeech();
+  const { state, speak, stop, isSpeaking, isPreparing, isSupported } = useSpeech();
+
+  // ブラウザの声が無い端末で、内蔵の声も選んでいない(読めるものが無い)
+  const unavailable =
+    !state.browserSupported &&
+    (state.choice === 'browser' || state.voices[state.choice].kind !== 'installed');
 
   if (!isSupported) {
     return null; // ブラウザが対応していない場合は表示しない
@@ -31,6 +36,11 @@ export const SpeakerButton = ({ paragraphs, className = '' }: SpeakerButtonProps
       className={`relative flex items-center gap-2 ${className}`}
       onClick={(e) => e.stopPropagation()}
     >
+      {isPreparing && (
+        <span role="status" className="text-xs text-gray-500">
+          準備中…
+        </span>
+      )}
       <VoiceMenu state={state} />
       <button
         onClick={handleClick}
@@ -41,10 +51,17 @@ export const SpeakerButton = ({ paragraphs, className = '' }: SpeakerButtonProps
         text-gray-600 hover:text-gray-800
         transition-all duration-200
         shadow-sm hover:shadow-md
-        touch-manipulation
+        touch-manipulation disabled:opacity-40
         ${isSpeaking ? 'animate-pulse bg-blue-100 text-blue-600' : ''}
       `}
-        title={isSpeaking ? '停止' : '音声で読み上げ'}
+        title={
+          unavailable
+            ? 'この端末はブラウザの声を使えません。左のメニューで声を選んでください'
+            : isSpeaking
+              ? '停止'
+              : '音声で読み上げ'
+        }
+        disabled={unavailable}
         type="button"
       >
         {isSpeaking ? (

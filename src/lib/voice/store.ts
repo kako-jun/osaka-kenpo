@@ -50,6 +50,12 @@ export async function isInstalled(deps: StoreDeps, id: BuiltinVoiceId): Promise<
   return true;
 }
 
+/** 端末にこの声のデータが何か残っているか(取得途中・古い版を含む) */
+export async function hasStored(deps: StoreDeps, id: BuiltinVoiceId): Promise<boolean> {
+  const cache = await deps.caches.open(cacheName(id));
+  return (await cache.keys()).length > 0;
+}
+
 async function download(
   deps: StoreDeps,
   asset: VoiceAsset,

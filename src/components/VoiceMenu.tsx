@@ -41,12 +41,20 @@ function VoiceDetail({ id, state }: { id: BuiltinVoiceId; state: VoiceState }) {
       </div>
     );
   }
-  if (status.kind === 'none' && state.choice === id) {
+  if (status.kind === 'none' && (status.stored || state.choice === id)) {
     return (
-      <div className="pl-6 text-xs">
-        <button type="button" className={linkClass} onClick={() => void download(id)}>
-          取得する
-        </button>
+      <div className="flex flex-wrap items-center justify-between pl-6 text-xs text-gray-500">
+        <span>{status.stored ? '一部だけ端末にあります' : ''}</span>
+        <span className="flex">
+          <button type="button" className={linkClass} onClick={() => void download(id)}>
+            取得する
+          </button>
+          {status.stored && (
+            <button type="button" className={linkClass} onClick={() => void removeVoice(id)}>
+              削除
+            </button>
+          )}
+        </span>
       </div>
     );
   }
@@ -104,7 +112,9 @@ export function VoiceMenu({ state }: { state: VoiceState }) {
                     type="radio"
                     className="accent-[#E94E77]"
                     checked={state.choice === choice}
-                    disabled={choice !== 'browser' && !state.builtinSupported}
+                    disabled={
+                      choice === 'browser' ? !state.browserSupported : !state.builtinSupported
+                    }
                     onChange={() => select(choice)}
                   />
                   <span>{NAMES[choice]}</span>

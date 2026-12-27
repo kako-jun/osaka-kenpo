@@ -16,6 +16,8 @@ export interface PlayRequest {
   playbackRate: number;
   context: AudioContextLike;
   synthesize: (text: string) => Promise<SynthesizedAudio>;
+  /** 最初の音を予約したとき */
+  onStart?: () => void;
 }
 
 /** 実際に予約した1片の記録(検証用) */
@@ -89,6 +91,7 @@ export class Player {
         });
         this.source = source;
         source.start(startTime);
+        if (!this.history.length) request.onStart?.();
         this.history.push({
           text: segments[i].text,
           startTime,

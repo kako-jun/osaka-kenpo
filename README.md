@@ -132,7 +132,7 @@ A: レスポンシブデザインを採用していますが、問題がある�
 - つくよみちゃんコーパス（CV.夢前黎） https://tyc.rei-yumesaki.net/material/corpus/
 - クレジット表記: おおさかけんぽう:つくよみちゃん / Piper Plus:つくよみちゃん
 - 男声: [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts)（yamato）・[chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi)・[chibi-runtime](https://github.com/simulacra-inc/chibi-runtime)（Apache License 2.0、[写し](public/licenses/chibi-tts-LICENSE.txt)）
-- 女声のエンジンと辞書のライセンス: [public/licenses/voice-third-party.txt](public/licenses/voice-third-party.txt)
+- エンジン・辞書・WASM に含まれるライブラリのライセンス: [voice-third-party.txt](public/licenses/voice-third-party.txt)・[onnxruntime-licenses.txt](public/licenses/onnxruntime-licenses.txt)
 
 つくよみちゃんの声質を使用する場合は、出力した音声を次の目的で使用することを禁止します。
 

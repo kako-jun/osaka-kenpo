@@ -26,7 +26,8 @@ export function saveChoice(choice: VoiceChoice): void {
 
 export type VoiceStatus =
   | { kind: 'unknown' }
-  | { kind: 'none' }
+  /** stored: 取得途中や古い版のデータが端末に残っている */
+  | { kind: 'none'; stored?: boolean }
   | { kind: 'downloading'; doneBytes: number; totalBytes: number }
   | { kind: 'installed' }
   | { kind: 'error'; message: string; installed: boolean };

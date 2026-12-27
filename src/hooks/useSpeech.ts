@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useId, useSyncExternalStore } from 'react';
-import { browserVoiceSupported } from '@/lib/voice/browser-voice';
 import { getState, SERVER_STATE, speak, stop, subscribe } from '@/lib/voice/controller';
 
 export const useSpeech = () => {
@@ -21,7 +20,7 @@ export const useSpeech = () => {
     speak: (paragraphs: string[]) => speak(id, paragraphs),
     stop,
     isSpeaking,
-    // サーバーでは表示しておき、クライアントでどちらも使えないときだけ隠す
-    isSupported: typeof window === 'undefined' || browserVoiceSupported() || state.builtinSupported,
+    isPreparing: isSpeaking && state.preparing,
+    isSupported: state.browserSupported || state.builtinSupported,
   };
 };

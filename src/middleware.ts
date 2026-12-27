@@ -12,8 +12,9 @@ export function middleware(request: NextRequest) {
   // Allow self, Google Fonts, Amazon affiliate images, nostalgic API, Cloudflare Web Analytics, and inline styles for Tailwind
   const csp = [
     "default-src 'self'",
-    // 'wasm-unsafe-eval' は内蔵の読み上げの声の WASM 用(JavaScript の eval は許可しない)
-    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com",
+    // 内蔵の読み上げの声の WASM は Worker の中だけで動く。Worker(/_next/static)にはこの CSP が
+    // 付かないので、'wasm-unsafe-eval' は要らない
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob: https://m.media-amazon.com",
