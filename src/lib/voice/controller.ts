@@ -152,7 +152,7 @@ async function runDownload(id: BuiltinVoiceId, signal: AbortSignal): Promise<voi
   } catch (error) {
     if (signal.aborted) return;
     logger.warn('Voice download failed', { id, error: String(error) });
-    setStatus(id, { kind: 'error', message: '取得できませんでした', installed: false });
+    setStatus(id, { kind: 'error', message: '取得できへんかったわ', installed: false });
   }
 }
 
@@ -192,7 +192,7 @@ export function removeVoice(id: BuiltinVoiceId): Promise<void> {
     .catch((error) => {
       logger.warn('Voice removal failed', { id, error: String(error) });
       if (!downloads.has(id)) {
-        setStatus(id, { kind: 'error', message: '削除できませんでした', installed: true });
+        setStatus(id, { kind: 'error', message: '削除できへんかったわ', installed: true });
       }
     });
   removals.set(id, removal);
@@ -291,7 +291,7 @@ async function speakBuiltin(
     if (current !== session) return null;
     logger.warn('Built-in voice failed', { id, error: String(error) });
     disposeEngine();
-    setStatus(id, { kind: 'error', message: '読み上げに失敗しました', installed: true });
+    setStatus(id, { kind: 'error', message: '読み上げがうまくいかへんかったわ', installed: true });
     return (error as { rest?: string[] }).rest ?? paragraphs;
   }
 }
