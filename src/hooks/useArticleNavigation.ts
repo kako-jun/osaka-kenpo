@@ -36,7 +36,11 @@ export function useArticleNavigation({
         (event.target as HTMLElement)?.tagName
       );
 
-      if (!isInputFocused) {
+      // 読み上げの声のドロップダウンの中では、スペースキーはボタンの操作にする
+      const inVoiceMenu =
+        event.code === 'Space' && !!(event.target as HTMLElement)?.closest?.('[data-voice-menu]');
+
+      if (!isInputFocused && !inVoiceMenu) {
         if (event.code === 'Space') {
           event.preventDefault();
           toggleViewMode();

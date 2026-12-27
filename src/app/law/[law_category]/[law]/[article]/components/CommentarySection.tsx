@@ -68,10 +68,7 @@ export function CommentarySection({
         {/* スピーカーボタン: 本文の下の行に右寄せ（原文セクションと同様） */}
         <div className="flex justify-end">
           <SpeakerButton
-            text={
-              showOsaka ? (commentaryOsaka || commentary).join('\n\n') : commentary.join('\n\n')
-            }
-            voice={showOsaka ? 'female' : 'male'}
+            paragraphs={showOsaka ? commentaryOsaka || commentary : commentary}
             className="-mr-4 -mb-4"
           />
         </div>

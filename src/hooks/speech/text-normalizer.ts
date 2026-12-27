@@ -134,3 +134,17 @@ export function normalizeTextForSpeech(text: string): string {
   normalized = fixModernMispronunciation(normalized);
   return normalized;
 }
+
+/**
+ * 内蔵の声向けの整形。内蔵の声は自分で読みとアクセントを決めるので、助詞の置き換えはしない
+ * @param text 元のテキスト
+ * @returns 読み上げるテキスト
+ */
+export function normalizeTextForBuiltin(text: string): string {
+  let normalized = cleanHtmlTags(text);
+  normalized = fixClassicalVerbPronunciation(normalized);
+  normalized = fixClassicalSpecialReading(normalized);
+  normalized = fixOldKanjiReading(normalized);
+  normalized = fixModernMispronunciation(normalized);
+  return normalized;
+}

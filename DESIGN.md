@@ -101,6 +101,12 @@ Ruby annotations: `0.6em` for furigana.
 - Active: `animate-pulse bg-blue-100 text-blue-600`
 - Placement: in its own right-aligned row directly below the body text, in normal flow (never absolutely positioned over the text). In content sections this is the bottom-right of the card; in the commentary card it sits above the divider and action buttons
 
+### Voice Menu
+
+- Trigger: left of the speaker button, `h-9 rounded-lg bg-gray-100 text-sm`, shows the current voice name
+- Panel: white, `rounded-lg border shadow-xl`, `w-64`, opens above the button, right-aligned
+- Radio accent: primary color. Download progress, delete and retry sit under each voice
+
 ### Menu Sidebar
 
 - Width: `w-72`
