@@ -56,7 +56,7 @@ export const SpeakerButton = ({ paragraphs, className = '' }: SpeakerButtonProps
       `}
         title={
           unavailable
-            ? 'この端末はブラウザの声を使えません。左のメニューで声を選んでください'
+            ? 'この端末はブラウザの声が使えへんみたいや。左のメニューで声を選んでな'
             : isSpeaking
               ? '停止'
               : '音声で読み上げ'
