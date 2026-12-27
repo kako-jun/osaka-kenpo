@@ -121,6 +121,32 @@ A: レスポンシブデザインを採用していますが、問題がある�
 - **正式な法的判断**: 重要な法的判断には必ず原文や専門家にご相談ください
 - **翻訳の性質**: おおさか弁翻訳は理解を助ける目的であり、法的な効力はありません
 
+## 読み上げの声
+
+読み上げボタンの左のメニューで、ブラウザの声（初期値）・女声・男声を選べます。女声と男声は端末の中で合成する日本語の声で、選んだ人だけが取得します（女声 約111MB、男声 約10MB）。取得した声は同じメニューから削除できます。取得中・失敗時と、外国語の原文は、ブラウザの声で読みます。
+
+### クレジット
+
+本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。
+
+- つくよみちゃんコーパス（CV.夢前黎） https://tyc.rei-yumesaki.net/material/corpus/
+- クレジット表記: おおさかけんぽう:つくよみちゃん / Piper Plus:つくよみちゃん
+- 男声: [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts)（yamato）・[chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi)・[chibi-runtime](https://github.com/simulacra-inc/chibi-runtime)（Apache License 2.0、[写し](public/licenses/chibi-tts-LICENSE.txt)）
+- 女声のエンジンと辞書のライセンス: [public/licenses/voice-third-party.txt](public/licenses/voice-third-party.txt)
+
+つくよみちゃんの声質を使用する場合は、出力した音声を次の目的で使用することを禁止します。
+
+- 人を批判・攻撃すること。（「批判・攻撃」の定義は、つくよみちゃんキャラクターライセンス https://tyc.rei-yumesaki.net/about/terms/#condition3 に準じます）
+- 特定の政治的立場・宗教・思想への賛同または反対を呼びかけること。
+- 刺激の強い表現をゾーニングなしで公開すること。
+- 他者に対して二次利用を許可する形で公開すること。（出力した音声を素材として配布・販売する、出力した音声を用いて新たな音声合成ソフト類を作り他者に使用させるなど、つくよみちゃん（CV.夢前黎）の声質を他者が利用できるようにする行為全般を含みます）
+
+また、このサイトの内蔵の声のモデル本体や音声データを、端末内のデータや配信元から抽出して再利用すること、他のソフトウェアに流用することを禁止します。
+
+### 読み上げの声の開発
+
+声のファイルはアプリのビルドに含めず、`https://voice.llll-ll.com` から配信します（一覧と SHA-256 は `src/lib/voice/manifest.ts`）。開発・検証では `NEXT_PUBLIC_VOICE_BASE_URL` で、同じパス構成の静的サーバー（CORS 許可が必要）に差し替えられます。
+
 ## お問い合わせ
 
 ご質問、ご要望、不具合報告などがございましたら、GitHubのissueでお知らせください。

@@ -71,8 +71,11 @@
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",
+    "chibi-runtime": "0.6.0",
     "js-yaml": "^4.1.1",
     "next": "15.5.2",
+    "onnxruntime-web": "1.22.0",
+    "piper-plus": "0.9.1",
     "qrcode": "^1.5.4",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

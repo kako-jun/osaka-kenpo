@@ -6,6 +6,7 @@ import { SponsorSection } from './components/SponsorSection';
 import { FeatureItem } from './components/FeatureItem';
 import { LawList } from './components/LawList';
 import type { Metadata } from 'next';
+import { VoiceCredits } from './components/VoiceCredits';
 
 export const metadata: Metadata = {
   title: 'このサイトのこと - おおさかけんぽう',
@@ -60,7 +61,7 @@ export default function About() {
             <FeatureItem
               icon="🔊"
               title="音声読み上げ"
-              description="各条文には音声読み上げ機能が付いてるんや。原文は男性の声、おおさか弁訳は女性の声で、聞いて学ぶこともできるんやで。"
+              description="各条文には音声読み上げ機能が付いてるんや。読み上げボタンの左で、ブラウザの声・女声・男声を選んで、聞いて学ぶこともできるんやで。"
             />
 
             <FeatureItem
@@ -142,6 +143,8 @@ export default function About() {
               </p>
             </div>
           </ContentSection>
+
+          <VoiceCredits />
 
           <ContentSection title="💝 応援してもらえるとうれしいわ">
             <p>
