@@ -71,6 +71,8 @@ function getNostalgicId(category: string, lawName: string, article: string): str
 }
 ```
 
+カウンターは事前に作成しておく(未作成の id は 404 になる)。条文を公開したら `scripts/tools/create-counters.cjs` を実行する。閲覧数(visit)とええやん(like)の両方を同じ id と url で作成し、種類ごとに created / skipped の件数を表示する。`--dry-run` で対象を確認できる。
+
 例: `osaka-kenpo-jp-minpou-1`（民法第1条）
 
 #### 2.1.1 toggle（いいねトグル）

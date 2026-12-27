@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { lawsMetadata } from '@/data/lawsMetadata';
 import { LAW_CATEGORIES } from '@/lib/types';
+import { getLawsByCategory } from '@/lib/category-laws';
 import type { Metadata } from 'next';
 
 export const runtime = 'edge';
@@ -47,9 +48,7 @@ export default async function LawCategoryPage({
     LAW_CATEGORIES[law_category as keyof typeof LAW_CATEGORIES] || '法律カテゴリ';
 
   // 静的メタデータからカテゴリに属する法律を取得
-  const laws = lawsMetadata.categories
-    .flatMap((c) => c.laws)
-    .filter((law) => law.path.startsWith(`/law/${law_category}/`));
+  const laws = getLawsByCategory(lawsMetadata.categories, law_category);
 
   if (laws.length === 0) {
     return <div className="text-center text-gray-600 text-xl">法律が見つかりませんでした。</div>;

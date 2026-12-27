@@ -3,32 +3,29 @@ categories:
     title: できたてホカホカやで
     icon: 🍚
     laws:
-      - id: ramsar_convention
-        path: /law/treaty/ramsar_convention
+      - id: universal_postal_convention
+        path: /law/treaty/universal_postal_convention
         status: available
-      - id: ai_suishin_hou
-        path: /law/jp/ai_suishin_hou
+      - id: olympic_charter
+        path: /law/treaty/olympic_charter
         status: available
-      - id: buke_shohatto
-        path: /law/jp_hist/buke_shohatto
+      - id: prime_meridian_conference
+        path: /law/treaty/prime_meridian_conference
         status: available
-      - id: kinchu_kuge_shohatto
-        path: /law/jp_hist/kinchu_kuge_shohatto
+      - id: road_signs_convention
+        path: /law/treaty/road_signs_convention
         status: available
-      - id: bill_of_rights
-        path: /law/world_hist/bill_of_rights
+      - id: itu_constitution
+        path: /law/treaty/itu_constitution
         status: available
-      - id: gokajou_no_goseimon
-        path: /law/jp_hist/gokajou_no_goseimon
+      - id: unclos
+        path: /law/treaty/unclos
         status: available
-      - id: outer_space_treaty
-        path: /law/treaty/outer_space_treaty
+      - id: chicago_convention
+        path: /law/treaty/chicago_convention
         status: available
-      - id: konden_einen_shizai_hou
-        path: /law/jp_hist/konden_einen_shizai_hou
-        status: available
-      - id: metre_convention
-        path: /law/treaty/metre_convention
+      - id: extradition_treaty
+        path: /law/treaty/extradition_treaty
         status: available
   - id: roppou
     title: ろっぽう（＋会社法）

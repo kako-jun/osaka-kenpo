@@ -116,7 +116,7 @@ osaka-kenpo/
 │   ├── tools/                        # 汎用スクリプト
 │   │   ├── generate-laws-metadata.cjs  # lawsMetadata.ts 生成
 │   │   ├── generate-d1-seed.js         # D1 Seed SQL 生成
-│   │   ├── create-counters.cjs            # 閲覧数カウンター一括作成
+│   │   ├── create-counters.cjs            # 閲覧数・ええやんのカウンター一括作成
 │   │   ├── check-all-laws-real-status.py  # 進捗チェック
 │   │   └── ...
 │   ├── one-time/                     # 使い捨てスクリプト
