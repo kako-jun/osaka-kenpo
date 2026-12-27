@@ -1,7 +1,7 @@
 chapters:
   - chapter: 1
     title: 天皇
-    titleOsaka: 天皇はん
+    titleOsaka: 天皇
     articles:
       - 1
       - 2
@@ -21,7 +21,7 @@ chapters:
       - 16
       - 17
     description: 天皇の地位と統治の大権について定めた章
-    descriptionOsaka: 天皇はんがどんなお立場で、どんなお力を持ってはったんかを決めた章なんよ。
+    descriptionOsaka: 天皇がどんな立場で、国を治める力をどう使うんかを決めた章やで。
   - chapter: 2
     title: 臣民権利義務
     titleOsaka: 臣民の権利と義務
@@ -42,7 +42,7 @@ chapters:
       - 31
       - 32
     description: 臣民の権利と義務について定めた章
-    descriptionOsaka: 国の人らに認められた権利と、果たさなあかん務めを決めた章やねん。
+    descriptionOsaka: 臣民に認められた権利と、果たさなあかん義務を決めた章なんや。
   - chapter: 3
     title: 帝国議会
     titleOsaka: 帝国議会
@@ -70,7 +70,7 @@ chapters:
       - 53
       - 54
     description: 帝国議会の組織と権限について定めた章
-    descriptionOsaka: 貴族院と衆議院の二つでできた帝国議会が、どない動くんかを決めた章なんよ。
+    descriptionOsaka: 貴族院と衆議院でできた帝国議会の、組み立てと権限を決めた章やねん。
   - chapter: 4
     title: 国務大臣及枢密顧問
     titleOsaka: 大臣と枢密顧問
@@ -78,7 +78,7 @@ chapters:
       - 55
       - 56
     description: 国務大臣と枢密顧問の役割について定めた章
-    descriptionOsaka: 天皇はんを支える大臣と、相談にのる枢密顧問のお役目を決めた章やねん。
+    descriptionOsaka: 天皇を支えて責任を負う大臣と、意見を求められて応える枢密顧問の役目を決めた章やで。
   - chapter: 5
     title: 司法
     titleOsaka: 裁判のしくみ
@@ -89,7 +89,7 @@ chapters:
       - 60
       - 61
     description: 裁判所と司法権について定めた章
-    descriptionOsaka: 裁判は誰がどないやって行うんかを決めた章なんよ。
+    descriptionOsaka: 裁判を誰が、何をよりどころにして行うんかを決めた章なんや。
   - chapter: 6
     title: 会計
     titleOsaka: 国のお金
@@ -106,14 +106,14 @@ chapters:
       - 71
       - 72
     description: 租税、予算、決算など国の財政について定めた章
-    descriptionOsaka: 税金や予算みたいな、国のお金の扱い方を決めた章やねん。
+    descriptionOsaka: 税金、予算、決算みたいな、国のお金の扱い方を決めた章なんよ。
   - chapter: 7
     title: 補則
-    titleOsaka: おまけの決まり
+    titleOsaka: 終わりに補う決まり
     articles:
       - 73
       - 74
       - 75
       - 76
     description: 憲法改正の手続きや現行法令の効力などを定めた章
-    descriptionOsaka: 憲法の変え方や、前からある決まりの扱いをまとめた章なんよ。
+    descriptionOsaka: 憲法を改正する手続きや、前からある法令の扱いなんかを決めた章やで。
