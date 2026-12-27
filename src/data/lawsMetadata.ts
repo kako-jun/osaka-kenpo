@@ -59,7 +59,7 @@ export const lawsMetadata: LawsMetadata = {
           path: '/law/treaty/road_signs_convention',
           status: 'available',
           year: 1968,
-          badge: '世界共通！旅OK！',
+          badge: '標識をそろえよな！',
         },
         {
           id: 'itu_constitution',
@@ -413,7 +413,7 @@ export const lawsMetadata: LawsMetadata = {
           path: '/law/treaty/road_signs_convention',
           status: 'available',
           year: 1968,
-          badge: '世界共通！旅OK！',
+          badge: '標識をそろえよな！',
         },
         {
           id: 'metre_convention',

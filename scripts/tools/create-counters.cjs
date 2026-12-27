@@ -1,23 +1,27 @@
 #!/usr/bin/env node
 // Node.js 18+ required (global fetch)
 /**
- * 条文カウンター一括作成スクリプト
+ * 条文カウンター一括作成スクリプト(閲覧数 visit と ええやん like)
  *
  * src/data/laws/ 配下のYAMLから全条文IDを収集し、
- * NostalgicCounter の batchCreate API で100件ずつカウンターを作成する。
+ * Nostalgic の visit / like の batchCreate API で100件ずつ、同じ id と url で両方を作成する。
+ * 作成済みのものは API 側で skipped になるので、何度実行してもよい。
  *
  * 使い方:
- *   node scripts/tools/create-counters.js --token <TOKEN>
- *   node scripts/tools/create-counters.js --dry-run   # 作成対象のみ表示
+ *   node scripts/tools/create-counters.cjs --token <TOKEN>
+ *   node scripts/tools/create-counters.cjs --dry-run   # 作成対象のみ表示
  *
  * 環境変数でも指定可:
- *   NOSTALGIC_TOKEN=<TOKEN> node scripts/tools/create-counters.js
+ *   NOSTALGIC_TOKEN=<TOKEN> node scripts/tools/create-counters.cjs
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const COUNTER_API_BASE = 'https://api.nostalgic.llll-ll.com/visit';
+const SERVICES = [
+  { label: '閲覧数 (visit)', endpoint: 'https://api.nostalgic.llll-ll.com/visit' },
+  { label: 'ええやん (like)', endpoint: 'https://api.nostalgic.llll-ll.com/like' },
+];
 const SITE_BASE = 'https://osaka-kenpo.llll-ll.com';
 const BATCH_LIMIT = 100;
 
@@ -82,7 +86,10 @@ async function main() {
   }));
 
   if (dryRun) {
-    console.log(`\n【ドライラン】 ${items.length}件のカウンターを作成予定`);
+    console.log('\n【ドライラン】作成予定 (作成済みのものは実行時に skipped になる)');
+    for (const { label, endpoint } of SERVICES) {
+      console.log(`  ${label}: ${items.length}件 -> ${endpoint}?action=batchCreate`);
+    }
     console.log('\nサンプル (最初10件):');
     for (const item of items.slice(0, 10)) {
       console.log(`  ${item.id} -> ${item.url}`);
@@ -90,8 +97,25 @@ async function main() {
     return;
   }
 
-  // 100件ずつ batchCreate
+  const results = [];
+  for (const service of SERVICES) {
+    results.push({ ...service, ...(await batchCreate(service, items, token)) });
+  }
+
+  console.log('\n完了:');
+  for (const { label, created, skipped, errors } of results) {
+    console.log(`  ${label}: created ${created}件, skipped ${skipped}件, エラー ${errors}件`);
+  }
+  if (results.some((r) => r.errors > 0)) {
+    process.exitCode = 1;
+  }
+}
+
+// 100件ずつ batchCreate
+async function batchCreate({ label, endpoint }, items, token) {
+  console.log(`\n${label}`);
   let created = 0;
+  let skipped = 0;
   let errors = 0;
 
   for (let i = 0; i < items.length; i += BATCH_LIMIT) {
@@ -100,7 +124,7 @@ async function main() {
     const totalBatches = Math.ceil(items.length / BATCH_LIMIT);
 
     try {
-      const response = await fetch(`${COUNTER_API_BASE}?action=batchCreate`, {
+      const response = await fetch(`${endpoint}?action=batchCreate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, items: batch }),
@@ -109,8 +133,11 @@ async function main() {
       const data = await response.json();
 
       if (data.success) {
-        created += batch.length;
-        console.log(`  バッチ ${batchNum}/${totalBatches}: ${batch.length}件 OK`);
+        created += data.created;
+        skipped += data.skipped;
+        console.log(
+          `  バッチ ${batchNum}/${totalBatches}: created ${data.created}, skipped ${data.skipped}`
+        );
       } else {
         errors += batch.length;
         console.error(`  バッチ ${batchNum}/${totalBatches}: エラー - ${JSON.stringify(data)}`);
@@ -121,7 +148,7 @@ async function main() {
     }
   }
 
-  console.log(`\n完了: ${created}件作成, ${errors}件エラー`);
+  return { created, skipped, errors };
 }
 
 main().catch((err) => {
