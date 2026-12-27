@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const yaml = require('js-yaml');
 
 const SERVICES = [
   { label: '閲覧数 (visit)', endpoint: 'https://api.nostalgic.llll-ll.com/visit' },
@@ -25,27 +26,31 @@ const SERVICES = [
 const SITE_BASE = 'https://osaka-kenpo.llll-ll.com';
 const BATCH_LIMIT = 100;
 
+// 条文の判定は D1 に条文を入れる generate-d1-seed.js と同じにする
+const NON_ARTICLE_FILES = ['law_metadata.yaml', 'chapters.yaml', 'famous_articles.yaml'];
+
 function collectArticleIds() {
   const lawsDir = path.resolve(__dirname, '../../src/data/laws');
   const items = [];
 
-  function walk(dir, parts) {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      if (entry.isDirectory()) {
-        walk(path.join(dir, entry.name), [...parts, entry.name]);
-      } else if (entry.name.endsWith('.yaml') && entry.name !== 'law_metadata.yaml') {
-        const article = entry.name.replace('.yaml', '');
-        if (parts.length >= 2) {
-          const category = parts[0];
-          const law = parts[1];
-          items.push({ category, law, article });
+  for (const category of fs.readdirSync(lawsDir)) {
+    const categoryDir = path.join(lawsDir, category);
+    if (!fs.statSync(categoryDir).isDirectory()) continue;
+
+    for (const law of fs.readdirSync(categoryDir)) {
+      const lawDir = path.join(categoryDir, law);
+      if (!fs.statSync(lawDir).isDirectory()) continue;
+
+      for (const file of fs.readdirSync(lawDir)) {
+        if (!file.endsWith('.yaml') || NON_ARTICLE_FILES.includes(file)) continue;
+        const data = yaml.load(fs.readFileSync(path.join(lawDir, file), 'utf8'));
+        if (data && data.article !== undefined) {
+          items.push({ category, law, article: String(data.article) });
         }
       }
     }
   }
 
-  walk(lawsDir, []);
   return items;
 }
 
@@ -151,7 +156,11 @@ async function batchCreate({ label, endpoint }, items, token) {
   return { created, skipped, errors };
 }
 
-main().catch((err) => {
-  console.error('予期せぬエラー:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('予期せぬエラー:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = { collectArticleIds };
