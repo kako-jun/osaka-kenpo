@@ -130,9 +130,11 @@ A: レスポンシブデザインを採用していますが、問題がある�
 本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。
 
 - つくよみちゃんコーパス（CV.夢前黎） https://tyc.rei-yumesaki.net/material/corpus/
-- クレジット表記: おおさかけんぽう:つくよみちゃん / Piper Plus:つくよみちゃん
+- エンジン側のクレジット: Piper Plus:つくよみちゃん
 - 男声: [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts)（yamato）・[chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi)・[chibi-runtime](https://github.com/simulacra-inc/chibi-runtime)（Apache License 2.0、[写し](public/licenses/chibi-tts-LICENSE.txt)）
 - エンジン・辞書・WASM に含まれるライブラリのライセンス: [voice-third-party.txt](public/licenses/voice-third-party.txt)・[onnxruntime-licenses.txt](public/licenses/onnxruntime-licenses.txt)
+
+#### 【禁止事項】
 
 つくよみちゃんの声質を使用する場合は、出力した音声を次の目的で使用することを禁止します。
 
@@ -140,6 +142,22 @@ A: レスポンシブデザインを採用していますが、問題がある�
 - 特定の政治的立場・宗教・思想への賛同または反対を呼びかけること。
 - 刺激の強い表現をゾーニングなしで公開すること。
 - 他者に対して二次利用を許可する形で公開すること。（出力した音声を素材として配布・販売する、出力した音声を用いて新たな音声合成ソフト類を作り他者に使用させるなど、つくよみちゃん（CV.夢前黎）の声質を他者が利用できるようにする行為全般を含みます）
+- おおさかけんぽう本体の利用規約に違反すること。
+
+#### 【クレジット表記について】
+
+ご利用の際には、次のようにクレジット表記をお願いいたします。
+
+おおさかけんぽう:つくよみちゃん
+
+音声だけでなく、つくよみちゃんのキャラクターデザインや商標をご利用になりたい場合は、つくよみちゃんキャラクターライセンスに従ってクレジット表記をお願いいたします。
+https://tyc.rei-yumesaki.net/about/terms/
+
+#### 【商用利用について】
+
+個人・法人問わず、商用利用に制限はありません。
+
+#### そのほか
 
 また、このサイトの内蔵の声のモデル本体や音声データを、端末内のデータや配信元から抽出して再利用すること、他のソフトウェアに流用することを禁止します。
 
