@@ -25,6 +25,12 @@ const SERVICES = [
 ];
 const SITE_BASE = 'https://osaka-kenpo.llll-ll.com';
 const BATCH_LIMIT = 100;
+// Nostalgic API は IP ごと 60回/分(visit と like で共有)
+const REQUEST_INTERVAL_MS = 1100;
+const RATE_LIMIT_WAIT_MS = 60_000;
+const MAX_RATE_LIMIT_RETRIES = 5;
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // 条文の判定は D1 に条文を入れる generate-d1-seed.js と同じにする
 const NON_ARTICLE_FILES = ['law_metadata.yaml', 'chapters.yaml', 'famous_articles.yaml'];
@@ -54,8 +60,12 @@ function collectArticleIds() {
   return items;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
+// 戻り値は終了コード。sleep と loadArticles はテストで差し替える
+async function main({
+  args = process.argv.slice(2),
+  sleep = wait,
+  loadArticles = collectArticleIds,
+} = {}) {
   const dryRun = args.includes('--dry-run');
 
   let token = process.env.NOSTALGIC_TOKEN;
@@ -68,10 +78,10 @@ async function main() {
     console.error(
       'エラー: トークンが必要です。--token <TOKEN> または NOSTALGIC_TOKEN 環境変数を指定してください。'
     );
-    process.exit(1);
+    return 1;
   }
 
-  const articles = collectArticleIds();
+  const articles = loadArticles();
   console.log(`条文数: ${articles.length}`);
 
   // 統計表示
@@ -99,25 +109,50 @@ async function main() {
     for (const item of items.slice(0, 10)) {
       console.log(`  ${item.id} -> ${item.url}`);
     }
-    return;
+    return 0;
   }
+
+  const post = createPoster(sleep);
 
   const results = [];
   for (const service of SERVICES) {
-    results.push({ ...service, ...(await batchCreate(service, items, token)) });
+    results.push({ ...service, ...(await batchCreate(service, items, token, post)) });
   }
 
   console.log('\n完了:');
   for (const { label, created, skipped, errors } of results) {
     console.log(`  ${label}: created ${created}件, skipped ${skipped}件, エラー ${errors}件`);
   }
-  if (results.some((r) => r.errors > 0)) {
-    process.exitCode = 1;
-  }
+  return results.some((r) => r.errors > 0) ? 1 : 0;
+}
+
+// リクエストの間隔を空け、429 は待って同じ内容を送り直す
+function createPoster(sleep) {
+  let sent = false;
+
+  return async function post(url, body) {
+    for (let retry = 0; ; retry++) {
+      if (sent) await sleep(REQUEST_INTERVAL_MS);
+      sent = true;
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+
+      if (response.status !== 429) return response.json();
+      if (retry >= MAX_RATE_LIMIT_RETRIES) {
+        throw new Error(`429 が続くため中止 (再送 ${MAX_RATE_LIMIT_RETRIES}回)`);
+      }
+      console.warn(`  429: ${RATE_LIMIT_WAIT_MS / 1000}秒待って再送 (${retry + 1}回目)`);
+      await sleep(RATE_LIMIT_WAIT_MS);
+    }
+  };
 }
 
 // 100件ずつ batchCreate
-async function batchCreate({ label, endpoint }, items, token) {
+async function batchCreate({ label, endpoint }, items, token, post) {
   console.log(`\n${label}`);
   let created = 0;
   let skipped = 0;
@@ -129,13 +164,10 @@ async function batchCreate({ label, endpoint }, items, token) {
     const totalBatches = Math.ceil(items.length / BATCH_LIMIT);
 
     try {
-      const response = await fetch(`${endpoint}?action=batchCreate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, items: batch }),
-      });
-
-      const data = await response.json();
+      const data = await post(
+        `${endpoint}?action=batchCreate`,
+        JSON.stringify({ token, items: batch })
+      );
 
       if (data.success) {
         created += data.created;
@@ -157,10 +189,14 @@ async function batchCreate({ label, endpoint }, items, token) {
 }
 
 if (require.main === module) {
-  main().catch((err) => {
-    console.error('予期せぬエラー:', err);
-    process.exit(1);
-  });
+  main()
+    .then((code) => {
+      process.exitCode = code;
+    })
+    .catch((err) => {
+      console.error('予期せぬエラー:', err);
+      process.exit(1);
+    });
 }
 
-module.exports = { collectArticleIds };
+module.exports = { collectArticleIds, main };
