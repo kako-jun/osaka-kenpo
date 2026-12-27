@@ -1,0 +1,119 @@
+chapters:
+  - chapter: 1
+    title: 天皇
+    titleOsaka: 天皇はん
+    articles:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+    description: 天皇の地位と統治の大権について定めた章
+    descriptionOsaka: 天皇はんがどんなお立場で、どんなお力を持ってはったんかを決めた章なんよ。
+  - chapter: 2
+    title: 臣民権利義務
+    titleOsaka: 臣民の権利と義務
+    articles:
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+    description: 臣民の権利と義務について定めた章
+    descriptionOsaka: 国の人らに認められた権利と、果たさなあかん務めを決めた章やねん。
+  - chapter: 3
+    title: 帝国議会
+    titleOsaka: 帝国議会
+    articles:
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+    description: 帝国議会の組織と権限について定めた章
+    descriptionOsaka: 貴族院と衆議院の二つでできた帝国議会が、どない動くんかを決めた章なんよ。
+  - chapter: 4
+    title: 国務大臣及枢密顧問
+    titleOsaka: 大臣と枢密顧問
+    articles:
+      - 55
+      - 56
+    description: 国務大臣と枢密顧問の役割について定めた章
+    descriptionOsaka: 天皇はんを支える大臣と、相談にのる枢密顧問のお役目を決めた章やねん。
+  - chapter: 5
+    title: 司法
+    titleOsaka: 裁判のしくみ
+    articles:
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+    description: 裁判所と司法権について定めた章
+    descriptionOsaka: 裁判は誰がどないやって行うんかを決めた章なんよ。
+  - chapter: 6
+    title: 会計
+    titleOsaka: 国のお金
+    articles:
+      - 62
+      - 63
+      - 64
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+    description: 租税、予算、決算など国の財政について定めた章
+    descriptionOsaka: 税金や予算みたいな、国のお金の扱い方を決めた章やねん。
+  - chapter: 7
+    title: 補則
+    titleOsaka: おまけの決まり
+    articles:
+      - 73
+      - 74
+      - 75
+      - 76
+    description: 憲法改正の手続きや現行法令の効力などを定めた章
+    descriptionOsaka: 憲法の変え方や、前からある決まりの扱いをまとめた章なんよ。

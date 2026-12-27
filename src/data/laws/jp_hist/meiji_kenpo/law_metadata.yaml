@@ -2,8 +2,10 @@ name: 大日本帝国憲法
 shortName: 大日本帝国憲法
 badge: 日本の夜明け？
 year: 1889
-source: 官報
-description: 明治22年（1889年）2月11日発布、明治23年（1890年）11月29日施行
+source: 官報・御署名原本の翻刻
+description: 明治22年（1889年）2月11日発布、明治23年（1890年）11月29日施行。全7章76条と上諭。本文は翻刻テキスト（Wikisource）を新字体にし、国立国会図書館の翻刻と照合して、文末に句点を補ったもの
 links:
-  - text: 国立国会図書館デジタルコレクション - 大日本帝国憲法
-    url: https://dl.ndl.go.jp/info:ndljp/pid/787417
+  - text: 国立国会図書館「日本国憲法の誕生」 - 大日本帝国憲法
+    url: https://www.ndl.go.jp/constitution/etc/j02.html
+  - text: Wikisource - 大日本帝國憲法
+    url: https://ja.wikisource.org/wiki/%E5%A4%A7%E6%97%A5%E6%9C%AC%E5%B8%9D%E5%9C%8B%E6%86%B2%E6%B3%95
