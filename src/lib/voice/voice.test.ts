@@ -8,7 +8,13 @@ import {
   sizeLabel,
 } from './manifest';
 import { Player, type AudioContextLike } from './player';
-import { FIRST_SEGMENT_CHARS, MAX_SEGMENT_CHARS, isForeignText, toSegments } from './segments';
+import {
+  FIRST_SEGMENT_CHARS,
+  MAX_SEGMENT_CHARS,
+  detectLang,
+  isForeignText,
+  toSegments,
+} from './segments';
 import { chooseEngine, parseChoice } from './selection';
 import { cacheName, install, isInstalled, readAssets, remove, type StoreDeps } from './store';
 import { sha256Hex } from './store';
@@ -49,6 +55,23 @@ describe('isForeignText', () => {
     expect(isForeignText(['大日本帝国ハ万世一系ノ天皇之ヲ統治ス'])).toBe(false);
     expect(isForeignText(['削除'])).toBe(false);
     expect(isForeignText(['<ruby>和<rt>わ</rt></ruby>を以て貴しと為す'])).toBe(false);
+  });
+});
+
+describe('detectLang', () => {
+  it('日本語・ドイツ語・英語・中国語を分ける', () => {
+    expect(detectLang(['<ruby>和<rt>わ</rt></ruby>を以て貴しと為す'])).toBe('ja-JP');
+    expect(detectLang(['削除'])).toBe('ja-JP');
+    expect(detectLang(['Die Würde des Menschen ist unantastbar.'])).toBe('de-DE');
+    expect(detectLang(['Bundesrecht bricht Landesrecht.'])).toBe('de-DE');
+    expect(detectLang(['The Congress shall make no law.'])).toBe('en-US');
+    expect(detectLang(['中华人民共和国首都是北京。'])).toBe('zh-CN');
+  });
+
+  it('タグの文字は数えない', () => {
+    expect(detectLang(['<span class="the of and">Die Würde ist unantastbar.</span>'])).toBe(
+      'de-DE'
+    );
   });
 });
 

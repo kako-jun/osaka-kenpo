@@ -5,7 +5,7 @@ import { browserVoiceSupported, speakWithBrowser, stopBrowserVoice } from './bro
 import { createEngine, type Engine } from './engine-client';
 import { SYNTH_PARAMS, type BuiltinVoiceId } from './manifest';
 import { Player } from './player';
-import { isForeignText, toSegments } from './segments';
+import { detectLang, isForeignText, toSegments } from './segments';
 import {
   chooseEngine,
   loadChoice,
@@ -253,7 +253,8 @@ export function speak(speaker: string, paragraphs: string[]): void {
     if (!rest) return done();
     playing = 'browser';
     update({ preparing: false });
-    speakWithBrowser(rest, done);
+    // 残りだけでは言語を取り違えることがあるので、全体で判定する
+    speakWithBrowser(rest, done, detectLang(paragraphs));
   });
 }
 
