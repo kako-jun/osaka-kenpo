@@ -8,12 +8,12 @@
 
 ## 翻訳フェーズ定義
 
-| フェーズ | 完了条件                           |
-| -------- | ---------------------------------- |
-| Phase 1  | `originalText` がある              |
-| Phase 2  | + `commentary`（標準日本語の解説） |
-| Phase 3  | + `osakaText`（おおさか弁訳）          |
-| Phase 4  | + `commentaryOsaka`（おおさか弁解説）  |
+| フェーズ | 完了条件                              |
+| -------- | ------------------------------------- |
+| Phase 1  | `originalText` がある                 |
+| Phase 2  | + `commentary`（標準日本語の解説）    |
+| Phase 3  | + `osakaText`（おおさか弁訳）         |
+| Phase 4  | + `commentaryOsaka`（おおさか弁解説） |
 
 進捗の確認: `node scripts/tools/phase-status.js [category/law_slug]`
 
@@ -132,6 +132,8 @@ commentaryOsaka: [] # Phase 4 で埋める
 - **world_hist / treaty**: 日本語訳が公定訳・定訳として存在する場合はそれを `originalText` に使う
 
 ### 1.2. 法律メタデータの追加
+
+海外の法令（`world` / `world_hist`）を公開するときは、`src/lib/x_hashtags.ts` の `LAW_COUNTRY_TAGS` に X 共有の国タグを足す（付けない場合も `null`）。
 
 **注意: メタデータのファイル名はアンダースコア区切り**（`law_metadata.yaml`, `laws_metadata.yaml`, `famous_articles.yaml`）。ハイフン区切りは誤り。
 

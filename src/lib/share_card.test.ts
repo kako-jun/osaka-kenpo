@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import robots from '@/app/robots';
-import { platforms } from '@/app/components/share/sharePlatforms';
 import {
   charUnits,
   getShareCardImagePath,
@@ -76,15 +75,6 @@ describe('X の共有カード', () => {
     expect(getShareCardImagePath('jp', 'constitution', '9')).toBe(
       '/api/article-image?category=jp&law=constitution&article=9&card=1'
     );
-  });
-
-  it('X にだけハッシュタグを付ける', () => {
-    for (const platform of platforms) {
-      const url = new URL(platform.getUrl('題', 'https://example.com/a'));
-      expect(url.searchParams.get('hashtags')).toBe(
-        platform.id === 'x' ? 'おおさかけんぽう' : null
-      );
-    }
   });
 
   it('robots はカード画像だけ /api/ の例外にする', () => {

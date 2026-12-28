@@ -238,14 +238,22 @@ const image = { url: getShareCardImagePath(law_category, law, article), width: 1
 
 `src/app/components/share/sharePlatforms.ts` に定義:
 
-| ID         | プラットフォーム   | URL テンプレート                                                             |
-| ---------- | ------------------ | ---------------------------------------------------------------------------- |
-| `x`        | X (Twitter)        | `https://x.com/intent/tweet?text={text}&url={url}&hashtags=おおさかけんぽう` |
-| `note`     | note               | `https://note.com/intent/post?url={url}&text={text}`                         |
-| `hatena`   | はてなブックマーク | `https://b.hatena.ne.jp/entry/panel/?url={url}&title={text}`                 |
-| `line`     | LINE               | `https://social-plugins.line.me/lineit/share?url={url}&text={text}`          |
-| `facebook` | Facebook           | `https://www.facebook.com/sharer/sharer.php?u={url}&quote={text}`            |
-| `mypace`   | MY PACE            | `https://mypace.llll-ll.com/intent/post?text={text} {url}`                   |
+| ID         | プラットフォーム   | URL テンプレート                                                    |
+| ---------- | ------------------ | ------------------------------------------------------------------- |
+| `x`        | X (Twitter)        | `https://x.com/intent/tweet?text={text}&url={url}&hashtags={tags}`  |
+| `note`     | note               | `https://note.com/intent/post?url={url}&text={text}`                |
+| `hatena`   | はてなブックマーク | `https://b.hatena.ne.jp/entry/panel/?url={url}&title={text}`        |
+| `line`     | LINE               | `https://social-plugins.line.me/lineit/share?url={url}&text={text}` |
+| `facebook` | Facebook           | `https://www.facebook.com/sharer/sharer.php?u={url}&quote={text}`   |
+| `mypace`   | MY PACE            | `https://mypace.llll-ll.com/intent/post?text={text} {url}`          |
+
+### X のハッシュタグ
+
+定義は `src/lib/x_hashtags.ts` の1か所。共有するページで決まり、順は `おおさかけんぽう,法律,(憲法),(国),(分野)`。
+
+- 憲法: トップページ、法令名に「憲法」を含む法令とドイツ基本法の一覧・条のページ
+- 国: 海外の法令（`LAW_COUNTRY_TAGS`。付けない法令も `null` と明示する）
+- 分野: `jp_hist` は日本史、`world_hist` は世界史、`treaty` は条約。現行の日本法は無し
 
 ### 画像シェアの追加操作
 
