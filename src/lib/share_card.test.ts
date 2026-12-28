@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import robots from '@/app/robots';
 import { platforms } from '@/app/components/share/sharePlatforms';
-import { charUnits, getShareCardImagePath, layoutShareCard, wrapLines } from './share_card';
+import {
+  charUnits,
+  getShareCardImagePath,
+  layoutShareCard,
+  pickShareCardBody,
+  wrapLines,
+} from './share_card';
 
 const units = (line: string) => Array.from(line).reduce((sum, c) => sum + charUnits(c), 0);
 
@@ -42,6 +48,26 @@ describe('layoutShareCard', () => {
     expect(long.bodyLines).toHaveLength(4);
     expect(units(long.lawName)).toBeLessThanOrEqual(30);
     expect(long.lawName.endsWith('…')).toBe(true);
+  });
+});
+
+describe('pickShareCardBody', () => {
+  const texts = { osaka: ['訳'], commentaryOsaka: ['解説'], original: ['原文'] };
+
+  it('訳、解説、原文の順で選び、原文のときだけ印を付ける', () => {
+    expect(pickShareCardBody(texts)).toEqual({ body: ['訳'], isOriginal: false });
+    expect(pickShareCardBody({ ...texts, osaka: [] })).toEqual({
+      body: ['解説'],
+      isOriginal: false,
+    });
+    expect(pickShareCardBody({ ...texts, osaka: [], commentaryOsaka: [] })).toEqual({
+      body: ['原文'],
+      isOriginal: true,
+    });
+    expect(pickShareCardBody({ osaka: [], commentaryOsaka: [], original: [] })).toEqual({
+      body: [],
+      isOriginal: false,
+    });
   });
 });
 

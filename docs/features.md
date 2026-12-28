@@ -195,7 +195,7 @@ Edge Runtime で `next/og` の `ImageResponse` を使用。
 
 ### 共有カード（`card=1`）
 
-SNS のリンクカード用の 1200×630 固定画像。法律名・条の表示・おおさか弁の本文冒頭・サイト名を載せ、入りきらない分は「…」で省略する（解説は載せない）。おおさか弁訳が無い条は、おおさか弁解説、原文の順で代わりを出す。文字組みは `src/lib/share_card.ts`、描画は `src/app/api/article-image/share-card.tsx`。`width` は無視する。
+SNS のリンクカード用の 1200×630 固定画像。法律名・条の表示・おおさか弁の本文冒頭・サイト名を載せ、入りきらない分は「…」で省略する（訳がある条では解説は載せない）。おおさか弁訳が無い条は、おおさか弁解説、原文の順で代わりを出す。原文を出すカードには「原文」と表示する。文字組みは `src/lib/share_card.ts`、描画は `src/app/api/article-image/share-card.tsx`。`width` は無視する。
 
 `/api/article-image` は SNS のボットが取得するため、`src/app/robots.ts` で Allow している（他の `/api/` は Disallow）。
 

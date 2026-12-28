@@ -61,7 +61,20 @@ export function wrapLines(paragraphs: string[], maxUnits: number, maxLines: numb
   return kept;
 }
 
+/** カードに出す本文。おおさか弁訳 → おおさか弁解説 → 原文の順で、最初にあるものを使う */
+export function pickShareCardBody(texts: {
+  osaka: string[];
+  commentaryOsaka: string[];
+  original: string[];
+}): { body: string[]; isOriginal: boolean } {
+  if (texts.osaka.length > 0) return { body: texts.osaka, isOriginal: false };
+  if (texts.commentaryOsaka.length > 0) return { body: texts.commentaryOsaka, isOriginal: false };
+  return { body: texts.original, isOriginal: texts.original.length > 0 };
+}
+
 export interface ShareCardText {
+  /** 本文が原文のとき true（「原文」と表示する） */
+  isOriginal?: boolean;
   lawName: string;
   headingLines: string[];
   bodyLines: string[];

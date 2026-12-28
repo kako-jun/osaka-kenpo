@@ -12,7 +12,7 @@ function Lines({ lines, height }: { lines: string[]; height: number }) {
   );
 }
 
-export function ShareCard({ lawName, headingLines, bodyLines }: ShareCardText) {
+export function ShareCard({ lawName, headingLines, bodyLines, isOriginal }: ShareCardText) {
   return (
     <div
       style={{
@@ -55,6 +55,9 @@ export function ShareCard({ lawName, headingLines, bodyLines }: ShareCardText) {
           overflow: 'hidden',
         }}
       >
+        {isOriginal && (
+          <div style={{ display: 'flex', height: 32, color: '#8B4513', fontSize: 24 }}>原文</div>
+        )}
         <Lines lines={bodyLines} height={56} />
       </div>
       <div

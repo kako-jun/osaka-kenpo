@@ -1,6 +1,11 @@
 import { ImageResponse } from 'next/og';
 import { getArticle, getLawMetadata } from '@/lib/db';
-import { layoutShareCard, SHARE_CARD_HEIGHT, SHARE_CARD_WIDTH } from '@/lib/share_card';
+import {
+  layoutShareCard,
+  pickShareCardBody,
+  SHARE_CARD_HEIGHT,
+  SHARE_CARD_WIDTH,
+} from '@/lib/share_card';
 import { getArticleLabel, getDisplayTitle, isPreamble } from '@/lib/utils';
 import { ShareCard } from './share-card';
 
@@ -89,13 +94,17 @@ export async function GET(request: Request) {
     } catch {
       return new Response('Invalid article data', { status: 500 });
     }
+    const { body, isOriginal } = pickShareCardBody({
+      osaka: displayText,
+      commentaryOsaka: displayCommentary,
+      original: originalText,
+    });
     const card = layoutShareCard({
       lawName,
       heading: `${articleLabel}${titleOsaka ? `（${stripHtml(titleOsaka)}）` : ''}`,
-      // おおさか弁訳がまだ無い条は、解説か原文の冒頭を出す
-      body: [displayText, displayCommentary, originalText].find((t) => t.length > 0) ?? [],
+      body,
     });
-    return new ImageResponse(<ShareCard {...card} />, {
+    return new ImageResponse(<ShareCard {...card} isOriginal={isOriginal} />, {
       width: SHARE_CARD_WIDTH,
       height: SHARE_CARD_HEIGHT,
       fonts,
