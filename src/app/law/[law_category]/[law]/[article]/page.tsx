@@ -10,6 +10,7 @@ import {
   stripHtml,
 } from '@/lib/utils';
 import buildDateJson from '@/data/build-date.json';
+import { getShareCardImagePath, SHARE_CARD_HEIGHT, SHARE_CARD_WIDTH } from '@/lib/share_card';
 
 export const runtime = 'edge';
 
@@ -52,7 +53,12 @@ export async function generateMetadata({
   }
 
   const url = `/law/${law_category}/${law}/${article}`;
-  const imageUrl = `/api/article-image?category=${law_category}&law=${law}&article=${article}`;
+  const image = {
+    url: getShareCardImagePath(law_category, law, article),
+    width: SHARE_CARD_WIDTH,
+    height: SHARE_CARD_HEIGHT,
+    alt: title,
+  };
 
   return {
     title,
@@ -64,13 +70,13 @@ export async function generateMetadata({
       title,
       description,
       url,
-      images: [imageUrl],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [imageUrl],
+      images: [image],
     },
   };
 }

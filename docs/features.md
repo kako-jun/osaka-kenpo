@@ -177,6 +177,7 @@ Edge Runtime で `next/og` の `ImageResponse` を使用。
 | `law`      | 必須 | 法律ID                              |
 | `article`  | 必須 | 条文番号                            |
 | `width`    | 任意 | 画像幅（320〜1920、デフォルト1080） |
+| `card`     | 任意 | `1` で共有カード（1200×630 固定）   |
 
 ### 画像内容
 
@@ -189,6 +190,14 @@ Edge Runtime で `next/og` の `ImageResponse` を使用。
   4. ワンポイント解説セクション（白背景、赤ボーダー）
   5. フッター「おおさかけんぽう - osaka-kenpo.llll-ll.com」
 - 高さ: テキスト量から動的計算（最小400px）
+
+以上は `card` 無し（画像の保存・共有メニュー用）の内容。
+
+### 共有カード（`card=1`）
+
+SNS のリンクカード用の 1200×630 固定画像。法律名・条の表示・おおさか弁の本文冒頭・サイト名を載せ、入りきらない分は「…」で省略する（解説は載せない）。おおさか弁訳が無い条は、おおさか弁解説、原文の順で代わりを出す。文字組みは `src/lib/share_card.ts`、描画は `src/app/api/article-image/share-card.tsx`。`width` は無視する。
+
+`/api/article-image` は SNS のボットが取得するため、`src/app/robots.ts` で Allow している（他の `/api/` は Disallow）。
 
 ### キャッシュ
 
@@ -203,7 +212,7 @@ CDN キャッシュ 7日、ブラウザキャッシュ 1日。
 条文ページの `generateMetadata()` で OG/Twitter メタデータの `images` に設定:
 
 ```typescript
-const imageUrl = `/api/article-image?category=${law_category}&law=${law}&article=${article}`;
+const image = { url: getShareCardImagePath(law_category, law, article), width: 1200, height: 630 };
 ```
 
 ## 5. シェアボタン
@@ -229,14 +238,14 @@ const imageUrl = `/api/article-image?category=${law_category}&law=${law}&article
 
 `src/app/components/share/sharePlatforms.ts` に定義:
 
-| ID         | プラットフォーム   | URL テンプレート                                                    |
-| ---------- | ------------------ | ------------------------------------------------------------------- |
-| `x`        | X (Twitter)        | `https://x.com/intent/tweet?text={text}&url={url}`                  |
-| `note`     | note               | `https://note.com/intent/post?url={url}&text={text}`                |
-| `hatena`   | はてなブックマーク | `https://b.hatena.ne.jp/entry/panel/?url={url}&title={text}`        |
-| `line`     | LINE               | `https://social-plugins.line.me/lineit/share?url={url}&text={text}` |
-| `facebook` | Facebook           | `https://www.facebook.com/sharer/sharer.php?u={url}&quote={text}`   |
-| `mypace`   | MY PACE            | `https://mypace.llll-ll.com/intent/post?text={text} {url}`          |
+| ID         | プラットフォーム   | URL テンプレート                                                             |
+| ---------- | ------------------ | ---------------------------------------------------------------------------- |
+| `x`        | X (Twitter)        | `https://x.com/intent/tweet?text={text}&url={url}&hashtags=おおさかけんぽう` |
+| `note`     | note               | `https://note.com/intent/post?url={url}&text={text}`                         |
+| `hatena`   | はてなブックマーク | `https://b.hatena.ne.jp/entry/panel/?url={url}&title={text}`                 |
+| `line`     | LINE               | `https://social-plugins.line.me/lineit/share?url={url}&text={text}`          |
+| `facebook` | Facebook           | `https://www.facebook.com/sharer/sharer.php?u={url}&quote={text}`            |
+| `mypace`   | MY PACE            | `https://mypace.llll-ll.com/intent/post?text={text} {url}`                   |
 
 ### 画像シェアの追加操作
 

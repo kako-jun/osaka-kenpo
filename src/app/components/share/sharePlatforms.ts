@@ -4,12 +4,15 @@ export interface SharePlatform {
   getUrl: (text: string, url: string) => string;
 }
 
+/** X の共有に付けるハッシュタグ（# なし） */
+const X_HASHTAG = 'おおさかけんぽう';
+
 export const platforms: SharePlatform[] = [
   {
     id: 'x',
     label: 'X',
     getUrl: (text, url) =>
-      `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+      `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}&hashtags=${encodeURIComponent(X_HASHTAG)}`,
   },
   {
     id: 'note',

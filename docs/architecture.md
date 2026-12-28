@@ -378,4 +378,4 @@ pages_build_output_dir = ".vercel/output/static"
 
 ### 条文ページ
 
-各条文ページは `generateMetadata()` で動的に OG メタデータを生成する。`og:image` として `/api/article-image` の URL を埋め込み、SNS シェア時に条文の画像が表示される。
+各条文ページは `generateMetadata()` で動的に OG メタデータを生成する。`og:image` / `twitter:image` として `/api/article-image?...&card=1`（1200×630）の URL を埋め込み、SNS シェア時に条文の画像が表示される。
