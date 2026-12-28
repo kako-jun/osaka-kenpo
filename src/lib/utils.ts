@@ -114,9 +114,10 @@ function splitOwnLabel(article: number | string, title: string) {
 }
 
 /**
- * 条約の本則の外にある部分（前文・署名・附属書・付表・交換公文）の呼び名。
+ * 本則の外にある部分（条約の前文・署名・附属書・付表・交換公文、古い法典の断片・結文）の呼び名。
  * これらは suppl-N のファイルに収め、title に名前を持つ。国内法の附則の title は見出し（施行期日 等）。
- * 前文・署名・付表・交換公文は title 全体が一致するものだけ、附属書は「附属書II 第1条」までが呼び名で残りは見出し
+ * 前文・署名・付表・交換公文・結文は title 全体が一致するものだけ、附属書は「附属書II 第1条」まで、
+ * 断片は「断片X」までが呼び名で残りは見出し
  */
 const TREATY_PARTS: { kind: string; pattern: RegExp }[] = [
   { kind: '前文', pattern: /^前文$/ },
@@ -128,6 +129,8 @@ const TREATY_PARTS: { kind: string; pattern: RegExp }[] = [
   },
   { kind: '付表', pattern: /^付表$/ },
   { kind: '交換公文', pattern: /^交換公文(?:（[^（）]*）)?$/ },
+  { kind: '断片', pattern: /^断片[A-Z](?=\s|$)/ },
+  { kind: '結文', pattern: /^結文$/ },
 ];
 
 function splitTreatyPart(article: number | string, title: string) {
@@ -140,7 +143,7 @@ function splitTreatyPart(article: number | string, title: string) {
 }
 
 /**
- * suppl/amend の区分の見出し。すべてが条約の本則外の部分なら、含まれる種類を並べる
+ * suppl/amend の区分の見出し。すべてが本則の外の部分なら、含まれる種類を並べる
  * （「前文・署名・附属書」等）。それ以外は「附則」
  */
 export function getSupplementarySectionLabel(

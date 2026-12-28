@@ -3,6 +3,9 @@ categories:
     title: できたてホカホカやで
     icon: 🍚
     laws:
+      - id: hammurabi_code
+        path: /law/world_hist/hammurabi_code
+        status: available
       - id: goseibai_shikimoku
         path: /law/jp_hist/goseibai_shikimoku
         status: available
@@ -115,7 +118,7 @@ categories:
     laws:
       - id: hammurabi_code
         path: /law/world_hist/hammurabi_code
-        status: preparing
+        status: available
       - id: magna_carta
         path: /law/world_hist/magna_carta
         status: available
