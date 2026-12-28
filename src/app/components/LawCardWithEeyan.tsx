@@ -6,6 +6,7 @@ import {
   NOSTALGIC_API_BASE,
   NOSTALGIC_COUNTER_API_BASE,
   NOSTALGIC_PREFIX_SUM_LIMIT,
+  getLawPrefix,
 } from '@/lib/eeyan';
 import { batchSumByPrefix } from '@/lib/nostalgicBatch';
 import { useEeyanRevision } from '@/app/context/EeyanContext';
@@ -43,9 +44,11 @@ export function LawCardWithEeyan({ law }: LawCardWithEeyanProps) {
       return;
     }
 
-    const prefix = `osaka-kenpo-${category}-${lawName}-`;
+    const prefix = getLawPrefix(law.path);
+    if (!prefix) return;
     batchSumByPrefix(NOSTALGIC_API_BASE, prefix, NOSTALGIC_PREFIX_SUM_LIMIT)
       .then((total) => {
+        if (total === null) return; // 新しい要求が出ているので古い応答は捨てる
         setTotalLikes(total);
         safeSessionSet(cacheKey, String(total));
         safeSessionSet(cacheTimeKey, String(Date.now()));
@@ -71,9 +74,11 @@ export function LawCardWithEeyan({ law }: LawCardWithEeyanProps) {
       return;
     }
 
-    const prefix = `osaka-kenpo-${category}-${lawName}-`;
+    const prefix = getLawPrefix(law.path);
+    if (!prefix) return;
     batchSumByPrefix(NOSTALGIC_COUNTER_API_BASE, prefix, NOSTALGIC_PREFIX_SUM_LIMIT)
       .then((total) => {
+        if (total === null) return; // 新しい要求が出ているので古い応答は捨てる
         setTotalViews(total);
         safeSessionSet(cacheKey, String(total));
         safeSessionSet(cacheTimeKey, String(Date.now()));

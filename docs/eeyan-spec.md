@@ -195,9 +195,9 @@ Content-Type: application/json
 }
 ```
 
-**制限**: 1回最大1000件（定数 `NOSTALGIC_PREFIX_SUM_LIMIT`。超える分は分割する）。1件128文字まで。互いに前方一致する prefix の組を含むと 400 になり全件が失敗するため、法律のスラッグを足すときは `src/lib/nostalgicBatch.test.ts` が確認する。
+**制限**: 1回最大1000件（定数 `NOSTALGIC_PREFIX_SUM_LIMIT`。超える分は分割する）。1件128文字まで。互いに前方一致する prefix の組を含むと 400 になり全件が失敗するため、法律のスラッグを足すときは `src/lib/nostalgicBatch.test.ts` が全法律を対象に確認する（`src/data/**/*.yaml` を含むコミットでも lint-staged が実行する）。
 
-**使用箇所**: `LawCardWithEeyan`。`batchSumByPrefix()`（`src/lib/nostalgicBatch.ts`）が全カードの要求を 16ms で束ね、同じ prefix は1件にまとめる。トップページを開くと like と visit を1回ずつ呼ぶ。`status !== 'available'` のカードは含めない。
+**使用箇所**: `LawCardWithEeyan`。`batchSumByPrefix()`（`src/lib/nostalgicBatch.ts`）が全カードの要求を 16ms で束ね、同じ prefix は1件にまとめる。トップページを開くと like と visit を1回ずつ呼ぶ。`status !== 'available'` のカードは含めない。取得の失敗は `console.warn` を出す。応答より後に同じ prefix の要求が出た場合、古い応答は state にもキャッシュにも反映しない。
 
 ### 2.2 osaka-kenpo D1 API
 

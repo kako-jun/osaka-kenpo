@@ -150,11 +150,15 @@ export async function batchGetNostalgicCounts(
 }
 
 type PrefixResolver = {
-  resolve: (total: number) => void;
+  resolve: (total: number | null) => void;
   reject: (error: unknown) => void;
 };
 
-const prefixQueues = new Map<string, Map<string, PrefixResolver[]>>();
+type PrefixQueue = Map<string, PrefixResolver[]>;
+
+const prefixQueues = new Map<string, PrefixQueue>();
+// baseUrl+prefix ごとの、最後に要求を積んだキュー。古い応答を捨てる判定に使う。
+const latestPrefixQueues = new Map<string, PrefixQueue>();
 
 async function flushPrefixQueue(baseUrl: string, batchLimit: number): Promise<void> {
   const queue = prefixQueues.get(baseUrl);
@@ -187,11 +191,13 @@ async function flushPrefixQueue(baseUrl: string, batchLimit: number): Promise<vo
       for (const prefix of chunk) {
         const total = json.data[prefix];
         for (const resolver of queue.get(prefix) || []) {
-          if (typeof total === 'number') resolver.resolve(total);
+          if (latestPrefixQueues.get(cacheKey(baseUrl, prefix)) !== queue) resolver.resolve(null);
+          else if (typeof total === 'number') resolver.resolve(total);
           else resolver.reject(new Error(`batchSumByPrefix: no total for ${prefix}`));
         }
       }
     } catch (error) {
+      console.warn(`[nostalgic] ${baseUrl} の合計を取得できませんでした`, error);
       for (const prefix of chunk) {
         for (const resolver of queue.get(prefix) || []) {
           resolver.reject(error);
@@ -204,13 +210,15 @@ async function flushPrefixQueue(baseUrl: string, batchLimit: number): Promise<vo
 /**
  * prefix の合計を1件要求する。同時期（16ms 以内）の要求は baseUrl ごとに
  * 1回の batchSumByPrefix にまとめる。キャッシュは呼び出し側が持つ。
+ * 応答が届く前に同じ prefix の新しい要求が出ていたら、古い方は null になる
+ * （呼び出し側は state もキャッシュも更新しない）。
  * 互いに前方一致する prefix が混ざると API が 400 を返すので、混ぜないこと。
  */
 export function batchSumByPrefix(
   baseUrl: string,
   prefix: string,
   batchLimit: number
-): Promise<number> {
+): Promise<number | null> {
   return new Promise((resolve, reject) => {
     let queue = prefixQueues.get(baseUrl);
     if (!queue) {
@@ -224,5 +232,6 @@ export function batchSumByPrefix(
     const resolvers = queue.get(prefix) || [];
     resolvers.push({ resolve, reject });
     queue.set(prefix, resolvers);
+    latestPrefixQueues.set(cacheKey(baseUrl, prefix), queue);
   });
 }

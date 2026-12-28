@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import yaml from 'js-yaml';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { lawsMetadata } from '@/data/lawsMetadata';
+import { getLawPrefix } from './eeyan';
 import { batchSumByPrefix } from './nostalgicBatch';
 
 const okFetch = () =>
@@ -13,6 +15,7 @@ const okFetch = () =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('batchSumByPrefix', () => {
@@ -50,6 +53,7 @@ describe('batchSumByPrefix', () => {
     ['HTTP エラー', () => new Response('', { status: 429 })],
     ['success: false', () => Response.json({ success: false })],
   ])('%s なら全件を失敗にし、次の要求は改めて取得する', async (_name, response) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => response())
@@ -59,29 +63,50 @@ describe('batchSumByPrefix', () => {
       batchSumByPrefix('/like', 'b-', 1000),
     ]);
     expect(failed.map((r) => r.status)).toEqual(['rejected', 'rejected']);
+    expect(warn).toHaveBeenCalledTimes(1);
 
     vi.stubGlobal('fetch', okFetch());
     await expect(batchSumByPrefix('/like', 'a-', 1000)).resolves.toBe(2);
   });
+
+  it('後の要求より遅れて返った古い応答は null にする', async () => {
+    const responses: Array<(total: number) => void> = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            responses.push((total) =>
+              resolve(Response.json({ success: true, data: { 'a-': total } }))
+            );
+          })
+      )
+    );
+
+    const older = batchSumByPrefix('/like', 'a-', 1000);
+    await vi.waitFor(() => expect(responses).toHaveLength(1));
+    const newer = batchSumByPrefix('/like', 'a-', 1000);
+    await vi.waitFor(() => expect(responses).toHaveLength(2));
+    responses[1](2);
+    await expect(newer).resolves.toBe(2);
+    responses[0](1);
+    await expect(older).resolves.toBeNull();
+  });
 });
 
-describe('トップの法律カードの prefix', () => {
-  // API は互いに前方一致する組や128文字超を 400 にするため、全カードの表示が止まる
+describe('法律カードの prefix', () => {
+  // API は互いに前方一致する組、使えない文字、128文字超を 400 にするため、全カードの表示が止まる。
+  // コミット時にも走るので、生成物の lawsMetadata.ts ではなく元の YAML を読む。
+  const { categories } = yaml.load(readFileSync('src/data/laws_metadata.yaml', 'utf8')) as {
+    categories: Array<{ laws: Array<{ path: string }> }>;
+  };
   const prefixes = [
-    ...new Set(
-      lawsMetadata.categories
-        .flatMap((c) => c.laws)
-        .filter((law) => law.status === 'available')
-        .map((law) => {
-          const [, , category, lawName] = law.path.split('/');
-          return `osaka-kenpo-${category}-${lawName}-`;
-        })
-    ),
+    ...new Set(categories.flatMap((c) => c.laws).map((law) => getLawPrefix(law.path) ?? law.path)),
   ];
 
-  it('互いに前方一致せず、128文字以内', () => {
-    const overlaps = prefixes.filter((a) => prefixes.some((b) => a !== b && b.startsWith(a)));
-    expect(overlaps).toEqual([]);
-    expect(prefixes.filter((p) => p.length > 128)).toEqual([]);
+  it('使える文字だけで128文字以内、互いに前方一致しない', () => {
+    expect(prefixes.length).toBeGreaterThan(0);
+    expect(prefixes.filter((p) => !/^[a-zA-Z0-9_-]+$/.test(p) || p.length > 128)).toEqual([]);
+    expect(prefixes.filter((a) => prefixes.some((b) => a !== b && b.startsWith(a)))).toEqual([]);
   });
 });
