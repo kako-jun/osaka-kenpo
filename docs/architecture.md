@@ -185,12 +185,12 @@ RootLayout (src/app/layout.tsx)
 
 各法律ディレクトリ内のファイル:
 
-| ファイル               | 必須 | 内容                                                                               |
-| ---------------------- | ---- | ---------------------------------------------------------------------------------- |
-| `law_metadata.yaml`    | 必須 | 法律メタデータ（name, shortName, year, badge, source, description, links）         |
-| `{article}.yaml`       | 必須 | 条文データ（article, title, originalText, osakaText, commentary, commentaryOsaka） |
-| `chapters.yaml`        | 任意 | 章構成（chapter, title, articles）                                                 |
-| `famous_articles.yaml` | 任意 | 有名条文バッジ（article: badge のマッピング）                                      |
+| ファイル               | 必須       | 内容                                                                               |
+| ---------------------- | ---------- | ---------------------------------------------------------------------------------- |
+| `law_metadata.yaml`    | 必須       | 法律メタデータ（name, shortName, year, badge, source, description, links）         |
+| `{article}.yaml`       | 必須       | 条文データ（article, title, originalText, osakaText, commentary, commentaryOsaka） |
+| `chapters.yaml`        | 任意       | 章構成（chapter, title, articles）                                                 |
+| `famous_articles.yaml` | 公開に必須 | 有名条文バッジ（article: badge のマッピング）                                      |
 
 ### 6.2 lawsMetadata.ts（自動生成）
 

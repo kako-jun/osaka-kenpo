@@ -153,7 +153,7 @@ categories:
 ```
 
 - `status: preparing` のうちは一覧に「準備中」で表示され、sitemap からも除外される
-- 訳が揃ったら `available` に変えるだけで公開・sitemap 掲載される
+- 訳と一言チップ（下記 `famous_articles.yaml`）が揃ったら `available` に変えて公開・sitemap 掲載する
 
 #### 個別法律メタデータ (`src/data/laws/[category]/[law]/law_metadata.yaml`)
 
@@ -175,9 +175,11 @@ links: # 任意
 - 国立国会図書館デジタルコレクションのリンクは正確なPIDを確認する
 - 外国法の場合は原文の公式サイトへのリンクを含める（例: gesetze-im-internet.de）
 
-#### 有名条文データ (`famous_articles.yaml`) - 任意
+#### 有名条文データ (`famous_articles.yaml`) - 必須（公開の完了条件）
 
-キー = 条文番号（文字列）、値 = おおさか弁の一言。`#` コメントで章分けしてよい:
+条文一覧のカード右上に出る一言（チップ）。`status: available` にする法律には、重要・有名な条に1件以上付ける（全条でなくてよい）。ないと `npx vitest run src/lib/famousArticles.test.ts` が落ちる。テスト内の未作成リスト `KNOWN_MISSING` には新しい法律を足さない。作成したら該当行を消す。
+
+キー = 条文 YAML の `article` の値（文字列）、値 = おおさか弁の一言。`#` コメントで章分けしてよい:
 
 ```yaml
 # 総則
@@ -321,6 +323,7 @@ osakaText:
 - [ ] ナビゲーション（前の条文・次の条文）が動作する
 - [ ] シェアボタンが正常に動作する
 - [ ] 出典情報が正しく表示される
+- [ ] 重要な条のカード右上に一言チップが出る（`famous_articles.yaml`、完了条件）
 - [ ] モバイルでの表示が正常
 
 ### 7.4. 全体動作確認
