@@ -67,7 +67,7 @@
     ],
     "src/data/**/*.yaml": [
       "prettier --write",
-      "bash -c 'vitest run src/lib/nostalgicBatch.test.ts'"
+      "bash -c 'vitest run src/lib/nostalgicBatch.test.ts src/lib/x_hashtags.test.ts'"
     ]
   },
   "dependencies": {

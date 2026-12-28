@@ -35,9 +35,8 @@ const CONSTITUTION_LAW_IDS = ['german_basic_law'];
 
 const lawEntries = lawsMetadata.categories.flatMap((c) => c.laws);
 
-function isConstitution(lawId: string): boolean {
-  if (CONSTITUTION_LAW_IDS.includes(lawId)) return true;
-  return lawEntries.some((l) => l.id === lawId && l.shortName.includes(CONSTITUTION));
+function isConstitution(law: { id: string; shortName: string }): boolean {
+  return CONSTITUTION_LAW_IDS.includes(law.id) || law.shortName.includes(CONSTITUTION);
 }
 
 /** 共有するページの URL から決める（トップ、法令の一覧・条のページ、その他） */
@@ -45,12 +44,14 @@ export function getXHashtags(pageUrl: string): string[] {
   const path = pageUrl ? new URL(pageUrl, 'https://osaka-kenpo.llll-ll.com').pathname : '';
   if (path === '/') return [...BASE, CONSTITUTION];
 
-  const [, root, category, lawId] = path.split('/');
-  if (root !== 'law' || !lawId) return BASE;
+  // 法令の一覧(/law/分類/法令)か条のページ(その下の1段)で、実在する法令のときだけ足す
+  const [, root, category, lawId, , ...rest] = path.split('/');
+  const law = lawEntries.find((l) => l.path === `/law/${category}/${lawId}`);
+  if (root !== 'law' || !law || rest.length > 0) return BASE;
 
   return [
     ...BASE,
-    isConstitution(lawId) ? CONSTITUTION : null,
+    isConstitution(law) ? CONSTITUTION : null,
     LAW_COUNTRY_TAGS[lawId],
     FIELD_TAGS[category],
   ].filter((tag): tag is string => Boolean(tag));

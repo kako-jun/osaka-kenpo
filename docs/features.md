@@ -249,7 +249,7 @@ const image = { url: getShareCardImagePath(law_category, law, article), width: 1
 
 ### X のハッシュタグ
 
-定義は `src/lib/x_hashtags.ts` の1か所。共有するページで決まり、順は `おおさかけんぽう,法律,(憲法),(国),(分野)`。
+定義は `src/lib/x_hashtags.ts` の1か所。実在しない法令の URL や 404 は `おおさかけんぽう,法律` だけ。共有するページで決まり、順は `おおさかけんぽう,法律,(憲法),(国),(分野)`。
 
 - 憲法: トップページ、法令名に「憲法」を含む法令とドイツ基本法の一覧・条のページ
 - 国: 海外の法令（`LAW_COUNTRY_TAGS`。付けない法令も `null` と明示する）
