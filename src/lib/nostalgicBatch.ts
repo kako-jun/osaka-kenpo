@@ -148,3 +148,90 @@ export async function batchGetNostalgicCounts(
   );
   return Object.fromEntries(entries);
 }
+
+type PrefixResolver = {
+  resolve: (total: number | null) => void;
+  reject: (error: unknown) => void;
+};
+
+type PrefixQueue = Map<string, PrefixResolver[]>;
+
+const prefixQueues = new Map<string, PrefixQueue>();
+// baseUrl+prefix ごとの、最後に要求を積んだキュー。古い応答を捨てる判定に使う。
+const latestPrefixQueues = new Map<string, PrefixQueue>();
+
+async function flushPrefixQueue(baseUrl: string, batchLimit: number): Promise<void> {
+  const queue = prefixQueues.get(baseUrl);
+  if (!queue) return;
+  prefixQueues.delete(baseUrl);
+
+  const prefixes = [...queue.keys()];
+  for (let i = 0; i < prefixes.length; i += batchLimit) {
+    const chunk = prefixes.slice(i, i + batchLimit);
+
+    try {
+      const response = await fetch(`${baseUrl}?action=batchSumByPrefix`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prefixes: chunk }),
+      });
+      if (!response.ok) {
+        throw new Error(`batchSumByPrefix failed: ${response.status}`);
+      }
+
+      const json = (await response.json()) as {
+        success: boolean;
+        data?: Record<string, number>;
+        error?: string;
+      };
+      if (!json.success || !json.data) {
+        throw new Error(json.error || 'batchSumByPrefix failed');
+      }
+
+      for (const prefix of chunk) {
+        const total = json.data[prefix];
+        for (const resolver of queue.get(prefix) || []) {
+          if (latestPrefixQueues.get(cacheKey(baseUrl, prefix)) !== queue) resolver.resolve(null);
+          else if (typeof total === 'number') resolver.resolve(total);
+          else resolver.reject(new Error(`batchSumByPrefix: no total for ${prefix}`));
+        }
+      }
+    } catch (error) {
+      console.warn(`[nostalgic] ${baseUrl} の合計を取得できませんでした`, error);
+      for (const prefix of chunk) {
+        for (const resolver of queue.get(prefix) || []) {
+          resolver.reject(error);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * prefix の合計を1件要求する。同時期（16ms 以内）の要求は baseUrl ごとに
+ * 1回の batchSumByPrefix にまとめる。キャッシュは呼び出し側が持つ。
+ * 応答が届く前に同じ prefix の新しい要求が出ていたら、古い方は null になる
+ * （呼び出し側は state もキャッシュも更新しない）。
+ * 互いに前方一致する prefix が混ざると API が 400 を返すので、混ぜないこと。
+ */
+export function batchSumByPrefix(
+  baseUrl: string,
+  prefix: string,
+  batchLimit: number
+): Promise<number | null> {
+  return new Promise((resolve, reject) => {
+    let queue = prefixQueues.get(baseUrl);
+    if (!queue) {
+      queue = new Map();
+      prefixQueues.set(baseUrl, queue);
+      setTimeout(() => {
+        void flushPrefixQueue(baseUrl, batchLimit);
+      }, BATCH_DELAY_MS);
+    }
+
+    const resolvers = queue.get(prefix) || [];
+    resolvers.push({ resolve, reject });
+    queue.set(prefix, resolvers);
+    latestPrefixQueues.set(cacheKey(baseUrl, prefix), queue);
+  });
+}

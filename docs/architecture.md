@@ -303,7 +303,7 @@ D1 からデータを取得し、HTML をレンダリングする。
 | `ArticleClient.tsx`        | なし（props 受け取りのみ）        |
 | `LikeButton.tsx`           | Nostalgic get/toggle、D1 GET/POST |
 | `ArticleListWithEeyan.tsx` | Nostalgic batchGet、D1 GET        |
-| `LawCardWithEeyan.tsx`     | Nostalgic sumByPrefix             |
+| `LawCardWithEeyan.tsx`     | Nostalgic batchSumByPrefix        |
 | `EeyanPage` (`/eeyan`)     | D1 GET                            |
 | `TotalViewCounter.tsx`     | Nostalgic Counter sumByPrefix     |
 | `ArticleViewCounter.tsx`   | Nostalgic Counter increment/get   |

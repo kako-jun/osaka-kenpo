@@ -45,7 +45,7 @@ graph TB
     ALE -->|batchGet| NA
     ALE -->|GET likes| D1
 
-    LCE -->|sumByPrefix| NA
+    LCE -->|batchSumByPrefix| NA
     LCE -->|cache| SS
 
     EP -->|GET all likes| D1
@@ -170,7 +170,34 @@ GET https://api.nostalgic.llll-ll.com/like?action=sumByPrefix&prefix={prefix}
 }
 ```
 
-**使用箇所**: `LawCardWithEeyan`（トップページの法律カード）。その法律の全条文のいいね合計を1回のAPIコールで取得する。
+**使用箇所**: トップページでは使わない（法律カードは 2.1.5 の `batchSumByPrefix` を使う）。
+
+#### 2.1.5 batchSumByPrefix（複数プレフィックスの合計を一括取得）
+
+**リクエスト**:
+
+```
+POST https://api.nostalgic.llll-ll.com/like?action=batchSumByPrefix
+Content-Type: application/json
+
+{ "prefixes": ["osaka-kenpo-jp-minpou-", "osaka-kenpo-jp-keihou-"] }
+```
+
+**レスポンス**:
+
+```json
+{
+  "success": true,
+  "data": {
+    "osaka-kenpo-jp-minpou-": 256,
+    "osaka-kenpo-jp-keihou-": 12
+  }
+}
+```
+
+**制限**: 1回最大1000件（定数 `NOSTALGIC_PREFIX_SUM_LIMIT`。超える分は分割する）。1件128文字まで。互いに前方一致する prefix の組を含むと 400 になり全件が失敗するため、法律のスラッグを足すときは `src/lib/nostalgicBatch.test.ts` が全法律を対象に確認する（`src/data/**/*.yaml` を含むコミットでも lint-staged が実行する）。
+
+**使用箇所**: `LawCardWithEeyan`。`batchSumByPrefix()`（`src/lib/nostalgicBatch.ts`）が全カードの要求を 16ms で束ね、同じ prefix は1件にまとめる。トップページを開くと like と visit を1回ずつ呼ぶ。`status !== 'available'` のカードは含めない。取得の失敗は `console.warn` を出す。応答より後に同じ prefix の要求が出た場合、古い応答は state にもキャッシュにも反映しない。
 
 ### 2.2 osaka-kenpo D1 API
 
@@ -540,8 +567,8 @@ sequenceDiagram
         SS-->>LCE: cached value
         LCE->>LCE: setTotalLikes(Number(cached))
     else キャッシュなし or 期限切れ
-        LCE->>NA: GET ?action=sumByPrefix&prefix=osaka-kenpo-{cat}-{law}-
-        NA-->>LCE: { total: N }
+        LCE->>NA: POST ?action=batchSumByPrefix（全カード分を1回）<br/>prefixes: [osaka-kenpo-{cat}-{law}-, ...]
+        NA-->>LCE: { data: { prefix: N, ... } }
         LCE->>LCE: setTotalLikes(N)
         LCE->>SS: setItem(key, N)
         LCE->>SS: setItem(key_time, Date.now())
@@ -555,7 +582,7 @@ sequenceDiagram
 **コンポーネント**: `LawCardWithEeyan`（`src/app/components/LawCardWithEeyan.tsx`）
 
 - `law.status === 'available'` の法律のみカウント取得。`available` 以外はグレーカードで「準備中やで」と表示
-- Nostalgic API の `sumByPrefix` で法律全体の合計いいね数を1回のAPIコールで取得
+- Nostalgic API の `batchSumByPrefix` で、全カードの法律ごとの合計いいね数と合計閲覧数を like 1回・visit 1回で取得
 - カード右下に `{total.toLocaleString()} ええやん` をハートアイコン付きで表示
 - ハートアイコンは SVG（枠線のみ、`fill="none"`）
 - テキスト色: `#FFB6C1`（カード背景 `#E94E77` に対する薄ピンク）
@@ -685,7 +712,7 @@ sequenceDiagram
 | **LikeButton トグル**         | 個別成否追跡 → リトライ → ロールバック（セクション 8.1 参照）                 |
 | **LikeButton 初期取得**       | `.catch(() => {})` でエラー無視。データなしで表示                             |
 | **ArticleListWithEeyan 取得** | `.catch(() => {})` でエラー無視                                               |
-| **LawCardWithEeyan 取得**     | `.catch(() => {})` でエラー無視。`totalLikes === null` でカウント非表示       |
+| **LawCardWithEeyan 取得**     | `.catch(() => {})` でエラー無視。初期値の 0（再取得時は直前の値）のまま       |
 | **D1 API サーバー側**         | `try-catch` で例外を捕捉し `{ error: 'Internal server error' }` を返す（500） |
 
 ## 9. QRコード同期（デバイス間ユーザーID共有）

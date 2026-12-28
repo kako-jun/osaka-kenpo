@@ -303,7 +303,22 @@ GET {BASE}?action=sumByPrefix&prefix={prefix}
 }
 ```
 
-**使用箇所**: `LawCardWithEeyan`（トップページの法律カード）
+**使用箇所**: 現在の利用箇所なし（法律カードは `batchSumByPrefix`）
+
+**batchSumByPrefix — 複数プレフィックスの合計を一括取得**（like / visit 共通）:
+
+```
+POST {BASE}?action=batchSumByPrefix
+Content-Type: application/json
+
+{ "prefixes": ["osaka-kenpo-jp-minpou-", "osaka-kenpo-jp-keihou-"] }
+```
+
+レスポンス: `{ "success": true, "data": { "osaka-kenpo-jp-minpou-": 256, "osaka-kenpo-jp-keihou-": 12 } }`
+
+最大1000件、1件128文字まで。互いに前方一致する prefix の組は 400。
+
+**使用箇所**: `LawCardWithEeyan`（トップページの全法律カード分を like と visit 1回ずつ）
 
 ### 3.2 Nostalgic Counter API (Visit)
 
@@ -374,7 +389,8 @@ GET {BASE}?action=sumByPrefix&prefix={prefix}
 **使用箇所**:
 
 - `TotalViewCounter`（トップページ、全条文合計）
-- 法律カード（法律ごとの閲覧数合計）
+
+法律カードの法律ごとの閲覧数合計は `batchSumByPrefix`（3.1.4）を使う。
 
 #### 3.2.4 batchGet — 複数 ID のカウント一括取得
 

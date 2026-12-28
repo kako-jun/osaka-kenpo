@@ -2,7 +2,13 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { NOSTALGIC_API_BASE, NOSTALGIC_COUNTER_API_BASE } from '@/lib/eeyan';
+import {
+  NOSTALGIC_API_BASE,
+  NOSTALGIC_COUNTER_API_BASE,
+  NOSTALGIC_PREFIX_SUM_LIMIT,
+  getLawPrefix,
+} from '@/lib/eeyan';
+import { batchSumByPrefix } from '@/lib/nostalgicBatch';
 import { useEeyanRevision } from '@/app/context/EeyanContext';
 import { safeSessionGet, safeSessionSet, safeSessionRemove } from '@/lib/storage';
 import { EyeIcon } from '@/components/icons';
@@ -38,19 +44,14 @@ export function LawCardWithEeyan({ law }: LawCardWithEeyanProps) {
       return;
     }
 
-    const prefix = `osaka-kenpo-${category}-${lawName}-`;
-    fetch(`${NOSTALGIC_API_BASE}?action=sumByPrefix&prefix=${prefix}&format=json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        const d = data as { success: boolean; total: number };
-        if (d.success) {
-          setTotalLikes(d.total);
-          safeSessionSet(cacheKey, String(d.total));
-          safeSessionSet(cacheTimeKey, String(Date.now()));
-        }
+    const prefix = getLawPrefix(law.path);
+    if (!prefix) return;
+    batchSumByPrefix(NOSTALGIC_API_BASE, prefix, NOSTALGIC_PREFIX_SUM_LIMIT)
+      .then((total) => {
+        if (total === null) return; // 新しい要求が出ているので古い応答は捨てる
+        setTotalLikes(total);
+        safeSessionSet(cacheKey, String(total));
+        safeSessionSet(cacheTimeKey, String(Date.now()));
       })
       .catch(() => {});
   }, [law]);
@@ -73,19 +74,14 @@ export function LawCardWithEeyan({ law }: LawCardWithEeyanProps) {
       return;
     }
 
-    const prefix = `osaka-kenpo-${category}-${lawName}-`;
-    fetch(`${NOSTALGIC_COUNTER_API_BASE}?action=sumByPrefix&prefix=${prefix}&format=json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        const d = data as { success: boolean; total: number };
-        if (d.success) {
-          setTotalViews(d.total);
-          safeSessionSet(cacheKey, String(d.total));
-          safeSessionSet(cacheTimeKey, String(Date.now()));
-        }
+    const prefix = getLawPrefix(law.path);
+    if (!prefix) return;
+    batchSumByPrefix(NOSTALGIC_COUNTER_API_BASE, prefix, NOSTALGIC_PREFIX_SUM_LIMIT)
+      .then((total) => {
+        if (total === null) return; // 新しい要求が出ているので古い応答は捨てる
+        setTotalViews(total);
+        safeSessionSet(cacheKey, String(total));
+        safeSessionSet(cacheTimeKey, String(Date.now()));
       })
       .catch(() => {});
   }, [law]);

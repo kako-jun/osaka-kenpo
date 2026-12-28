@@ -89,7 +89,7 @@ interface EeyanContextType {
 
 | ページ | コンポーネント         | データ取得                                                 |
 | ------ | ---------------------- | ---------------------------------------------------------- |
-| トップ | `LawCardWithEeyan`     | Nostalgic `sumByPrefix`（法律全体の合計）                  |
+| トップ | `LawCardWithEeyan`     | Nostalgic `batchSumByPrefix`（法律全体の合計）             |
 | 法律   | `ArticleListWithEeyan` | Nostalgic `batchGet` + D1 GET（条文別カウント + 個人状態） |
 | 条文   | `LikeButton`           | Nostalgic `get` + D1 GET（単一カウント + 個人状態）        |
 | /eeyan | `EeyanPage`            | D1 GET（全いいね一覧）                                     |
@@ -149,7 +149,7 @@ interface ArticleViewCounterProps {
 
 ### 3.4 法律カードの閲覧数合計
 
-トップページの法律カードに、各法律の全条文閲覧数合計を `sumByPrefix` で取得して表示する。
+トップページの法律カードに、各法律の全条文閲覧数合計を表示する。全カード分を `batchSumByPrefix` の1回の呼び出しで取得する。
 
 ### 3.5 共通基盤
 
