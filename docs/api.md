@@ -141,17 +141,18 @@ GET /api/eeyan?userId={uuid}
 **リクエスト**:
 
 ```
-GET /api/article-image?category={category}&law={law}&article={article}[&width={width}]
+GET /api/article-image?category={category}&law={law}&article={article}[&width={width}][&card=1]
 ```
 
 **パラメータ**:
 
-| パラメータ | 必須 | 型     | デフォルト | 説明                |
-| ---------- | ---- | ------ | ---------- | ------------------- |
-| `category` | 必須 | string | -          | 法律カテゴリ        |
-| `law`      | 必須 | string | -          | 法律 ID             |
-| `article`  | 必須 | string | -          | 条文番号            |
-| `width`    | 任意 | number | 1080       | 画像幅（320〜1920） |
+| パラメータ | 必須 | 型     | デフォルト | 説明                                        |
+| ---------- | ---- | ------ | ---------- | ------------------------------------------- |
+| `category` | 必須 | string | -          | 法律カテゴリ                                |
+| `law`      | 必須 | string | -          | 法律 ID                                     |
+| `article`  | 必須 | string | -          | 条文番号                                    |
+| `width`    | 任意 | number | 1080       | 画像幅（320〜1920）                         |
+| `card`     | 任意 | `1`    | -          | 共有カード（1200×630 固定）。`width` は無視 |
 
 **レスポンス**: PNG 画像
 
@@ -162,7 +163,7 @@ Content-Type: image/png
 Cache-Control: public, max-age=86400, s-maxage=604800
 ```
 
-**画像仕様**:
+**画像仕様**（`card` 無し。`card=1` の内容は `docs/features.md` の「共有カード」を参照）:
 
 - 背景色: `#FFF8DC`（クリーム色）
 - フォント: Klee One（Google Fonts から動的取得）

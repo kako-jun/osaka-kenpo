@@ -1,6 +1,13 @@
 import { ImageResponse } from 'next/og';
 import { getArticle, getLawMetadata } from '@/lib/db';
+import {
+  layoutShareCard,
+  pickShareCardBody,
+  SHARE_CARD_HEIGHT,
+  SHARE_CARD_WIDTH,
+} from '@/lib/share_card';
 import { getArticleLabel, getDisplayTitle, isPreamble } from '@/lib/utils';
+import { ShareCard } from './share-card';
 
 export const runtime = 'edge';
 
@@ -14,6 +21,8 @@ export async function GET(request: Request) {
   const law = searchParams.get('law');
   const article = searchParams.get('article');
   const widthParam = searchParams.get('width');
+  // card=1 は SNS の共有カード用（1200×630 固定）。無しは保存用の縦長画像
+  const isCard = searchParams.get('card') === '1';
 
   if (!category || !law || !article) {
     return new Response('category, law, article are required', { status: 400 });
@@ -73,6 +82,36 @@ export async function GET(request: Request) {
     return new Response('Font loading failed', { status: 500 });
   }
 
+  const headers = { 'Cache-Control': 'public, max-age=86400, s-maxage=604800' };
+  const fonts = [
+    { name: 'Klee One', data: fontData, style: 'normal' as const, weight: 400 as const },
+  ];
+
+  if (isCard) {
+    let originalText: string[] = [];
+    try {
+      if (articleRow.original_text) originalText = JSON.parse(articleRow.original_text);
+    } catch {
+      return new Response('Invalid article data', { status: 500 });
+    }
+    const { body, isOriginal } = pickShareCardBody({
+      osaka: displayText,
+      commentaryOsaka: displayCommentary,
+      original: originalText,
+    });
+    const card = layoutShareCard({
+      lawName,
+      heading: `${articleLabel}${titleOsaka ? `（${stripHtml(titleOsaka)}）` : ''}`,
+      body,
+    });
+    return new ImageResponse(<ShareCard {...card} isOriginal={isOriginal} />, {
+      width: SHARE_CARD_WIDTH,
+      height: SHARE_CARD_HEIGHT,
+      fonts,
+      headers,
+    });
+  }
+
   const fontSize = width < 600 ? 14 : 16;
   const titleFontSize = width < 600 ? 20 : 24;
   const lawNameFontSize = width < 600 ? 16 : 20;
@@ -112,8 +151,6 @@ export async function GET(request: Request) {
 
   totalHeight += 16 + fontSize + outerPadding; // フッター paddingTop + テキスト + 下余白
   const finalHeight = Math.max(400, Math.ceil(totalHeight));
-
-  const headers = { 'Cache-Control': 'public, max-age=86400, s-maxage=604800' };
 
   return new ImageResponse(
     (
@@ -261,14 +298,7 @@ export async function GET(request: Request) {
     {
       width,
       height: finalHeight,
-      fonts: [
-        {
-          name: 'Klee One',
-          data: fontData,
-          style: 'normal',
-          weight: 400,
-        },
-      ],
+      fonts,
       headers,
     }
   );
