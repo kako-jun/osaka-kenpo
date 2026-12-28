@@ -2,7 +2,26 @@ article: 78
 title: 第78条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Die Pflege der Beziehungen zu den auswärtigen Staaten ist ausschließlich Sache des Reichs.'
+  - 'In Angelegenheiten, deren Regelung der Landesgesetzgebung zusteht, können die Länder mit auswärtigen Staaten Verträge schließen; die Verträge bedürfen der Zustimmung des Reichs.'
+  - 'Vereinbarungen mit fremden Staaten über Veränderung der Reichsgrenzen werden nach Zustimmung des beteiligten Landes durch das Reich abgeschlossen. Die Grenzveränderungen dürfen nur auf Grund eines Reichsgesetzes erfolgen, soweit es sich nicht um bloße Berichtigung der Grenzen unbewohnter Gebietsteile handelt.'
+  - 'Um die Vertretung der Interessen zu gewährleisten, die sich für einzelne Länder aus ihren besonderen wirtschaftlichen Beziehungen oder ihrer benachbarten Lage zu auswärtigen Staaten ergeben, trifft das Reich im Einvernehmen mit den beteiligten Ländern die erforderlichen Einrichtungen und Maßnahmen.'
+originalTextJapanese:
+  - '外国との関係の維持は、専ら国の事項である。'
+  - '州は、その規律が州の立法権に属する事項について、外国と条約を締結することができる。その条約は、国の同意を必要とする。'
+  - '国境の変更に関する外国との取決めは、関係する州の同意を得た後、国により締結される。国境の変更は、人の住んでいない地域の境界の単なる訂正に関するものでない限り、国の法律に基づいてのみ行うことができる。'
+  - '個々の州について、外国との特別の経済的関係または外国に隣接する位置から生じる利益の代表を確保するため、国は、関係する州との合意の上で、必要な仕組みを設け、必要な措置をとる。'
+osakaText:
+  - '外国との関係を保つことは、もっぱら国の事柄やで。'
+  - '州は、どう決めるかが州の立法権に属する事柄については、外国と条約を結ぶことができる。その条約には、国の同意が要るんや。'
+  - '国境の変更についての外国との取り決めは、関係する州の同意を得たあとで、国が結ぶんや。国境の変更は、人の住んでへん地域の境界をただ訂正するだけのものでない限り、国の法律に基づいてしか、したらあかんのやで。'
+  - '外国との特別な経済的関係や、外国と隣り合った位置から、それぞれの州に生じる利益が、きちんと代表されるようにするために、国は、関係する州と合意したうえで、必要な仕組みを設けて、必要な措置をとるんや。'
+commentary:
+  - '外国との付き合いを、国と州がどう分担するかを定めた条文です。第1項は、外国との関係の維持を専ら国の事項としています。そのうえで第2項は、州の立法権に属する事項に限り、国の同意を条件に、州が外国と条約を結ぶことを認めました。'
+  - '第3項は国境の変更です。外国との取決めを結ぶのは国ですが、先に関係する州の同意を得なければなりません。さらに、国境の変更には国の法律の根拠が必要です。ただし、人の住んでいない地域の境界を訂正するだけの場合は、国の法律の根拠がなくてもかまいません。第4項は、外国と隣り合う州や、外国と特別な経済的関係を持つ州の利益が代表されるよう、国が関係する州と合意して、仕組みや措置を整えるとしています。'
+  - '例えば、外国と接する州が、隣国の地域と学校どうしの交流について条約を結びたいと考えたとします。その内容が州の立法権に属する範囲のものであれば、国の同意を得て、州の名で結ぶことができます。'
+  - '国の側で外国と条約を結ぶのは大統領で、国の立法の対象に関係する条約には国会の同意が必要です（第45条）。この条と合わせて読むと、条約の中身が国の立法に関わるなら国会が、州が結ぶ条約なら国が、国境の変更なら関係する州が、それぞれ同意する側に立つことが分かります。'
+commentaryOsaka:
+  - '外国とのお付き合いは、もっぱら国の受け持ち。一行目だけ読んだら、州の出番はなさそうやろ？ところが続きを読んでいくと、州がちゃんと顔を出すんよ。'
+  - '川をはさんで、よその市と向かい合ってる分館を思い浮かべてみてな。よその市とのお付き合いは、本館のRさんが受け持ってる。けど、分館に任されてる読み聞かせの会のことやったら、分館のFさんが川向こうの図書館と約束してもええ。そのかわり、本館の同意が要る。逆に、本館がよその市と、敷地の境目を引き直す約束をするときは、先に、そこの分館の同意をもらわなあかん。そのうえ、みんなで決めた決まりに基づいてないとあかんのや。だれも使うてへん場所の線を、ちょっと訂正するだけなら、決まりのほうは無うてもええんやけどね。本館が国、分館が州、決まりが国の法律。ここまでが、第2項と第3項の話なんやで。'
+  - '気いついた？「同意」の矢印が、行ったり来たりしてるねん。州が条約を結ぶときは、国が「ええよ」と言う。州のところの国境を動かすときは、州が「ええよ」と言う。最後の第4項は、外国と隣り合うてる州や、外国と特別な経済のつながりがある州のために、国と州が合意して仕組みを整える、という話や。「もっぱら国の受け持ち」で始まった条文やのに、読み終わるころには、国と州が一つの机をはさんで、向かい合うて座ってるように見えてくるんよ。'

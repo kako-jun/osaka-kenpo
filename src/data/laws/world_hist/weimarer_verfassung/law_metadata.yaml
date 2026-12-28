@@ -1,6 +1,9 @@
-name: ヴァイマル憲法
+name: ドイツ国憲法（ワイマール憲法）
 shortName: ワイマール憲法
 badge: 生活保障や！
 year: 1919
-source: Die Verfassung des Deutschen Reichs (1919年8月11日制定)
-description: ドイツ国憲法。第一次世界大戦後のドイツ共和国の憲法で、世界で最も民主的で先進的な憲法の一つとされた。社会権を初めて憲法に明記した画期的な憲法。
+source: ドイツ国法律公報（Reichsgesetzblatt）1919年第152号 1383〜1418ページ「Die Verfassung des Deutschen Reichs」
+description: 1919年8月11日に制定され、8月14日に施行されたドイツ共和国の憲法。前文と全181条からなる。人間に値する生存の保障や労働者の権利など、社会権を早い時期に定めた憲法の一つとして知られる。原文は制定時の文で、あとの改正は入れていない。ドイツ語の原文は官報の画像と照合した
+links:
+  - text: Wikisource - Verfassung des Deutschen Reichs (1919)
+    url: https://de.wikisource.org/wiki/Weimarer_Verfassung

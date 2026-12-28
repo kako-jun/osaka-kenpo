@@ -2,7 +2,29 @@ article: 73
 title: 第73条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Ein vom Reichstag beschlossenes Gesetz ist vor seiner Verkündung zum Volksentscheid zu bringen, wenn der Reichspräsident binnen eines Monats es bestimmt.'
+  - 'Ein Gesetz, dessen Verkündung auf Antrag von mindestens einem Drittel des Reichstags ausgesetzt ist, ist dem Volksentscheid zu unterbreiten, wenn ein Zwanzigstel der Stimmberechtigten es beantragt.'
+  - 'Ein Volksentscheid ist ferner herbeizuführen, wenn ein Zehntel der Stimmberechtigten das Begehren nach Vorlegung eines Gesetzentwurfs stellt. Dem Volksbegehren muß ein ausgearbeiteter Gesetzentwurf zugrunde liegen. Er ist von der Regierung unter Darlegung ihrer Stellungnahme dem Reichstag zu unterbreiten. Der Volksentscheid findet nicht statt, wenn der begehrte Gesetzentwurf im Reichstag unverändert angenommen worden ist.'
+  - 'Über den Haushaltsplan, über Abgabengesetze und Besoldungsordnungen kann nur der Reichspräsident einen Volksentscheid veranlassen.'
+  - 'Das Verfahren beim Volksentscheid und beim Volksbegehren regelt ein Reichsgesetz.'
+originalTextJapanese:
+  - '国会により議決された法律は、大統領が1か月以内にその旨を定めた場合、その公布の前に国民投票に付されなければならない。'
+  - '国会の少なくとも3分の1の申立てによりその公布が延期されている法律は、投票権者の20分の1が申し立てる場合、国民投票に付されなければならない。'
+  - '国民投票は、さらに、投票権者の10分の1が法律案の提出を求める発議をする場合にも、行われなければならない。国民発議は、完成した法律案を基礎としなければならない。その法律案は、政府により、政府の見解を示して、国会に提出されなければならない。国民投票は、発議された法律案が国会において変更なしに採択された場合には、行われない。'
+  - '予算、公課に関する法律および俸給規程については、大統領のみが国民投票を行わせることができる。'
+  - '国民投票および国民発議の手続は、国の法律で定める。'
+osakaText:
+  - '国会が議決した法律は、大統領が1か月以内にそう決めたときは、公布の前に国民投票にかけなあかん。'
+  - '国会の少なくとも3分の1の申立てで公布が延期されてる法律は、投票権を持つ人の20分の1が申し立てたときは、国民投票にかけなあかんのや。'
+  - 'それから、投票権を持つ人の10分の1が、法律案の提出を求める発議をしたときにも、国民投票をせなあかん。国民発議は、できあがった法律案をもとにしたものでないとあかんのや。その法律案は、政府が、自分の見解を示したうえで、国会に提出せなあかん。発議された法律案が、国会で何も変えられんと採択されたときは、国民投票は行われへん。'
+  - '予算と、公課に関する法律と、俸給規程については、国民投票を行わせることができるのは大統領だけやで。'
+  - '国民投票と国民発議の手続は、国の法律で定めるんや。'
+commentary:
+  - '国会が議決した法律や、国民が求めた法律案を、国民投票に付す道を開いた条文です。この条には3つの入口があります。大統領が1か月以内に国民投票に付すと定めたとき、国会の3分の1以上の申立てで公布が延期されている法律について投票権者の20分の1が申し立てたとき、そして投票権者の10分の1が国民発議をしたときです。'
+  - '国民発議とは、国民の側から法律案の提出を求めることです。要望だけでは足りず、完成した法律案が必要です。政府は自らの見解を付けてそれを国会に提出し、国会が変更せずに採択すれば、国民投票は行われません。また、予算、公課（税など）に関する法律、公務員の給与を定める俸給規程について国民投票を行わせることができるのは、大統領だけです。手続は国の法律で定めます。'
+  - '例えば、投票権者が1,000万人いるとすると、延期中の法律なら50万人の申立て、国民発議なら100万人の賛同が必要です。'
+  - '国民の発議からの国民投票は、国全体では1926年と1929年の2回行われ、どちらも成立しませんでした。1928年には、軍艦の建造に反対する発議が、10分の1に届かずに終わっています。大統領が、可決された法律を自分から国民投票に付したことは、一度もなかったとされています。'
+commentaryOsaka:
+  - '「図書室に漫画を置いてほしいなあ」。全校200人の学校で、Oさんがそう思うたとするやろ。この条の形で考えたら、まず10分の1、20人の賛成を集めるんや。ただ「ええ感じにしてください」ではあかんのよ。「漫画は50冊まで、貸し出しは一週間」と、できあがった案がいる。先生方がそこに「わたしらはこう考えます」と意見を付けて、生徒の代表の会へ出す。会がそのまま採択したら、それで決まり。そうならへんかったら、全校生徒の投票になるねん。先生方が政府、代表の会が国会、この道が国民発議やね。'
+  - '入口はほかにもあるんやで。国会が決めた法律について、大統領が1か月以内に「国民投票にかける」と決めたとき。それから、国会の3分の1以上が公布に待ったをかけてる法律に、投票権を持つ人の20分の1が申し立てたとき。200人の学校やったら10人や。一から案を出すより、もう待ったのかかってるもんを問い直すほうが、入口がちょっと広いんやね。Iさんが「ほな、図書室の予算も投票で増やそか」と言うても、そこは別。予算と、税みたいな公課の法律と、俸給規程を国民投票にかけられるんは、大統領だけなんよ。細かい手続は、国の法律で決めることになってる。'
+  - '実際の1926年の国民投票では、もとの王や諸侯の財産を補償なしで収用する案に、およそ1,450万の賛成が集まった。それでも有権者の36.4%で、成立に要る半分には届かへんかったんや。入口の10分の1と、出口の半分のあいだには、えらい長い廊下があったんやなあ。'

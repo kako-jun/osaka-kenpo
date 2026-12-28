@@ -2,7 +2,20 @@ article: 179
 title: 第179条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Soweit in Gesetzen oder Verordnungen auf Vorschriften und Einrichtungen verwiesen ist, die durch diese Verfassung aufgehoben sind, treten an ihre Stelle die entsprechenden Vorschriften und Einrichtungen dieser Verfassung. Insbesondere treten an die Stelle der Nationalversammlung der Reichstag, an die Stelle des Staatenausschusses der Reichsrat, an die Stelle des auf Grund des Gesetzes über die vorläufige Reichsgewalt gewählten Reichspräsidenten der auf Grund dieser Verfassung gewählte Reichspräsident.'
+  - 'Die nach den bisherigen Vorschriften dem Staatenausschuß zustehende Befugnis zum Erlaß von Verordnungen geht auf die Reichsregierung über; sie bedarf zum Erlaß der Verordnungen der Zustimmung des Reichsrats nach Maßgabe dieser Verfassung.'
+originalTextJapanese:
+  - '法律または命令において、この憲法により廃止された規定および制度が参照されている限り、この憲法の相応する規定および制度が、これらに代わる。特に、国民議会には国会が、諸州委員会にはライヒ参議院が、暫定的な国の権力に関する法律に基づいて選出された大統領にはこの憲法に基づいて選出された大統領が、それぞれ代わる。'
+  - 'これまでの規定により諸州委員会に帰属していた、命令を発する権限は、国の政府に移る。国の政府は、命令を発するには、この憲法の定めるところにより、ライヒ参議院の同意を必要とする。'
+osakaText:
+  - '法律や命令が、この憲法で廃止された決まりや制度を参照してる限り、それに相応するこの憲法の決まりと制度が、その代わりになるんや。特に、国民議会には国会が、諸州委員会にはライヒ参議院が、暫定的な国の権力に関する法律に基づいて選ばれた大統領にはこの憲法に基づいて選ばれた大統領が、それぞれ代わるんやで。'
+  - 'これまでの決まりで諸州委員会が持ってた、命令を出す権限は、国の政府に移るんや。国の政府が命令を出すには、この憲法の定めるところにより、ライヒ参議院の同意が要るで。'
+commentary:
+  - '古い法律や命令の中に、憲法によって廃止された規定や制度の名前が残っている場合の、読み替えのルールを定めた条文です。「国民議会」は国会に、「諸州委員会」はライヒ参議院に、暫定的な国の権力に関する法律に基づいて選ばれた大統領は、この憲法に基づいて選ばれた大統領に、それぞれ置き換わります。'
+  - '前の第178条は、国の法律や命令を、この憲法に反しない限り引き続き有効としました。しかし、文の中の機関がもうなければ、有効でも使いようがありません。第179条の読み替えがあれば、古い法律の文を一つずつ書き直さなくても、そのまま使うことができます。'
+  - '例えば、1919年の春にできた法律に「国民議会に報告する」と書かれていたとします。最初の国会が集まったあとは、担当の役人は、国民議会ではなく国会に報告することになります。'
+  - '第2項は、諸州委員会が持っていた「命令を発する権限」を扱います。こちらは、ライヒ参議院ではなく国の政府に移ります。ただし、国の政府が命令を発するには、憲法の定めるところにより、ライヒ参議院の同意が必要です。州の側の機関が自分で命令を発する形から、国の政府が発する命令に同意を与える形へと、役割が変わったことになります。'
+commentaryOsaka:
+  - 'Iさんが本棚のすきまで見つけた古い封筒には、もう引っ越してしもた人の住所が書いてあった。捨ててしまうのはもったいないし、中身の手紙はまだ役に立つ。こういうとき、郵便屋さんに転送先を届けておいたら、古い宛名のままでも、新しい住所へ届くやんなあ。'
+  - '第179条は、いわば国の転送届やねん。古い法律や命令の中に、この憲法で廃止された決まりや制度の名前が出てきたら、それに見合う新しいものに読み替える。「国民議会」と書いてあったら国会へ。「諸州委員会」やったらライヒ参議院へ。つなぎの法律で選ばれた大統領やったら、この憲法に基づいて選ばれた大統領へ。古い手紙を全部書き直さんでも、宛先のほうが付いてきてくれるんやで。'
+  - 'ところが、転送先がひとつだけちがう荷物があるんよ。諸州委員会が持ってた、命令を出す権限。名前の読み替えどおりやったらライヒ参議院に届きそうやのに、これは国の政府へ行くんや。ただし、国の政府が命令を出すには、この憲法の定めるところにより、ライヒ参議院の同意が要る。配達に来たMさんが、「お荷物は国の政府さんへ。開けるときは、ライヒ参議院さんのはんこをもろてくださいね」と言うてるようなもんやね。名前を引き継ぐのと、力を引き継ぐのは、また別の話やねん。宛先は、最後までよう見といてな。'

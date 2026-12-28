@@ -2,7 +2,38 @@ article: 137
 title: 第137条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Es besteht keine Staatskirche.'
+  - 'Die Freiheit der Vereinigung zu Religionsgesellschaften wird gewährleistet. Der Zusammenschluß von Religionsgesellschaften innerhalb des Reichsgebiets unterliegt keinen Beschränkungen.'
+  - 'Jede Religionsgesellschaft ordnet und verwaltet ihre Angelegenheiten selbständig innerhalb der Schranken des für alle geltenden Gesetzes. Sie verleiht ihre Ämter ohne Mitwirkung des Staates oder der bürgerlichen Gemeinde.'
+  - 'Religionsgesellschaften erwerben die Rechtsfähigkeit nach den allgemeinen Vorschriften des bürgerlichen Rechtes.'
+  - 'Die Religionsgesellschaften bleiben Körperschaften des öffentlichen Rechtes, soweit sie solche bisher waren. Anderen Religionsgesellschaften sind auf ihren Antrag gleiche Rechte zu gewähren, wenn sie durch ihre Verfassung und die Zahl ihrer Mitglieder die Gewähr der Dauer bieten. Schließen sich mehrere derartige öffentlich-rechtliche Religionsgesellschaften zu einem Verbande zusammen, so ist auch dieser Verband eine öffentlich-rechtliche Körperschaft.'
+  - 'Die Religionsgesellschaften, welche Körperschaften des öffentlichen Rechtes sind, sind berechtigt, auf Grund der bürgerlichen Steuerlisten nach Maßgabe der landesrechtlichen Bestimmungen Steuern zu erheben.'
+  - 'Den Religionsgesellschaften werden die Vereinigungen gleichgestellt, die sich die gemeinschaftliche Pflege einer Weltanschauung zur Aufgabe machen.'
+  - 'Soweit die Durchführung dieser Bestimmungen eine weitere Regelung erfordert, liegt diese der Landesgesetzgebung ob.'
+originalTextJapanese:
+  - '国教会は、存在しない。'
+  - '宗教団体を結成する自由は、保障される。国の領域内における宗教団体どうしの結合は、いかなる制限も受けない。'
+  - 'すべての宗教団体は、すべての者に適用される法律の制限内において、その事務を独立して規律し、管理する。宗教団体は、国家または市町村の関与を受けることなく、その職を授ける。'
+  - '宗教団体は、民法の一般規定に従い、権利能力を取得する。'
+  - '宗教団体は、これまで公法上の団体であった限り、引き続き公法上の団体である。その他の宗教団体には、その組織のあり方および構成員の数により永続することが確実と認められる場合には、その申請に基づき、同一の権利が与えられなければならない。このような公法上の宗教団体が複数集まって一つの連合を結成するときは、その連合もまた、公法上の団体である。'
+  - '公法上の団体である宗教団体は、州の法の規定の定めるところにより、一般の租税台帳に基づいて、租税を徴収する権利を有する。'
+  - '一つの世界観を共同で育むことを任務とする結社は、宗教団体と同等に扱われる。'
+  - 'これらの規定の実施のためにさらに規律を必要とする限り、その規律は、州の立法の任務とする。'
+osakaText:
+  - '国教会は、存在せえへん。'
+  - '宗教団体をつくる自由は、保障されるんやで。国の領域の中で宗教団体どうしが結びつくことには、どんな制限もかからへん。'
+  - 'どの宗教団体も、すべての人に適用される法律の制限の中で、自分たちの事務を独立して決めて、管理するんや。宗教団体は、国家や市町村の関与を受けんと、その職を授けるんやで。'
+  - '宗教団体は、民法の一般の決まりに従って、権利能力を取得するんや。'
+  - '宗教団体は、これまで公法上の団体やった限りで、引き続き公法上の団体やで。ほかの宗教団体にも、組織のあり方と構成員の数から見て、長く続くことが確かやと認められる場合には、その申請に基づいて、同じ権利を与えなあかん。こういう公法上の宗教団体がいくつか集まって一つの連合をつくったら、その連合もまた、公法上の団体なんや。'
+  - '公法上の団体になってる宗教団体は、州の法の決まりが定めるところにより、一般の租税台帳に基づいて、租税を徴収する権利を持ってるんやで。'
+  - '一つの世界観をいっしょに育むことを務めにしてる結社は、宗教団体と同じに扱われるんや。'
+  - 'これらの決まりを実施するのに、さらに決まりが要る限り、それを定めるのは州の立法の仕事やで。'
+commentary:
+  - '国家と宗教団体の関係を、八つの項で定めた条文です。国家が公式の教会として特別に扱う国教会は置かず（第1項）、宗教団体をつくる自由と、国の領域内で団体どうしが結びつく自由を保障します（第2項）。どの団体も、すべての人に適用される法律の範囲内で自分たちの事務を決め、聖職者などの職も国家や市町村の関与なしに授けます（第3項）。君主が領内のプロテスタント教会の長を兼ねる仕組みは、これで終わったとされています。'
+  - 'ただし、国家と宗教のつながりをすべて断ったわけではありません。宗教団体は民法に従って権利能力（自分の名で財産を持ち、契約を結べる資格）を得られます（第4項）。さらに、これまで公法上の団体だった宗教団体は、その地位を保ちます。ほかの宗教団体にも、組織のあり方と構成員の数から永続が確実と認められれば、申請に基づいて同じ権利を与えなければなりません。こうした公法上の宗教団体がつくる連合も、公法上の団体になります（第5項）。'
+  - '例えば、Iさんたちの宗教団体が申請してこの条件を満たせば、古くからの教会と同じように、州の法の定めに従って租税を徴収できます（第6項）。今のドイツの教会税は、この項を土台にしています。宗教ではなく、一つの世界観を共に育む結社も同等に扱われ（第7項）、必要な細目は州の立法が定めます（第8項）。'
+  - '日本国憲法第20条は、宗教団体が国から特権を受けることを禁じています。国教会をなくしながら公法上の地位と税の権利を残したこの条とは、距離の取り方が違います。この条は、今のドイツの憲法にあたるドイツ基本法の第140条により、現在も効力があります。'
+commentaryOsaka:
+  - '町に花の会がいくつかあって、その一つにだけ「町の公式の会」という札がかかってた。ある日、町がその札を外した。第1項の「国教会は、存在せえへん」は、この札外しなんや。町を国家、花の会を宗教団体やと思うて、続きを聞いてな。おもしろいのはここからで、町は札は外したけど、その会が昔から預かってた公の倉庫の鍵までは取り上げへんかった。鍵にあたるんが、「公法上の団体」いう地位やねん。'
+  - 'そしたら、Iさんが始めた新しい会はどうなるんやろ。会のしくみと人数から見て、長う続くことが確かやと認められたら、申し出に応じて同じ鍵を渡さなあかん。「渡してもええ」やないところが大事なんやで。鍵のある会は、州の決まりに沿って、公の税の台帳をもとに税を集めることもできるし、鍵のある会どうしで連合をつくったら、その連合も鍵を持てる。鍵のない会も、民法の普通の決まりに従うたら、会の名前で物を持ったり約束したりできるようになる。会をつくるのも、町の中でよその会と結びつくのも自由や。宗教やのうて、一つの世界観をいっしょに育てる集まりも、同じ扱いなんよ。'
+  - '会の中のことは、会が決める。Dさんを世話役に選ぶのに、町のお許しはいらへん。けど、みんなにかかる法律の枠は、花の会にもかかってるし、細かい決まりが要るときは州が立法で定める。こうして読むと、国家と宗教をすっぱり切り離したんでもなければ、一つだけをひいきするんでもないんやね。「離れて暮らすけど、知らんぷりはせえへん」みたいな、なかなか手のかかる間柄やなあ。'

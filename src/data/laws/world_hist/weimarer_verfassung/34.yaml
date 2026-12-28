@@ -2,7 +2,23 @@ article: 34
 title: 第34条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Der Reichstag hat das Recht und auf Antrag von einem Fünftel seiner Mitglieder die Pflicht, Untersuchungsausschüsse einzusetzen. Diese Ausschüsse erheben in öffentlicher Verhandlung die Beweise, die sie oder die Antragsteller für erforderlich erachten. Die Öffentlichkeit kann vom Untersuchungsausschuß mit Zweidrittelmehrheit ausgeschlossen werden. Die Geschäftsordnung regelt das Verfahren des Ausschusses und bestimmt die Zahl seiner Mitglieder.'
+  - 'Die Gerichte und Verwaltungsbehörden sind verpflichtet, dem Ersuchen dieser Ausschüsse um Beweiserhebungen Folge zu leisten; die Akten der Behörden sind ihnen auf Verlangen vorzulegen.'
+  - 'Auf die Erhebungen der Ausschüsse und der von ihnen ersuchten Behörden finden die Vorschriften der Strafprozeßordnung sinngemäße Anwendung, doch bleibt das Brief-, Post-, Telegraphen- und Fernsprechgeheimnis unberührt.'
+originalTextJapanese:
+  - '国会は、調査委員会を設置する権利を有し、その議員の5分の1の申立てがあるときは、その義務を負う。調査委員会は、自らまたは申立人が必要と認める証拠を、公開の審理において収集する。公開は、調査委員会が3分の2の多数で排除することができる。議事規則は、委員会の手続を規律し、その委員の数を定める。'
+  - '裁判所および行政官庁は、証拠収集についてのこれらの委員会の要請に応ずる義務を負う。官庁の記録は、要求があるときは、これらの委員会に提出されなければならない。'
+  - '委員会およびその要請を受けた官庁が行う証拠収集については、刑事訴訟法の規定が準用される。ただし、信書、郵便、電信および電話の秘密は、影響を受けない。'
+osakaText:
+  - '国会は、調査委員会を置く権利を持ってて、議員の5分の1の申立てがあったら、置く義務を負うんや。調査委員会は、自分たちか申立人が必要やと考える証拠を、公開の審理で集めるで。公開は、調査委員会が3分の2の多数でやめることができる。議事規則は、委員会の手続を定めて、委員の数を決めるんや。'
+  - '裁判所と行政官庁は、証拠集めについてのこれらの委員会の要請に応じる義務を負うで。官庁の記録は、求められたら、これらの委員会に出さなあかん。'
+  - '委員会と、その要請を受けた官庁が証拠を集めるときは、刑事訴訟法の規定が準用されるんや。ただし、信書、郵便、電信、電話の秘密は、影響を受けへん。'
+commentary:
+  - '国会には、事実を自分で調べるための調査委員会を置く権利があります。議員の5分の1が申し立てたときは、権利にとどまらず、置く義務になります。証拠は原則として公開の場で集め、公開をやめるには委員会の3分の2の多数が必要です。'
+  - '裁判所と役所は委員会の求めに応じる義務があり、役所の記録も、求められれば出さなければなりません。証拠集めには刑事訴訟法の規定が準用されます。準用とは、似た場面に、必要な読み替えをして当てはめることです。ただし、手紙、郵便、電信、電話の秘密には影響が及びません。委員会の手続と委員の数は、国会の議事規則で決めます。'
+  - '例えば、議員が400人いる国会で、80人が、ある役所のお金の使い方を調べるよう申し立てたとします。残りの320人が反対しても、国会は委員会を置く義務を負います。申し立てた側が必要と考える証拠も集められるので、少数派が調査の入り口を開けられる仕組みです。今のドイツの憲法にあたるドイツ基本法第44条にも同じ仕組みがありますが、必要な数は4分の1です。'
+  - '公開の調査は、使われ方しだいで別の働きもします。憲法が施行されて間もない1919年11月、国民議会の調査委員会で、軍人のヒンデンブルクは、あるイギリスの将軍の言葉だとして、「ドイツ軍は背後から刺された」と証言しました。敗戦の責任を政治家などに押しつける作り話は、その前からありましたが、この証言でいっそう広まったのです。'
+commentaryOsaka:
+  - '5人に1人が「調べよう」と言うたら、あとの4人が首を横に振っても、調べる場を作らなあかん。国会は調査委員会を置く権利を持ってるんやけど、議員の5分の1が申し立てたら、それが「置かなあかん」に変わるんよ。多いほうが勝つのが国会のいつものやり方やのに、第34条はそこをひっくり返してるねん。おもしろいやろ？'
+  - 'お祭りの帳面の数字が、どうも合わへんとするね。25人の役員のうち、「ちゃんと見せてほしい」と言うてるのはUさんら5人だけ。あとの20人は「まあ、ええやんか」と言うてる。もし多数決やったら、帳面は棚にしもたまま終わりや。けど5分の1に届いてるから、調べる会を開かなあかん。Uさんらが「これも見たい」と言うた証拠も集めるし、話はみんなの前で聞く。帳面を預かるMさんも、求められたら出さなあかんのやで。国会やったら、役所の記録がこの帳面にあたるし、裁判所も役所も、証拠集めの求めに応じる義務があるんや。公開をやめるには、委員会の3分の2の多数がいる。'
+  - '調べる力がこれだけ強いと、どこかで線を引かなあかんやろ。集め方は刑事訴訟法の決まりに合わせること。それから、手紙や郵便、電信、電話の秘密はそのまま守ること。Mさんに帳面は出してもろても、Mさんあての手紙の封までは切られへん、というわけや。調べてほしい人が少ないときほど、調べる仕組みが大事になる。調べられたら困る人の多い話ほど、「調べよう」の声は小さくなりがちやからね。'

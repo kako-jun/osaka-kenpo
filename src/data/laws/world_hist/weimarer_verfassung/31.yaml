@@ -2,7 +2,26 @@ article: 31
 title: 第31条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Bei dem Reichstag wird ein Wahlprüfungsgericht gebildet. Es entscheidet auch über die Frage, ob ein Abgeordneter die Mitgliedschaft verloren hat.'
+  - 'Das Wahlprüfungsgericht besteht aus Mitgliedern des Reichstags, die dieser für die Wahlperiode wählt, und aus Mitgliedern des Reichsverwaltungsgerichts, die der Reichspräsident auf Vorschlag des Präsidiums dieses Gerichts bestellt.'
+  - 'Das Wahlprüfungsgericht erkennt auf Grund öffentlicher mündlicher Verhandlung durch drei Mitglieder des Reichstags und zwei richterliche Mitglieder.'
+  - 'Außerhalb der Verhandlungen vor dem Wahlprüfungsgerichte wird das Verfahren von einem Reichsbeauftragten geführt, den der Reichspräsident ernennt. Im übrigen wird das Verfahren von dem Wahlprüfungsgerichte geregelt.'
+originalTextJapanese:
+  - '国会に、選挙審査裁判所を置く。選挙審査裁判所は、議員がその資格を喪失したか否かの問題についても決定する。'
+  - '選挙審査裁判所は、国会が議員の任期について選出する国会議員、および大統領が国の行政裁判所の幹部会の提案に基づいて任命する同裁判所の構成員から成る。'
+  - '選挙審査裁判所は、公開の口頭審理に基づき、国会議員3人および裁判官である構成員2人により裁判する。'
+  - '選挙審査裁判所における審理の場以外では、手続は、大統領が任命する国の受託者により進められる。その他の点については、手続は、選挙審査裁判所により規律される。'
+osakaText:
+  - '国会に、選挙審査裁判所を置くんや。この裁判所は、議員がその資格を失ったかどうかの問題についても決定するで。'
+  - '選挙審査裁判所は、国会が議員の任期について選ぶ国会議員と、大統領が国の行政裁判所の幹部会の提案に基づいて任命する、その行政裁判所の構成員とからできてるんや。'
+  - '選挙審査裁判所は、公開の口頭審理に基づいて、国会議員3人と、裁判官である構成員2人とで裁判するんやで。'
+  - '選挙審査裁判所での審理の場のほかでは、手続は、大統領が任命する国の受託者が進めるねん。そのほかの点については、手続は、選挙審査裁判所が定めるんや。'
+commentary:
+  - '国会の選挙が正しく行われたかどうかと、議員が資格を失ったかどうかを判断する、選挙審査裁判所を国会に置く条文です。国会議員3人と裁判官2人の合わせて5人が、公開の口頭審理を開いて裁判します。'
+  - '国会議員のほうは、国会が議員の任期について選びます。裁判官のほうは、国の行政裁判所の構成員から、その裁判所の幹部会の提案に基づいて大統領が任命します。審理の場以外で手続を進めるのは、大統領が任命する「国の受託者」です。そのほかの手続のことは、選挙審査裁判所が定めます。なお、国の行政裁判所はまだ作られていなかったので、できるまでの間はライヒ裁判所が代わりを務めました（第166条）。'
+  - '例えば、議員のKさんについて、当選したあとに議員の資格を失ったのではないかという疑いが出たとします。受託者のIさんが必要な手続を進め、そのうえで5人が公開の場で双方の言い分を聴き、Kさんが議員のままかどうかを決めます。'
+  - 'この仕事をだれに任せるかは、国や時代によって違います。日本国憲法第55条では、議員の資格をめぐる争いは、それぞれの議院が自分で裁判します。今のドイツの憲法にあたるドイツ基本法第41条では、選挙の審査は連邦議会の仕事で、その決定に対しては連邦憲法裁判所に異議を申し立てることができます。ワイマール憲法は、議員と裁判官が同じ席に着く形を選びました。'
+commentaryOsaka:
+  - '投票箱を開けたら、投票した人の数より、札が1枚多い。町内会の役員選びでこんなことが起きたら、だれに確かめてもろたらええんやろ。当選した役員だけで調べたら、「身内で丸めたんとちゃう？」と言われそうや。かというて、よその人だけに任せたら、町の事情を分かってもらえるか心もとない。'
+  - 'ワイマール憲法の答えは、両方に座ってもらう、やったんよ。国会が選んだ国会議員が3人。それに、国の行政裁判所の幹部会が提案して、大統領が任命した、その裁判所の裁判官が2人。この5人が、公開の場で話を聴いて裁判する。選挙のことだけやのうて、議員が途中で資格を失ったかどうかも、ここで決めるんやで。下ごしらえをする人も別にいてる。審理の場のほかで手続を進めるのは、大統領が任命する国の受託者。町内会で言うたら、一軒ずつ話を聞いて回って、当日の机に書類をそろえとくIさんやね。'
+  - '3対2、という数も、じっと見てたら味わいがあるんよ。議員のほうが1人多い。けど、議員どうしの意見が割れたら、裁判官の2人がどっちにつくかで結論が変わる。自分らのことを自分らで決めたい気持ちと、自分らだけで決めたらあかんという気持ち。その両方を、5つの椅子に分けて座らせてあるように見えへん？'

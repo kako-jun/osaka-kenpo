@@ -2,7 +2,23 @@ article: 94
 title: 第94条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Hat das Reich die dem allgemeinen Verkehre dienenden Eisenbahnen eines bestimmten Gebiets in seine Verwaltung übernommen, so können innerhalb dieses Gebiets neue, dem allgemeinen Verkehre dienende Eisenbahnen nur vom Reiche oder mit seiner Zustimmung gebaut werden. Berührt der Bau neuer oder die Veränderung bestehender Reichseisenbahnanlagen den Geschäftsbereich der Landespolizei, so hat die Reichseisenbahnverwaltung vor der Entscheidung die Landesbehörden anzuhören.'
+  - 'Wo das Reich die Eisenbahnen noch nicht in seine Verwaltung übernommen hat, kann es für den allgemeinen Verkehr oder die Landesverteidigung als notwendig erachtete Eisenbahnen kraft Reichsgesetzes auch gegen den Widerspruch der Länder, deren Gebiet durchschnitten wird, jedoch unbeschadet der Landeshoheitsrechte, für eigene Rechnung anlegen oder den Bau einem anderen zur Ausführung überlassen, nötigenfalls unter Verleihung des Enteignungsrechts.'
+  - 'Jede Eisenbahnverwaltung muß sich den Anschluß anderer Bahnen auf deren Kosten gefallen lassen.'
+originalTextJapanese:
+  - '国が、特定の地域の一般交通の用に供する鉄道を自己の管理に引き受けた場合には、その地域内においては、一般交通の用に供する新たな鉄道は、国により、または国の同意を得てのみ、建設することができる。国の鉄道施設の新設または既存の国の鉄道施設の変更が州の警察の所管に関わる場合には、国の鉄道行政機関は、決定の前に、州の官庁の意見を聴かなければならない。'
+  - '国が鉄道をまだ自己の管理に引き受けていない所では、国は、一般交通または国土の防衛のために必要と認める鉄道を、国の法律により、その領域を鉄道が横切ることになる州の反対があっても、ただし州の高権を妨げることなく、自己の計算で敷設し、またはその建設の実施を他の者に委ね、必要な場合にはその者に収用権を付与することができる。'
+  - 'すべての鉄道行政機関は、他の鉄道が、その鉄道の費用で接続することを受け入れなければならない。'
+osakaText:
+  - '国が、ある地域の、一般の交通に使われる鉄道を自分の管理に引き受けたときは、その地域の中では、一般の交通に使う新しい鉄道は、国が建設するか、国の同意を得て建設するか、そのどちらかでしかでけへん。国の鉄道施設を新しく作ることや、今ある国の鉄道施設を変えることが、州の警察の所管に関わるときは、国の鉄道行政機関は、決定の前に、州の官庁の意見を聴かなあかんで。'
+  - '国がまだ鉄道を自分の管理に引き受けてへん所では、国は、一般の交通か国土の防衛のために必要やと認める鉄道を、国の法律によって、自己の計算で敷設することも、その建設の実施をほかの者に任せることもできる。その鉄道が領域を横切ることになる州の反対があっても、できるんや。ただし、州の高権を妨げたらあかん。ほかの者に任せるときは、必要な場合には、その者に収用権を与えることもできるんやで。'
+  - '鉄道行政機関はどこも、ほかの鉄道が接続してくるのを、受け入れなあかん。費用は、その接続してくる鉄道の負担や。'
+commentary:
+  - '新しい鉄道をだれがどう作れるかを定めた条文です。国が鉄道の管理を引き受けた地域では、一般の交通に使う新しい鉄道は、国が作るか、国の同意を得て作るかのどちらかに限られます。国の鉄道施設の新設や変更が州の警察の所管に関わるときは、決定の前に州の官庁の意見を聴かなければなりません。'
+  - '国がまだ引き受けていない所でも、国は、一般の交通か国土の防衛に必要と認める鉄道を、国の法律によって作ることができます。線路が通る州が反対しても可能ですが、州の高権（公の立場で持つ権限）を妨げることはできません。「自己の計算で」とは、費用も結果も自分で引き受けて、という意味です。建設を他の者に任せ、必要な場合に収用権を与えることもできます。'
+  - 'また、どの鉄道も、他の鉄道が線路をつなぐことを受け入れなければなりません。例えば、小さな町の鉄道が大きな路線につなぎたいと求めたとき、相手は接続を拒めませんが、費用を払うのは町の鉄道のほうです。'
+  - '第97条第4項は、水路どうしの接続や、水路と鉄道の連絡についても、同じような義務を定めています。'
+commentaryOsaka:
+  - '「こっちの線路には、つながんといて」。鉄道どうしで、それは言われへんことになってるんや。ほかの鉄道が接続してきたら、受け入れなあかん。そのかわり、費用はつなぐ側が持つ。屋根のある商店街に、隣の路地のGさんが「雨の日も歩けるように、ひさしを延ばしてつなぎたいんです」と言うてきたようなもんやね。商店街のYさんは断られへん。けど、ひさしの代金はGさんの払いや。'
+  - 'では、新しい線路を引く話はどうやろ。分かれ目は、国がその地域の鉄道をもう引き受けたかどうか。引き受けた地域やったら、一般の交通に使う新しい鉄道は、国が作るか、国の同意を得て作るか、どちらかだけ。まだの所では、一般の交通か国土の防衛に必要やと国が認めた鉄道を、国の法律で通すことができる。線路が横切る州が反対しても、や。国が自分の費用と責任で敷いてもええし、だれかに建設を任せて、必要なら収用権、つまり土地なんかを強制的に手に入れる権利を渡すこともできるんやで。'
+  - '反対されても通せるって、ずいぶん強い力やろ。そのそばに、小さな重しがいくつか置いてあるんよ。国の法律によること。州の高権を妨げへんこと。それから、国の鉄道施設を新しく造ったり、今あるのを変えたりするのが州の警察の受け持ちに関わるときは、決める前に州の官庁の意見を聴くこと。「聴く」は「従う」とはちがう。でも、決まってから知らされるのとも、ぜんぜんちがうもんね。'

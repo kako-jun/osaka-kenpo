@@ -2,7 +2,23 @@ article: 15
 title: 第15条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Die Reichsregierung übt die Aufsicht in den Angelegenheiten aus, in denen dem Reiche das Recht der Gesetzgebung zusteht.'
+  - 'Soweit die Reichsgesetze von den Landesbehörden auszuführen sind, kann die Reichsregierung allgemeine Anweisungen erlassen. Sie ist ermächtigt, zur Überwachung der Ausführung der Reichsgesetze zu den Landeszentralbehörden und mit ihrer Zustimmung zu den unteren Behörden Beauftragte zu entsenden.'
+  - 'Die Landesregierungen sind verpflichtet, auf Ersuchen der Reichsregierung Mängel, die bei der Ausführung der Reichsgesetze hervorgetreten sind, zu beseitigen. Bei Meinungsverschiedenheiten kann sowohl die Reichsregierung als die Landesregierung die Entscheidung des Staatsgerichtshofs anrufen, falls nicht durch Reichsgesetz ein anderes Gericht bestimmt ist.'
+originalTextJapanese:
+  - '国の政府は、国が立法権を有する事項について監督を行う。'
+  - '国の法律が州の官庁により執行されるべき限りにおいて、国の政府は、一般的な指示を発することができる。国の政府は、国の法律の執行を監視するため、州の中央官庁に、およびその同意を得て下級官庁に、委員を派遣する権限を有する。'
+  - '州政府は、国の政府の要請により、国の法律の執行に際して明らかになった欠陥を除去する義務を負う。意見の相違があるときは、国の法律により他の裁判所が定められていない限り、国の政府も州政府も、国事裁判所の裁判を求めることができる。'
+osakaText:
+  - '国の政府は、国が立法権を持ってる事項について、監督を行うんや。'
+  - '国の法律が州の官庁によって執行されることになってる限りで、国の政府は、一般的な指示を出すことができる。国の政府は、国の法律の執行を監視するために、州の中央官庁に、そしてその同意を得て下級の官庁に、委員を送る権限を持ってるんやで。'
+  - '州政府は、国の政府から要請があったら、国の法律の執行のなかで明らかになった欠陥を取り除く義務を負うんや。意見の違いがあるときは、国の法律でほかの裁判所が定められてへん限り、国の政府も州政府も、国事裁判所の裁判を求めることができる。'
+commentary:
+  - '州の官庁が国の法律を執行するとき、国の政府がどのように監督できるかを定めた条文です。監督が及ぶのは、国が立法権を持つ事項です。'
+  - '国の政府にできることは、大きく三つあります。一つ目は、一般的な指示を出すことです。二つ目は、執行を監視するために委員を派遣することです。州の中央官庁には直接派遣できますが、その下の官庁に派遣するには、中央官庁の同意が要ります。三つ目は、執行の中で明らかになった欠陥を除くよう求めることで、求められた州政府は、これに応じる義務を負います。'
+  - '例えば、国の法律で決めた届け出の処理が、ある州だけ大きく遅れていると分かったとします。国の政府は州政府に改善を求められますが、州政府が「法律の読み方が違う」と考えれば、争いになります。その場合は、国の政府からも州政府からも、国事裁判所に裁判を求めることができます。国の法律がほかの裁判所を定めていれば、そちらになります。'
+  - '今のドイツの憲法にあたるドイツ基本法も、第84条によく似た監督の仕組みを置いています。ただし、下級の官庁への委員の派遣は、州の官庁が同意を拒んでも、連邦参議院の同意があれば認められる形になっています。'
+commentaryOsaka:
+  - '任せたあと、どれくらい見に行ってええもんなんやろ。しょっちゅうのぞきこまれたら、任されたほうも落ち着かへん。国の法律を州の官庁に動かしてもらうときの、そのさじ加減を決めてるのがこの条なんや。国の政府が監督するのは、国が立法権を持ってる事項についてやで。'
+  - '保健委員会が「手洗い場の石けんを切らさへんこと」と決めて、補充は各クラスに任せたとするやん。委員長のNさんは、まず全部のクラスに「週に一回は残りを見てな」と一般的な指示を出せる。それから、ちゃんとできてるか見る人を送ることもできる。クラス代表のZさんの所へは、そのまま送ってええねん。けど、その先の班の所まで行かせるんやったら、Zさんの「ええよ」が要るんよ。国の政府が送る委員も、州の中央官庁まではまっすぐ行けて、下級の官庁へは中央官庁の同意をもろてから、という順番なんやで。'
+  - '見てみたら、石けん入れがずっと空っぽやった。こういう欠陥が分かって、国の政府から求められたら、州政府は直さなあかん。ここは義務や。けど、州政府が「それはちがうと思う」と考えることもあるやろ？そのときは国事裁判所（国の法律がほかの裁判所を決めてたら、そっち）に裁判を求められる。国の政府からでも、州政府からでもええ。見に行く側だけやのうて、見に来られる側にも同じとびらがあいてる。監督いうても、言われっぱなしとはちがうんやね。'
