@@ -30,6 +30,14 @@ export const lawsMetadata: LawsMetadata = {
       icon: '🍚',
       laws: [
         {
+          id: 'weimarer_verfassung',
+          shortName: 'ワイマール憲法',
+          path: '/law/world_hist/weimarer_verfassung',
+          status: 'available',
+          year: 1919,
+          badge: '生活保障や！',
+        },
+        {
           id: 'hammurabi_code',
           shortName: 'ハンムラビ法典',
           path: '/law/world_hist/hammurabi_code',
@@ -348,7 +356,7 @@ export const lawsMetadata: LawsMetadata = {
           id: 'weimarer_verfassung',
           shortName: 'ワイマール憲法',
           path: '/law/world_hist/weimarer_verfassung',
-          status: 'preparing',
+          status: 'available',
           year: 1919,
           badge: '生活保障や！',
         },

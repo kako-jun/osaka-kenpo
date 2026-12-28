@@ -2,7 +2,23 @@ article: 149
 title: 第149条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Der Religionsunterricht ist ordentliches Lehrfach der Schulen mit Ausnahme der bekenntnisfreien (weltlichen) Schulen. Seine Erteilung wird im Rahmen der Schulgesetzgebung geregelt. Der Religionsunterricht wird in Übereinstimmung mit den Grundsätzen der betreffenden Religionsgesellschaft unbeschadet des Aufsichtsrechts des Staates erteilt.'
+  - 'Die Erteilung religiösen Unterrichts und die Vornahme kirchlicher Verrichtungen bleibt der Willenserklärung der Lehrer, die Teilnahme an religiösen Unterrichtsfächern und an kirchlichen Feiern und Handlungen der Willenserklärung desjenigen überlassen, der über die religiöse Erziehung des Kindes zu bestimmen hat.'
+  - 'Die theologischen Fakultäten an den Hochschulen bleiben erhalten.'
+originalTextJapanese:
+  - '宗教教育は、無宗派の（世俗の）学校を除き、学校の正規の教科である。その実施は、学校に関する立法の枠内で規律される。宗教教育は、国家の監督権を妨げることなく、当該宗教団体の原則に従って行われる。'
+  - '宗教の授業を行うことおよび教会の務めを行うことは、教員の意思表示に委ねられ、宗教の教科への参加ならびに教会の祝祭および儀式への参加は、子の宗教上の養育について決定する権限を有する者の意思表示に委ねられる。'
+  - '大学の神学部は、存続する。'
+osakaText:
+  - '宗教教育は、無宗派の（世俗の）学校を除いて、学校の正規の教科なんや。その実施は、学校についての立法の枠の中で規律される。宗教教育は、国家の監督権を妨げることなく、その宗教団体の原則に従って行われるんやで。'
+  - '宗教の授業をすることと、教会の務めをすることは、教員の意思表示にゆだねられる。宗教の教科に参加することと、教会のお祝いや儀式に参加することは、子どもの宗教上の養育について決める権限を持ってる人の意思表示にゆだねられるんや。'
+  - '大学の神学部は、存続するで。'
+commentary:
+  - '宗教教育は、無宗派の学校を除いて、学校の正規の教科とされます。教える内容は宗教団体の原則に従いますが、国家の監督権は残ります。どのように実施するかは、学校に関する立法の枠内で決められます。'
+  - '「正規の教科」とは、希望者のための課外活動ではなく、学校の本来の科目だという意味です。しかし、強制はされません。宗教の授業や教会の務めを行うかどうかは教員の意思に、宗教の教科や教会の祝祭、儀式に参加するかどうかは、子の宗教上の養育について決める権限を持つ人の意思に委ねられます。'
+  - '例えば、教員のMさんが、自分の信条から宗教の授業は受け持てないと申し出れば、学校は無理に担当させることができません。生徒のFさんについて、養育の権限を持つ親が参加させないと決めれば、Fさんは授業に出ません。決めるのは、条文の上ではFさん本人ではなく親です。'
+  - '第3項は、大学の神学部を存続させています。第137条が国教会は存在しないと定めていることと並べると、国家と教会を分けたうえで、学校や大学の神学部では関わりを保つという組み立てが見えてきます。今のドイツの憲法にあたるドイツ基本法も、第7条で、宗教教育を無宗派学校を除く公立学校の正規の教科とし、教師に意思に反して教える義務を負わせてはならないとしています。'
+commentaryOsaka:
+  - '正規の教科やのに、出るか出えへんかは選べる。なんや、不思議な科目やと思わへん？宗教教育は、無宗派の学校を除いたら、学校のちゃんとした教科なんや。それでいて、教える先生の側にも、受ける子どもの側にも、「やめときます」と言える道が残してあるねん。'
+  - '教会のお祝いで、子どもらが歌を歌うとするやろ。先生のMさんに「オルガンをお願い」と声がかかっても、引き受けるかどうかはMさんしだい。生徒のFさんが歌に誘われたら、出るかどうかは、Fさんの宗教上の育て方を決める人、たとえばお母さんが決めるんや。Fさん本人やのうて、というところは見落とさんといてな。教室の授業でも、これは同じ。ただし、教える中身となると、Mさんの好みでもお母さんの好みでもなくて、その宗教団体の原則に従うんやで。国家は監督する権利を持ったまま見てるし、どう行うかは学校の法律の枠の中で決まるんよ。'
+  - '席は用意する。けど、無理に座らせることはせえへん。そう読んだら、はじめの不思議も、すっとほどけてくるんよね。信じることの話は、いやいや話しても、いやいや聞いても、心までは届かへんもん。第137条には、国教会は存在しない、とある。それでも学校では宗教団体と国家が顔を合わせるし、大学の神学部も存続する。きっぱり分けるとこと、いっしょにやるとこを、条ごとに決めていってるんやね。'

@@ -2,7 +2,26 @@ article: 155
 title: 第155条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Die Verteilung und Nutzung des Bodens wird von Staats wegen in einer Weise überwacht, die Mißbrauch verhütet und dem Ziele zustrebt, jedem Deutschen eine gesunde Wohnung und allen deutschen Familien, besonders den kinderreichen, eine ihren Bedürfnissen entsprechende Wohn- und Wirtschaftsheimstätte zu sichern. Kriegsteilnehmer sind bei dem zu schaffenden Heimstättenrecht besonders zu berücksichtigen.'
+  - 'Grundbesitz, dessen Erwerb zur Befriedigung des Wohnungsbedürfnisses, zur Förderung der Siedlung und Urbarmachung oder zur Hebung der Landwirtschaft nötig ist, kann enteignet werden. Die Fideikommisse sind aufzulösen.'
+  - 'Die Bearbeitung und Ausnutzung des Bodens ist eine Pflicht des Grundbesitzers gegenüber der Gemeinschaft. Die Wertsteigerung des Bodens, die ohne eine Arbeits- oder Kapitalaufwendung auf das Grundstück entsteht, ist für die Gesamtheit nutzbar zu machen.'
+  - 'Alle Bodenschätze und alle wirtschaftlich nutzbaren Naturkräfte stehen unter Aufsicht des Staates. Private Regale sind im Wege der Gesetzgebung auf den Staat zu überführen.'
+originalTextJapanese:
+  - '土地の配分および利用は、濫用を防止し、かつ、すべてのドイツ人に健康な住居を、すべてのドイツの家族、特に子の多い家族に、その必要に応じた住居および生計のための家産地を確保するという目標を目指す方法で、国家により監督される。新たに設けられる家産地の法においては、戦争に従軍した者が特に考慮されなければならない。'
+  - '住居の需要を満たすため、入植および開墾を促進するため、または農業を振興するために、その取得が必要である土地は、収用することができる。家族世襲財産（フィデイコミス）は、解消されなければならない。'
+  - '土地を耕作し、十分に利用することは、共同体に対する土地所有者の義務である。労働または資本を投じることなく土地に生じる価値の増加は、全体のために役立てられなければならない。'
+  - 'すべての地下資源およびすべての経済的に利用可能な自然力は、国家の監督の下にある。私人の特権（レガーリエン）は、立法により、国家に移されなければならない。'
+osakaText:
+  - '土地の配分と利用は、国家が監督するんや。その監督は、濫用を防いで、しかも、すべてのドイツ人に健康な住居を、すべてのドイツの家族、とくに子どもの多い家族に、その必要に合うた住居と生計のための家産地を確保する、という目標を目指すやり方でするんやで。新しくつくられる家産地の法では、戦争に従軍した人のことを、とくに考えに入れなあかん。'
+  - '住居の需要を満たすため、入植と開墾を促進するため、または農業を振興するために、手に入れることが必要な土地は、収用することができる。家族世襲財産（フィデイコミス）は、解消せなあかんのや。'
+  - '土地を耕して、十分に利用することは、共同体に対する土地所有者の義務やねん。労働も資本も投じんと土地に生まれる価値の増加は、全体のために役立てなあかん。'
+  - 'すべての地下資源と、経済的に利用できるすべての自然力は、国家の監督のもとにあるんや。私人の特権（レガーリエン）は、立法によって、国家に移さなあかんのやで。'
+commentary:
+  - '土地をだれのために、どう使うかを定めた条文です。国家は土地の配分と利用を監督し、濫用を防ぎながら、すべてのドイツ人に健康な住居を、子の多い家族をはじめとするすべてのドイツの家族に、住まいと暮らしの土台を確保することを目指します。新しく設ける家産地の法では、戦争に従軍した人を特に考慮することも求めています。'
+  - '土地の所有者は、土地を耕し、十分に利用する義務を共同体に対して負います。住居、入植や開墾、農業のために必要な土地は、収用することができます。貴族などが土地を分けず売らずに一族で受けつぐ「家族世襲財産」は解消し、鉱山などを使う、もとは君主のものだった「私人の特権」は、立法によって国家に移さなければなりません。地下資源と、経済的に利用できる自然力も、国家の監督の下に置かれます。'
+  - '例えば、Tさんが町外れに空き地を持っていて、近くに駅ができたために値段が何倍にもなったとします。Tさんは手も加えず、お金もかけていません。第3項によれば、このような値上がりの分は、Tさん一人のものにせず、全体のために役立てなければなりません。'
+  - '「家産地」は、家族の住まいと生計を支えるための家と土地のことです。1920年5月には、家と菜園を持てるようにする家産地の法律ができました。一方、家族世襲財産の解消は各州で進んだものの終わらず、1938年の法律でまとめて廃止されています。'
+commentaryOsaka:
+  - '家の建ってる地面も、畑も、山の下の鉱石も、川の流れの力も。第155条は、足もとのものをまるごと引き受けてるんよ。土地の配り方と使い方を国家が監督して、すべてのドイツ人に健康な住まいを、すべてのドイツの家族に、とくに子どもの多い家族に、必要に合うた、暮らしの土台になる家と土地を、という目標に向かう。新しくつくる家産地の法では、戦争に行った人のことも、とくに考えに入れなあかんのやで。'
+  - '市民の絵を飾る展覧会で、美術館の壁を分けたとしよか。Tさんは広い壁を押さえたまま、一枚も掛けてへん。絵を抱えたXさんは、廊下で待ってるねん。土地やったら、耕して十分に使うのは、共同体に対する持ち主の義務。住まいや、入植と開墾、農業のために必要な土地は、収用することもできるんや。そうこうしてるうちに、新しい入口がTさんの壁の横にできて、そこがいちばん目立つ場所になってしもた。釘の一本も打ってへんのに。土地でこんなふうに、労働も資本もかけんと上がった値打ちは、全体のために役立てなあかんのやて。'
+  - 'ほかにも片づけものがあるんよ。一族で土地を分けも売りもせんと受け継ぐ家族世襲財産は、解消。もとは君主の権利やった、鉱山なんかを使う私人の特権は、立法で国家に移す。地下資源と、使える自然の力は、ぜんぶ国家の監督のもと。とはいえ、書いたらすぐ片づくわけでもなくて、家族世襲財産がまとめて廃止されたんは1938年の法律やった。壁も土地も、足りへんからいうて増やされへん。先に座った人と、後から来た人。そのあいだに立つ人が、どうしてもいるんよ。'

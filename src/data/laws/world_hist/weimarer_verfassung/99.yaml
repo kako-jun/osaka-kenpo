@@ -2,7 +2,32 @@ article: 99
 title: 第99条
 titleOsaka: ''
 originalText:
-  - 【ここに原文を入力してください】
-osakaText: []
-commentary: []
-commentaryOsaka: []
+  - 'Auf natürlichen Wasserstraßen dürfen Abgaben nur für solche Werke, Einrichtungen und sonstige Anstalten erhoben werden, die zur Erleichterung des Verkehrs bestimmt sind. Sie dürfen bei staatlichen und kommunalen Anstalten die zur Herstellung und Unterhaltung erforderlichen Kosten nicht übersteigen. Die Herstellungs- und Unterhaltungskosten für Anstalten, die nicht ausschließlich zur Erleichterung des Verkehrs, sondern auch zur Förderung anderer Zwecke bestimmt sind, dürfen nur zu einem verhältnismäßigen Anteil durch Schiffahrtsabgaben aufgebracht werden. Als Herstellungskosten gelten die Zinsen und Tilgungsbeträge für die aufgewandten Mittel.'
+  - 'Die Vorschriften des vorstehenden Absatzes finden Anwendung auf die Abgaben, die für künstliche Wasserstraßen sowie für Anstalten an solchen und in Häfen erhoben werden.'
+  - 'Im Bereiche der Binnenschiffahrt können für die Bemessung der Befahrungsabgaben die Gesamtkosten einer Wasserstraße, eines Stromgebiets oder eines Wasserstraßennetzes zugrunde gelegt werden.'
+  - 'Diese Bestimmungen gelten auch für die Flößerei auf schiffbaren Wasserstraßen.'
+  - 'Auf fremde Schiffe und deren Ladungen andere oder höhere Abgaben zu legen als auf deutsche Schiffe und deren Ladungen, steht nur dem Reiche zu.'
+  - 'Zur Beschaffung von Mitteln für die Unterhaltung und den Ausbau des deutschen Wasserstraßennetzes kann das Reich die Schiffahrtsbeteiligten auch auf andere Weise durch Gesetz zu Beiträgen heranziehen.'
+originalTextJapanese:
+  - '自然の水路においては、交通を容易にするためのものである工作物、設備その他の施設についてのみ、公課を徴収することができる。公課は、国家および市町村の施設については、その設置および維持に必要な費用を超えてはならない。もっぱら交通を容易にするためだけでなく、他の目的の促進のためのものでもある施設の設置および維持の費用は、相応の割合に限り、航行に対する公課により調達することができる。設置の費用とは、投じられた資金の利子および償還額をいうものとみなす。'
+  - '前項の規定は、人工の水路について、ならびに人工の水路および港にある施設について徴収される公課に適用する。'
+  - '内陸航行の領域においては、通航に対する公課を算定するにあたり、一の水路、一の河川流域または一の水路網の総費用を基礎とすることができる。'
+  - 'これらの規定は、航行可能な水路におけるいかだ流しについても適用する。'
+  - '外国の船舶およびその積荷に対し、ドイツの船舶およびその積荷に対するのとは異なる公課、またはそれより高い公課を課することは、国のみがこれを行う権限を有する。'
+  - 'ドイツの水路網の維持および拡張のための資金を調達するため、国は、法律により、航行に関係する者に、他の方法によっても分担金を負担させることができる。'
+osakaText:
+  - '自然の水路で公課を取れるんは、交通を楽にするための工作物や設備、そのほかの施設についてだけや。国家や市町村の施設やったら、公課は、その施設を設けて保つのに必要な費用を超えたらあかん。交通を楽にするためだけやなくて、ほかの目的を進めるためでもある施設については、設ける費用と保つ費用のうち、見合った割合の分だけを、航行に対する公課でまかなえるんやで。設ける費用っていうんは、つぎこんだお金の利子と、返していく額のことやとみなすんや。'
+  - '前の項の決まりは、人工の水路について取る公課と、人工の水路や港にある施設について取る公課にも、当てはまるで。'
+  - '内陸の航行については、通航に対する公課の額を計算するとき、一つの水路、一つの河川の流域、または一つの水路網の、全部の費用をもとにすることができるんや。'
+  - 'これらの決まりは、船の通れる水路でのいかだ流しにも当てはまるんやで。'
+  - '外国の船とその積荷に、ドイツの船とその積荷とは違う公課や、それより高い公課をかけることは、国だけができるんや。'
+  - 'ドイツの水路網を保ったり広げたりするお金を用意するため、国は、法律で、航行に関わる人らに、ほかのやり方でも分担金を負担させることができるんやで。'
+commentary:
+  - '船が川や運河を通るとき、どのような場合に、どこまで公課（公の権力が課す金銭の負担）を取れるかを、6つの項で定めた条文です。自然の水路で公課を取れるのは、交通を容易にするための施設についてだけです。国家や市町村の施設であれば、その額は、設置と維持に必要な費用を超えてはなりません。設置の費用は、投じた資金の利子と償還額で数えます。'
+  - 'ほかの目的も兼ねる施設では、船に負担させられるのは費用のうち相応の割合だけです。この原則は、人工の水路や港の施設、いかだ流しにも及びます。一方、内陸の航行では、施設ごとではなく、一つの水路、河川の流域、水路網の全体の費用をもとにして、通航に対する公課を計算することも認められています。'
+  - '例えば、Eさんの町が川に船着き場を設け、設置と維持に年100万マルクが必要だとします。町が取れる公課は、合わせて100万マルクまでで、余分に取って別の事業に回すことはできません。船着き場が洪水を防ぐ堤防も兼ねているなら、船に求められるのは、100万マルクのうち航行に見合う分に限られます。'
+  - '外国の船と積荷に、ドイツの船と異なる公課や、より高い公課をかけられるのは国だけで、州や市町村にはできません。また国は、水路網の維持と拡張のため、航行に関係する人たちに、法律で別の形の分担金を負担させることもできます。'
+commentaryOsaka:
+  - '川下りの舟が岸に寄ったら、町の係のEさんが「ここを通る分のお金をお願いします」と手を出してきた。さて、払わなあかんのやろか。先に聞いてええのは「何の分ですか？」やねん。「景色がきれいやから」では、あかん。「舟が段差を越えられるように、水門を造ったんです」やったら、筋が通る。自然の川で公課を取れるんは、交通を楽にするための施設についてだけ。それが国家や市町村の施設やったら、造って保つのにいる費用を超えて取ったらあかんのや。'
+  - 'ここから先が、えらい細かいんよ。その水門が発電もしてたら、舟に頼めるんは費用のうち見合った割合だけ。造る費用は、つぎこんだお金の利子と、返していく分で数える。人の手で掘った運河や港の施設も同じ決まりで、丸太のいかだで下ってきたVさんにも当てはまる。せやけど、内陸の航行やったら、水門一つずつで計算せんでもええ。一つの水路、川の流域、水路網、それぞれをまるごと足した費用から決めることもできるんやで。停留所ごとの値段やなくて、路線ぜんぶをならした値段にする感じやね。'
+  - 'よその国の船だけ高うする、いう話になると、町や州の出番はないんよ。決められるんは国だけや。国はほかにも、水路網を保って広げるために、航行に関わる人らへ、法律で別の形の分担金を求めることもできる。お金をもらう側に、まず「何の分か」を言わせる。長い条やけど、芯はそこにあると思うねん。'
