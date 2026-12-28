@@ -58,7 +58,7 @@ src/data/laws/
 │   └── {law_id}/
 │       ├── law_metadata.yaml       # 法律メタデータ（必須）
 │       ├── chapters.yaml           # 章構成（任意）
-│       ├── famous_articles.yaml    # 有名条文バッジ（任意）
+│       ├── famous_articles.yaml    # 有名条文バッジ（公開に必須）
 │       ├── 1.yaml                  # 条文データ
 │       ├── 2.yaml
 │       ├── 132-2.yaml              # 枝番条文
@@ -155,7 +155,7 @@ chapters:
 '90': 公序良俗
 ```
 
-キーが条文番号、値がバッジテキスト。
+キーが条文番号（条文ファイル名と同じ。`'3'`・枝番 `'3-2'`・`'12a'`・修正条項 `'amend-1'`）、値がバッジテキスト。`status: available` の法律には1件以上必要（`src/lib/famousArticles.test.ts` で検査）。
 
 ## 4. D1 スキーマ
 
