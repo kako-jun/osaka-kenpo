@@ -7,7 +7,7 @@ export const START_TIMEOUT_MS = 5000;
 
 // 端末に入っている効果音ふうの声(読み上げには向かない)
 const NOVELTY =
-  /eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ\b|superstar|trinoids|whisper|wobble|zarvox|\bfred\b|junior|kathy|ralph/i;
+  /eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|\borgan\b|superstar|trinoids|whisper|wobble|zarvox|\bfred\b|junior|kathy|ralph/i;
 // 各 OS の定番の声。前にあるものを優先する
 const STANDARD: Record<SpeechLang, RegExp[]> = {
   'ja-JP': [/kyoko/i, /o-?ren/i, /nanami/i, /haruka/i, /ayumi/i, /google/i, /otoya|hattori/i],
@@ -27,16 +27,24 @@ export interface VoiceLike {
  * 無ければ null(ほかの言語の声は使わない)
  */
 export function pickVoice<T extends VoiceLike>(voices: T[], lang: SpeechLang): T | null {
-  const tag = (v: T) => v.lang.toLowerCase().replace('_', '-');
+  // Android は de_DE や zh_HK_#Hant の形で返す
+  const tag = (v: T) => v.lang.toLowerCase().replace(/_/g, '-');
   const [language] = lang.split('-');
   // zh-HK は広東語なので、中国語(普通話)の条文には使わない
-  const same = voices.filter((v) => tag(v).split('-')[0] === language && tag(v) !== 'zh-hk');
+  const same = voices.filter(
+    (v) => tag(v).split('-')[0] === language && !/^zh\b.*-hk\b/.test(tag(v))
+  );
   const usual = same.filter((v) => !NOVELTY.test(v.name));
   const best = (list: T[]) =>
     list.find((v) => v.default) ??
     STANDARD[lang].map((name) => list.find((v) => name.test(v.name))).find(Boolean) ??
     list[0];
-  return best(usual.filter((v) => tag(v) === lang.toLowerCase())) ?? best(usual) ?? same[0] ?? null;
+  return (
+    best(usual.filter((v) => `${tag(v)}-`.startsWith(`${lang.toLowerCase()}-`))) ??
+    best(usual) ??
+    same[0] ??
+    null
+  );
 }
 
 let ticket = 0;

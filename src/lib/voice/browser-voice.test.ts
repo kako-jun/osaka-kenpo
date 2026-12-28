@@ -39,6 +39,18 @@ describe('pickVoice', () => {
     expect(pickVoice(voices, 'zh-CN')?.name).toBe('Meijia');
     expect(pickVoice([voice('Sinji', 'zh-HK')], 'zh-CN')).toBeNull();
   });
+
+  it('Android の形(アンダースコア)の lang も、地域と広東語を見分ける', () => {
+    const german = [voice('A', 'de_AT'), voice('B', 'de_DE')];
+    expect(pickVoice(german, 'de-DE')?.name).toBe('B');
+    const chinese = [
+      voice('HK', 'zh_HK_#Hant'),
+      voice('TW', 'zh_TW_#Hant'),
+      voice('CN', 'zh_CN_#Hans'),
+    ];
+    expect(pickVoice(chinese, 'zh-CN')?.name).toBe('CN');
+    expect(pickVoice([chinese[0]], 'zh-CN')).toBeNull();
+  });
 });
 
 describe('speakWithBrowser', () => {
@@ -84,6 +96,32 @@ describe('speakWithBrowser', () => {
     expect(utterance.lang).toBe('ja-JP');
     expect(utterance.voice).toMatchObject({ name: 'Kyoko' });
   });
+
+  it.each(['voiceschanged', '時間切れ'])(
+    '声の一覧が遅れて届いても、1回だけ読み上げる(%s)',
+    async (trigger) => {
+      const synth = setup(true);
+      let voices: ReturnType<typeof voice>[] = [];
+      let changed = () => {};
+      synth.getVoices = () => voices;
+      Object.assign(synth, {
+        addEventListener: (_: string, listener: () => void) => {
+          changed = listener;
+        },
+      });
+      speakWithBrowser(['The Congress shall make no law.'], vi.fn());
+      expect(synth.speak).not.toHaveBeenCalled();
+
+      voices = [voice('Kyoko'), voice('Samantha', 'en-US')];
+      if (trigger === 'voiceschanged') changed();
+      await vi.advanceTimersByTimeAsync(1000);
+      changed();
+
+      expect(synth.speak).toHaveBeenCalledTimes(1);
+      const utterance = synth.speak.mock.calls[0][0] as Utterance;
+      expect(utterance.voice).toMatchObject({ name: 'Samantha' });
+    }
+  );
 
   it('始まらなければ、終わったことにして状態を戻す', async () => {
     setup(false);

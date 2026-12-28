@@ -38,7 +38,8 @@ describe('全条文の読み上げの言語', () => {
         string,
         string | string[] | undefined
       >;
-      for (const key of ['originalText', 'osakaText'] as const) {
+      // 読み上げボタンに渡る欄のすべて
+      for (const key of ['originalText', 'osakaText', 'commentary', 'commentaryOsaka'] as const) {
         const paragraphs = [data?.[key] ?? []].flat().map(String);
         // 読む文字が無いものは判定しない
         if (!/\p{L}/u.test(paragraphs.join(''))) continue;
