@@ -3,6 +3,9 @@ categories:
     title: できたてホカホカやで
     icon: 🍚
     laws:
+      - id: goseibai_shikimoku
+        path: /law/jp_hist/goseibai_shikimoku
+        status: available
       - id: meiji_kenpo
         path: /law/jp_hist/meiji_kenpo
         status: available
@@ -77,7 +80,7 @@ categories:
         status: preparing
       - id: goseibai_shikimoku
         path: /law/jp_hist/goseibai_shikimoku
-        status: preparing
+        status: available
       - id: buke_shohatto
         path: /law/jp_hist/buke_shohatto
         status: available

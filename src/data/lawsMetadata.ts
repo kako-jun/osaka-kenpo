@@ -30,6 +30,14 @@ export const lawsMetadata: LawsMetadata = {
       icon: '🍚',
       laws: [
         {
+          id: 'goseibai_shikimoku',
+          shortName: '御成敗式目',
+          path: '/law/jp_hist/goseibai_shikimoku',
+          status: 'available',
+          year: 1232,
+          badge: '武士初の法律！',
+        },
+        {
           id: 'meiji_kenpo',
           shortName: '大日本帝国憲法',
           path: '/law/jp_hist/meiji_kenpo',
@@ -214,7 +222,7 @@ export const lawsMetadata: LawsMetadata = {
           id: 'goseibai_shikimoku',
           shortName: '御成敗式目',
           path: '/law/jp_hist/goseibai_shikimoku',
-          status: 'preparing',
+          status: 'available',
           year: 1232,
           badge: '武士初の法律！',
         },
