@@ -6,6 +6,7 @@ import { ShareIcon, CheckIcon, ClipboardIcon } from './share/ShareIcons';
 import { useCopyToClipboard } from './share/useCopyToClipboard';
 import { SharePlatformButton } from './share/SharePlatformButton';
 import { stripHtml } from '@/lib/utils';
+import { getXHashtags } from '@/lib/x_hashtags';
 
 export interface ArticleParams {
   category: string;
@@ -122,14 +123,14 @@ export const ShareButton = ({
   };
 
   const handleSharePlatform = (platform: SharePlatform) => {
-    const shareUrl = platform.getUrl(shareText, currentUrl);
+    const shareUrl = platform.getUrl(shareText, currentUrl, getXHashtags(currentUrl));
     window.open(shareUrl, '_blank', 'width=600,height=400');
     handleClose();
   };
 
   const handleImageSharePlatform = (platform: SharePlatform) => {
     const text = `${shareText}\n${currentUrl}`;
-    const shareUrl = platform.getUrl(text, imageApiUrl);
+    const shareUrl = platform.getUrl(text, imageApiUrl, getXHashtags(currentUrl));
     window.open(shareUrl, '_blank', 'width=600,height=400');
     handleClose();
   };
