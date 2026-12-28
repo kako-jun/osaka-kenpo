@@ -8,16 +8,7 @@ import { FamousArticlesSchema } from './schemas/famous_articles';
 // 公開済み = laws_metadata.yaml で status: available の法律（preparing は公開時に対象になる）。
 
 // 公開済みなのにチップが未作成の法律と理由。減らすだけで、追加しない。
-const KNOWN_MISSING: Record<string, string> = {
-  'jp_hist/buke_shohatto': '#706 の対象10法令の外（歴史法）',
-  'jp_hist/gokajou_no_goseimon': '#706 の対象10法令の外（歴史法）',
-  'jp_hist/kinchu_kuge_shohatto': '#706 の対象10法令の外（歴史法）',
-  'jp_hist/konden_einen_shizai_hou': '#706 の対象10法令の外（歴史法）',
-  'treaty/metre_convention': '#706 の対象10法令の外（条約）',
-  'treaty/outer_space_treaty': '#706 の対象10法令の外（条約）',
-  'treaty/ramsar_convention': '#706 の対象10法令の外（条約）',
-  'world_hist/bill_of_rights': '#706 の対象10法令の外（外国の歴史法）',
-};
+const KNOWN_MISSING: Record<string, string> = {};
 
 const DATA_DIR = path.join(process.cwd(), 'src', 'data');
 const load = (file: string) => yaml.load(readFileSync(file, 'utf8'));
