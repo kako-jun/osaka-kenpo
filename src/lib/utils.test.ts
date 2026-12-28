@@ -376,6 +376,9 @@ describe('条約の本則外の部分（suppl-N）', () => {
     ['suppl-3', '附属書I 高度回遊性の種', '附属書I', '高度回遊性の種'],
     ['suppl-4', '附属書II 第1条', '附属書II 第1条', ''],
     ['suppl-103', '附属書VII 第1条 手続の開始', '附属書VII 第1条', '手続の開始'],
+    ['suppl-1', '断片X ナツメヤシでの返済', '断片X', 'ナツメヤシでの返済'],
+    ['suppl-3', '断片Z', '断片Z', ''],
+    ['suppl-4', '結文', '結文', ''],
   ])('%s「%s」は名前で表示し番号を重ねない', (article, title, label, rest) => {
     expect(getArticleLabel(article, title)).toBe(label);
     expect(getDisplayTitle(article, title)).toBe(rest);
@@ -386,6 +389,8 @@ describe('条約の本則外の部分（suppl-N）', () => {
     ['suppl-2', '', '附則第2条'],
     ['suppl-3', '署名に関する経過措置', '附則第3条'],
     ['suppl-4', '附属書の改正に伴う経過措置', '附則第4条'],
+    ['suppl-5', '断片の取扱い', '附則第5条'],
+    ['suppl-6', '結文の削除', '附則第6条'],
     ['suppl-r6-33-1', '前文', '附則（令和6年法律第33号）第1条'],
   ])('%s「%s」は附則のまま', (article, title, label) => {
     expect(getArticleLabel(article, title)).toBe(label);
@@ -403,6 +408,9 @@ describe('条約の本則外の部分（suppl-N）', () => {
     expect(
       getSupplementarySectionLabel(rows('前文', '署名', '付表', '交換公文（日本側書簡）'))
     ).toBe('前文・署名・付表・交換公文');
+    expect(getSupplementarySectionLabel(rows('断片X 返済', '断片Y 明け渡し', '結文'))).toBe(
+      '断片・結文'
+    );
   });
 
   it('国内法の附則や空の区分は「附則」', () => {

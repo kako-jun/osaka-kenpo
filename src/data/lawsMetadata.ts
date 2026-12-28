@@ -30,6 +30,14 @@ export const lawsMetadata: LawsMetadata = {
       icon: '🍚',
       laws: [
         {
+          id: 'hammurabi_code',
+          shortName: 'ハンムラビ法典',
+          path: '/law/world_hist/hammurabi_code',
+          status: 'available',
+          year: -1750,
+          badge: '目には目？',
+        },
+        {
           id: 'goseibai_shikimoku',
           shortName: '御成敗式目',
           path: '/law/jp_hist/goseibai_shikimoku',
@@ -308,7 +316,7 @@ export const lawsMetadata: LawsMetadata = {
           id: 'hammurabi_code',
           shortName: 'ハンムラビ法典',
           path: '/law/world_hist/hammurabi_code',
-          status: 'preparing',
+          status: 'available',
           year: -1750,
           badge: '目には目？',
         },
