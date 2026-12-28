@@ -67,15 +67,53 @@ export function toSegments(paragraphs: string[]): Segment[] {
 /**
  * 日本語の文字をほぼ含まない(外国語の)原文かどうか。内蔵の声は日本語専用なので使わない。
  * かなが 5% 以上なら日本語。かなが無くても「削除」のような短い漢字だけの文は日本語とみなす
- * (長い漢字だけの文は中国語)。
+ * (長い漢字だけの文と、簡体字を含む文は中国語)。
  */
 export function isForeignText(paragraphs: string[]): boolean {
-  const letters = [...paragraphs.join('').replace(/<rt>[^<]*<\/rt>|<[^>]*>/g, '')].filter((c) =>
-    /\p{L}/u.test(c)
-  );
+  const letters = [...withoutTags(paragraphs)].filter((c) => /\p{L}/u.test(c));
   if (letters.length === 0) return false;
   const kana = letters.filter((c) => /[ぁ-ゖァ-ヺｦ-ﾟ]/.test(c)).length;
   if (kana / letters.length >= 0.05) return false;
   const allHan = letters.every((c) => /[\p{Script=Han}々]/u.test(c));
-  return !(allHan && letters.length <= 12);
+  return !(allHan && letters.length <= 12 && !letters.some((c) => SIMPLIFIED_ONLY.test(c)));
+}
+
+// 日本語では使わない簡体字(短い中国語の条文を日本語と取り違えないため)
+const SIMPLIFIED_ONLY = /[华这们为产应实务组织设经济关级员议书]/;
+
+/** ルビの読みとタグを除いた文章 */
+function withoutTags(paragraphs: string[]): string {
+  return paragraphs.join('\n').replace(/<rt>[^<]*<\/rt>|<[^>]*>/g, '');
+}
+
+export type SpeechLang = 'ja-JP' | 'de-DE' | 'en-US' | 'zh-CN';
+
+// ドイツ語と英語で綴りが重ならない頻出語
+const GERMAN_WORDS = new Set(
+  'der die das den dem des und ist sind nicht ein eine einer von mit zu zur zum auf für durch bei nach werden wird kann oder auch sich über'.split(
+    ' '
+  )
+);
+const ENGLISH_WORDS = new Set(
+  'the of and to is are be been shall may not or by for with that this which any all no their'.split(
+    ' '
+  )
+);
+
+// 頻出語を含まない短いドイツ語の文は、長い語の語尾で見分ける
+const GERMAN_ENDING = /^\p{L}{3,}(recht|ung|keit|heit|schaft|lich)$/u;
+
+/** 読み上げる文章の言語。ラテン文字はドイツ語と英語のどちらかに分ける */
+export function detectLang(paragraphs: string[]): SpeechLang {
+  if (!isForeignText(paragraphs)) return 'ja-JP';
+  const text = withoutTags(paragraphs);
+  const han = text.match(/\p{Script=Han}/gu)?.length ?? 0;
+  const latin = text.match(/\p{Script=Latin}/gu)?.length ?? 0;
+  if (han > latin) return 'zh-CN';
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
+  const german =
+    words.filter((w) => GERMAN_WORDS.has(w) || GERMAN_ENDING.test(w)).length +
+    (text.match(/[äöüß]/gi)?.length ?? 0);
+  const english = words.filter((w) => ENGLISH_WORDS.has(w)).length;
+  return german > english ? 'de-DE' : 'en-US';
 }
