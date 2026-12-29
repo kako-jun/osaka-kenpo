@@ -224,7 +224,7 @@ export const lawsMetadata: LawsMetadata = {
           path: '/law/jp_hist/konden_einen_shizai_hou',
           status: 'available',
           year: 743,
-          badge: '土地がもらえる！',
+          badge: '開いた田はずっと自分のもん！',
         },
         {
           id: 'taiho_ritsuryo',
