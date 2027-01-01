@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "description": "難解な法律条文を親しみやすい大阪弁に翻訳して解説するWebサイト",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "author": "kako-jun",
   "homepage": "https://osaka-kenpo.llll-ll.com",

@@ -5,9 +5,9 @@
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-4114d975&format=image" alt="Welcome" align="middle"></a>
 </p>
 
-## 概要
-
 「おおさかけんぽう」は、難解な法律条文を親しみやすいおおさか弁に翻訳して解説するWebサイトです。法律への心理的なハードルを下げ、多くの人が法律に気軽に親しめることを目的としています。
+
+https://osaka-kenpo.llll-ll.com
 
 ## 特徴
 
@@ -170,6 +170,31 @@ https://tyc.rei-yumesaki.net/about/terms/
 ## お問い合わせ
 
 ご質問、ご要望、不具合報告などがございましたら、GitHubのissueでお知らせください。
+
+## ドキュメント
+
+- [機能仕様書](docs/features.md)
+- [アーキテクチャ](docs/architecture.md)
+- [データモデル](docs/data-model.md)
+- [API](docs/api.md)
+- [デザインシステム](DESIGN.md)
+
+## コントリビューション
+
+バグ報告とバグ修正の Pull Request を歓迎します。送っていただいた場合は、kako-jun がその内容を利用・改変・再配布することに同意したものとします。
+
+## 作者
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## ライセンス
+
+Copyright (c) 2025 kako-jun. All rights reserved.（[LICENSE](LICENSE)）
+
+第三者の素材（コード・フォント・画像・データ）には、それぞれのライセンスが適用されます。過去に別のライセンスで公開した版は、引き続きそのライセンスで利用できます。
 
 ---
 
